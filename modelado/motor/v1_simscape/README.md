@@ -8,9 +8,9 @@ I changed all the electronic using these devices:
 
 Our purpose is identify the motor in velocity with the wheel attach to the motor:
 
-![](img\tf_motor_generic.png)
+![](img/tf_motor_generic.png)
 
 the input output response plot:
 
-![](data\io_response\io_response.png)
+![](data/io_response/io_response.png)
 
