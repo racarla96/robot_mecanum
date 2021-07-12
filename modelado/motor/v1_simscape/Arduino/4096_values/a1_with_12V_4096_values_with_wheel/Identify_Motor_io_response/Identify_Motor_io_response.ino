@@ -16,15 +16,29 @@ Adafruit_MotorShield AFMS = Adafruit_MotorShield();
 #define CPR 64.0f
 #define GEAR_RATIO 70.0f
 #define CPR2RADS (2*PI)/(CPR*GEAR_RATIO)
-Encoder Enc_M1(48, 49);
-Adafruit_DCMotor *Motor_M1 = AFMS.getMotor(1);
+/* MOTOR 1 */
+//Encoder Enc(48, 49);
+//Adafruit_DCMotor *Motor = AFMS.getMotor(1);
+/* MOTOR 2 */
+Encoder Enc(50, 51);
+Adafruit_DCMotor *Motor = AFMS.getMotor(2);
+/* MOTOR 3 */
+//Encoder Enc(26, 27);
+//Adafruit_DCMotor *Motor = AFMS.getMotor(3);
+/* MOTOR 4 */
+//Encoder Enc(24, 25);
+//Adafruit_DCMotor *Motor = AFMS.getMotor(4);
+
 int16_t U;
-int16_t U_MIN = -4095;
-int16_t U_MAX = 4095;
+int16_t U_MIN = -4096;
+int16_t U_MAX = 4096;
 long encoder_position;
 float revolute_position;
 float revolute_position_last;
 float revolute_velocity;
+
+float max_voltage = 12;
+float V_resolution = max_voltage/U_MAX;
 
 // Based clock in miliseconds (ms)
 unsigned long tclock;
@@ -44,7 +58,7 @@ void setup() {
   
   AFMS.begin();  // create with the default frequency 1.6KHz
 
-  Motor_M1->run(FORWARD);
+  Motor->run(FORWARD);
 
   tclock = millis();
   tbase = tclock + tbase_period;
@@ -55,26 +69,33 @@ void loop() {
   tclock = millis();
   if (tclock > tbase) {
     
-    encoder_position = Enc_M1.read();
+    encoder_position = Enc.read();
     revolute_position_last = revolute_position;
     revolute_position = ((float) encoder_position) * CPR2RADS;
     revolute_velocity = (revolute_position_last - revolute_position) / _dT;
 
-    if (U < U_MIN) U = U_MIN;
-    if (U > U_MAX) U = U_MAX;
+    if (U <= U_MIN) U = U_MIN;
+    if (U >= U_MAX) U = U_MAX;
     
-    Motor_M1->setSpeed((uint16_t) U);
+    Motor->setSpeed((uint16_t) U);
 
     if(tclock > t1){
       U = U + 1;
       t1 = t1 + t1_period;    
     }
 
+    if (U <= U_MIN) U = U_MIN;
+    if (U >= U_MAX) U = U_MAX;
+
 #if defined(DEBUG)
     SerialDebug.print(tclock);
-    SerialDebug.print(";");
+    SerialDebug.print(",");
     SerialDebug.print(U);
-    SerialDebug.print(";");
+    SerialDebug.print(",");
+    SerialDebug.print(U*V_resolution);
+    SerialDebug.print(",");
+    SerialDebug.print(revolute_position);
+    SerialDebug.print(",");
     SerialDebug.print(revolute_velocity);
     SerialDebug.println();
 #endif
