@@ -7,6 +7,10 @@
 
 load('motor_parameters.mat')
 
+% Parameter to adjust when
+% add some weight to the motor
+DC_Motor_TG  = 0.95; % Torque Gain
+
 % From Datasheet
 DC_Motor_ST = 0.0494309; % Stall Torque
 DC_Motor_NLS = 10000; % No Load Speed
