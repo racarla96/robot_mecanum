@@ -1,7 +1,7 @@
 close all;
 clear all;
 
-load('step_ramp_response_2048.mat')
+load('step_ramp_response_4096.mat')
 
 tt = tvec/1000;
 plot(tt, in_V, "-.");
@@ -9,10 +9,10 @@ hold on;
 plot(tt, out_pos, "-.");
 plot(tt, out_vel, "-.");
 
-ramp_it = 0.821;
+ramp_it = 4.021;
 
 i_idx =  1;
-m_idx = 30;
+m_idx = 100;
 f_idx = length(out_vel);
 
 m1 = polyfit(tvec(m_idx:f_idx)/1000, out_pos(m_idx:f_idx), 1);

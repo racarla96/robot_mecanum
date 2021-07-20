@@ -9,10 +9,10 @@ hold on;
 plot(tt, out_pos, "-.");
 plot(tt, out_vel, "-.");
 
-ramp_it = 0.821;
+ramp_it = 4.021;
 
 i_idx =  1;
-m_idx = 30;
+m_idx = 100;
 f_idx = length(out_vel);
 
 m1 = polyfit(tvec(m_idx:f_idx)/1000, out_pos(m_idx:f_idx), 1);
@@ -36,9 +36,9 @@ y_est = polyval(m2, tt);
 hold on
 plot(tt, y_est,'c-.')
 
-yline(50);
+yline(20);
 
-yp = 50;
+yp = 20;
 
 K = m1(1)/in_V(f_idx)
 t = ((yp - m1(2))/m1(1)) - ((yp - m2(2))/m2(1))
