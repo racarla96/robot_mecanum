@@ -1,6 +1,6 @@
 # Identificación de los parámetros de un motor DC para un modelo matemático en espacio de estados.
 
-El próposito de esta entrada es la obtención del módelo y los párametros que conforman el motor de corriente continua (DC)*. Una parte de estos parámetros mediante datos empíricos, sirviendo también de validación del módelo. Este módelo puede ser más o menos complejo, ya sea con reductora o sin reductora, con carga y sin carga adicional en el eje. Recordad que un módelo es una aproximación ya sea para diseñar un controlador o un observador del estado.
+El próposito de esta entrada es la obtención del módelo matemático y los párametros que conforman un motor de corriente continua (DC)*. Una parte de estos parámetros mediante datos empíricos, sirviendo también como la validación del módelo. Este módelo puede ser más o menos complejo, ya sea con reductora o sin reductora, con carga y sin carga adicional en el eje rígido. Recordad que un módelo es una aproximación ya sea para diseñar un controlador o un observador del estado.
 
 **(\*) Las abreviaturas están en inglés.**
 
