@@ -98,7 +98,7 @@ Ahora la fricción se aplica sobre la carga de salida, podríamos añadir más t
 <img src="https://render.githubusercontent.com/render/math?math={L_{a}\frac{di_{m}}{dt}} %2B {R_{m}i_{m}} = v_{m} - K_e \omega_{m} ">
 
 
-## Módelo simplificado final de espacio de estados
+## Modelo final en espacio de estados
 
 Reordenamos términos:
 
