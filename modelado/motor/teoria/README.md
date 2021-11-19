@@ -45,61 +45,74 @@ La fuerza contraelectromotriz, la fuerza de fricción, <img src="https://render.
 
 <img src="https://render.githubusercontent.com/render/math?math=e = K_{e} \dot{\theta}_m = K_e \omega_{m} ">
 
-~~En unidades SI, el par motor y las constantes de fem inversa son iguales, es decir, <img src="https://render.githubusercontent.com/render/math?math=K_t = K_e">; por lo tanto, usaremos <img src="https://render.githubusercontent.com/render/math?math= K "> para representar tanto la constante de par del motor como la constante de fem inversa.~~ En la referencia [1] se asume este póstura, en este caso no podemos asumirlo, ya que más tarde introduciremos la caja de cambios, que hará que estas constantes no sean "iguales". 
+~~En unidades SI, el par motor y las constantes de fem inversa son iguales, es decir, <img src="https://render.githubusercontent.com/render/math?math=K_t = K_e">; por lo tanto, usaremos <img src="https://render.githubusercontent.com/render/math?math=K "> para representar tanto la constante de par del motor como la constante de fem inversa.~~ En la referencia [1] se asume este póstura, en este caso no podemos asumirlo, ya que más tarde introduciremos la caja de cambios, que hará que estas constantes no sean "iguales". 
 
 De la figura anterior, podemos derivar las siguientes ecuaciones de gobierno basadas en la segunda ley de Newton y la ley de voltaje de Kirchhoff, añadiendo la fuerza contraelectromotriz, la fuerza de fricción **(\*\*)**.
 
-<img src="https://render.githubusercontent.com/render/math?math= {L_{a}\frac{di_{m}}{dt}} + {R_{m}i_{m}} = v_{m} - K_e \omega_{m}">
+<img src="https://render.githubusercontent.com/render/math?math={L_{a}\frac{di_{m}}{dt}} %2B {R_{m}i_{m}} = v_{m} - K_e \omega_{m}">
 
-<img src="https://render.githubusercontent.com/render/math?math= \tau_m = K_m i_{m} = \tau_{shaft} + \tau_{gm}">
+<img src="https://render.githubusercontent.com/render/math?math=\tau_m = K_m i_{m} = \tau_{shaft} %2B \tau_{gm}">
 
 Como no tenemos la caja cambios, el valor de <img src="https://render.githubusercontent.com/render/math?math=\tau_{gm} = 0">.
 
-<img src="https://render.githubusercontent.com/render/math?math= \tau_{shaft} = J_m \dot\omega_{m} + b_m\omega_{m}">
+<img src="https://render.githubusercontent.com/render/math?math=\tau_{shaft} = J_m \dot\omega_{m} %2B b_m\omega_{m}">
 
 - <img src="https://render.githubusercontent.com/render/math?math=b_m\,[Nms]"> is motor viscous friction constant.
 
 Las ecuaciones resultantes son (de momento):
 
-<img src="https://render.githubusercontent.com/render/math?math= J_m \dot\omega_{m} + b_m\omega_{m} = K_m i_{m}">
+<img src="https://render.githubusercontent.com/render/math?math=J_m \dot\omega_{m} %2B b_m\omega_{m} = K_m i_{m}">
 
-<img src="https://render.githubusercontent.com/render/math?math= {L_{a}\frac{di_{m}}{dt}} + {R_{m}i_{m}} = v_{m} - K_e \omega_{m} ">
+<img src="https://render.githubusercontent.com/render/math?math={L_{a}\frac{di_{m}}{dt}} %2B {R_{m}i_{m}} = v_{m} - K_e \omega_{m} ">
 
 En **espacio de estados** tendríamos las siguienta ecuación:
 
-<img src="https://render.githubusercontent.com/render/math?math= \dot{x} = Ax + Bu ">
+<img src="https://render.githubusercontent.com/render/math?math=\dot{x} = Ax %2B Bu ">
 
-<img src="https://render.githubusercontent.com/render/math?math= \frac{d}{dt} \begin{bmatrix} \omega_m \\ i_m \end{bmatrix} = \begin{bmatrix} -\frac{b}{J_m} & \frac{K_m}{J_m} \\ -\frac{K_e}{L_a} & -\frac{R_m}{L_a} \end{bmatrix} \begin{bmatrix} \omega_m \\  i_m \end{bmatrix} + \begin{bmatrix} 0 \\  \frac{1}{L_a} \end{bmatrix} v_m ">
+<!---
+$\frac{d}{dt} \begin{bmatrix} \omega_m \\ i_m \end{bmatrix} = \begin{bmatrix} -\frac{b}{J_m} & \frac{K_m}{J_m} \\ -\frac{K_e}{L_a} & -\frac{R_m}{L_a} \end{bmatrix} \begin{bmatrix} \omega_m \\  i_m \end{bmatrix} + \begin{bmatrix} 0 \\  \frac{1}{L_a} \end{bmatrix} v_m$
+-->
 
+![](img/SS1.png)
 
 ### Incluyendo la caja de cambios
 
-<img src="https://render.githubusercontent.com/render/math?math= \tau_m = K_m i_{m} = "> <img src="https://render.githubusercontent.com/render/math?math= = \tau_{shaft} + \tau_{gm} = "> <img src="https://render.githubusercontent.com/render/math?math= = J_m \dot\omega_{m} - b_m\omega_{m} + \frac{1}{K_g} J_l \dot\omega_{gl} = "> <img src="https://render.githubusercontent.com/render/math?math= = J_m \dot\omega_{m} - b_m\omega_{m} + \frac{1}{K_g} J_l \dot\omega_{gl} = ">
+<img src="https://render.githubusercontent.com/render/math?math=\tau_m = K_m i_{m} = "> 
 
-Ahora la fricción se aplica sobre la carga de salida, por tanto, <img src="https://render.githubusercontent.com/render/math?math=\omega_{m}"> se sustituye por $\omega_{gm}$,
+<img src="https://render.githubusercontent.com/render/math?math=\= \tau_{shaft} %2B \tau_{gm} = "> 
 
-<img src="https://render.githubusercontent.com/render/math?math= = J_m \dot\omega_{m} - b_m\omega_{gl} + \frac{1}{K_g} J_l \dot\omega_{gl} = "> $$ = J_m K_g \dot\omega_{gl} - b_m\omega_{gl} + \frac{1}{K_g} J_l \dot\omega_{gl}">
+<img src="https://render.githubusercontent.com/render/math?math=\= J_m \dot\omega_{m} - b_m\omega_{m} %2B \frac{1}{K_g} J_l \dot\omega_{gl} ="> 
 
-<img src="https://render.githubusercontent.com/render/math?math= \omega = \omega_{gl}; \omega_{m} = \omega_{gm} ">
+Ahora la fricción se aplica sobre la carga de salida, podríamos añadir más términos de fricción o eliminarlos según podamos hacer más o menos complejo el modelo, por tanto, <img src="https://render.githubusercontent.com/render/math?math=\omega_{m}"> se sustituye por <img src="https://render.githubusercontent.com/render/math?math=\omega_{gm}">,
+
+<img src="https://render.githubusercontent.com/render/math?math=\= J_m \dot\omega_{m} - b_m\omega_{gl} %2B \frac{1}{K_g} J_l \dot\omega_{gl} = "> 
+
+<img src="https://render.githubusercontent.com/render/math?math=\= J_m K_g \dot\omega_{gl} - b_m\omega_{gl} %2B \frac{1}{K_g} J_l \dot\omega_{gl}">
+
+<img src="https://render.githubusercontent.com/render/math?math=\omega = \omega_{gl} \,\,\,\,\,\,\, \omega_{m} = \omega_{gm} ">
 
 **Ecuaciones resultantes**
 
-<img src="https://render.githubusercontent.com/render/math?math= K_m i_{m} = J_m K_g \dot\omega_{gl} - b\omega_{gl} + \frac{1}{K_g} J_l \dot\omega_{gl}">
-<img src="https://render.githubusercontent.com/render/math?math= {L_{a}\frac{di_{m}}{dt}} + {R_{m}i_{m}} = v_{m} - K_e \omega_{m} ">
+<img src="https://render.githubusercontent.com/render/math?math=K_m i_{m} = J_m K_g \dot\omega_{gl} - b\omega_{gl} %2B \frac{1}{K_g} J_l \dot\omega_{gl}">
+
+<img src="https://render.githubusercontent.com/render/math?math={L_{a}\frac{di_{m}}{dt}} %2B {R_{m}i_{m}} = v_{m} - K_e \omega_{m} ">
 
 
 ## Módelo simplificado final de espacio de estados
 
 Reordenamos términos:
 
-<img src="https://render.githubusercontent.com/render/math?math= \dot\omega = -\frac{b}{K_gJ_m+\frac{1}{K_g}J_l} \omega + \frac{K_m}{K_gJ_m+\frac{1}{K_g}J_l} i_{m}">
+<img src="https://render.githubusercontent.com/render/math?math=\dot\omega = -\frac{b}{K_gJ_m%2B\frac{1}{K_g}J_l} \omega %2B \frac{K_m}{K_gJ_m%2B\frac{1}{K_g}J_l} i_{m}">
 
-<img src="https://render.githubusercontent.com/render/math?math= \frac{di_{m}}{dt} = - \frac{K_e}{L_a} K_g \dot\omega - \frac{R_{m}}{L_a} i_{m} + \frac{1}{L_a} v_{m} ">
+<img src="https://render.githubusercontent.com/render/math?math=\frac{di_{m}}{dt} = - \frac{K_e}{L_a} K_g \dot\omega - \frac{R_{m}}{L_a} i_{m} %2B \frac{1}{L_a} v_{m} ">
 
 El resultado es:
 
-<img src="https://render.githubusercontent.com/render/math?math= \frac{d}{dt} \begin{bmatrix} \omega \\ i_m \end{bmatrix} = \begin{bmatrix} -\frac{b}{K_gJ_m+\frac{1}{K_g}J_l} & \frac{K_m}{K_gJ_m+\frac{1}{K_g}J_l} \\ -\frac{K_g K_e}{L_a} & -\frac{R_m}{L_a} \end{bmatrix} \begin{bmatrix} \omega \\  i_m \end{bmatrix} + \begin{bmatrix} 0 \\  \frac{1}{L_a} \end{bmatrix} v_m ">
+![](img/SS2.png)
 
+<!---
+$\frac{d}{dt} \begin{bmatrix} \omega \\ i_m \end{bmatrix} = \begin{bmatrix} -\frac{b}{K_gJ_m+\frac{1}{K_g}J_l} & \frac{K_m}{K_gJ_m+\frac{1}{K_g}J_l} \\ -\frac{K_g K_e}{L_a} & -\frac{R_m}{L_a} \end{bmatrix} \begin{bmatrix} \omega \\  i_m \end{bmatrix} + \begin{bmatrix} 0 \\  \frac{1}{L_a} \end{bmatrix} v_m$
+-->
 
 ## Aspectos prácticos
 
