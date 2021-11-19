@@ -84,7 +84,7 @@ $$ \omega = \omega_{gl}; \omega_{m} = \omega_{gm} $$
 
 **Ecuaciones resultantes**
 
-$$ K_m i_{m} = J_m K_g \dot\omega_{gl} - b_m\omega_{gl} + \frac{1}{K_g} J_l \dot\omega_{gl}$$
+$$ K_m i_{m} = J_m K_g \dot\omega_{gl} - b\omega_{gl} + \frac{1}{K_g} J_l \dot\omega_{gl}$$
 $$ {L_{a}\frac{di_{m}}{dt}} + {R_{m}i_{m}} = v_{m} - K_e \omega_{m} $$
 
 
@@ -92,13 +92,13 @@ $$ {L_{a}\frac{di_{m}}{dt}} + {R_{m}i_{m}} = v_{m} - K_e \omega_{m} $$
 
 Reordenamos términos:
 
-$$ \dot\omega = -\frac{b_m}{K_gJ_m+\frac{1}{K_g}J_l} \omega_{m} + K_m i_{m}$$
+$$ \dot\omega = -\frac{b}{K_gJ_m+\frac{1}{K_g}J_l} \omega + \frac{K_m}{K_gJ_m+\frac{1}{K_g}J_l} i_{m}$$
 
-$$ \frac{di_{m}}{dt} = - \frac{K_e}{L_a} \omega_{m} - \frac{R_{m}}{L_a} i_{m} + \frac{1}{L_a} v_{m}  $$
+$$ \frac{di_{m}}{dt} = - \frac{K_e}{L_a} K_g \dot\omega - \frac{R_{m}}{L_a} i_{m} + \frac{1}{L_a} v_{m}  $$
 
 El resultado es:
 
-$$ \frac{d}{dt} \begin{bmatrix} \omega_m \\ i_m \end{bmatrix} = \begin{bmatrix} -\frac{b}{J_m} & \frac{K_m}{J_m} \\ -\frac{K_e}{L_a} & -\frac{R_m}{L_a} \end{bmatrix} \begin{bmatrix} \omega_m \\  i_m \end{bmatrix} + \begin{bmatrix} 0 \\  \frac{1}{L_a} \end{bmatrix} v_m $$
+$$ \frac{d}{dt} \begin{bmatrix} \omega \\ i_m \end{bmatrix} = \begin{bmatrix} -\frac{b}{K_gJ_m+\frac{1}{K_g}J_l} & \frac{K_m}{K_gJ_m+\frac{1}{K_g}J_l} \\ -\frac{K_g K_e}{L_a} & -\frac{R_m}{L_a} \end{bmatrix} \begin{bmatrix} \omega \\  i_m \end{bmatrix} + \begin{bmatrix} 0 \\  \frac{1}{L_a} \end{bmatrix} v_m $$
 
 
 ## Aspectos prácticos
