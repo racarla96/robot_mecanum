@@ -116,6 +116,26 @@ $\frac{d}{dt} \begin{bmatrix} \omega \\ i_m \end{bmatrix} = \begin{bmatrix} -\fr
 
 ## Aspectos prácticos
 
+En este punto, tenemos un modelo de un motor DC, pero debemos aprender una estrategia para obtener los parámetros (los valores) a partir de un motor en particular dado. Por ejemplo, vamos a usar el siguiente motor de ejemplo: [Pololu Metal Gearmotors - 70:1 Metal Gearmotor 37Dx70L mm 12V with 64 CPR Encoder](https://www.pololu.com/product/4754)
+
+![](img/motor_robot.jpg)
+
+Para obtener unos primeros valores iniciales, hay una serie de fórmulas que nos facilitan la obtención de algunos parametros clave. En la referencia [3] nos explica como obtener estos parametros clave a partir de datos del Datasheet del motor como son las tablas y las curvas, todo para el mismo voltage aplicado, en este caso en particular son 12V.
+
+**Estos datos se pueden extraer fácilmente de las siguientes figuras.**
+
+![](img/curvas_motor_pololu.png)
+![](img/tabla_motor_pololu.png)
+
+|                     | TORQUE (Nm) | VELOCIDAD (rad/s) | INTENSIDAD (A) |
+|:-------------------:|:-----------:|:-----------------:|:--------------:|
+| SIN CARGA (NO-LOAD) |      0      |        15.7       |      0.11      |
+|    CORTE (STALL)    |     2.65    |         0         |       5.2      |
+|   MAX. EFICIENCIA   |     0.31    |        13.6       |      0.68      |
+|    MAX. POTENCIA    |     1.37    |        7.65       |       2.6      |
+
+Una vez hemos planteado la anterior tabla, aplicamos las siguientes fórmulas.
+
 ### Convertir la salida del microcontrolador en voltage [V]
 
 
@@ -125,8 +145,9 @@ $\frac{d}{dt} \begin{bmatrix} \omega \\ i_m \end{bmatrix} = \begin{bmatrix} -\fr
 3. [Modular Circuits - How to Read Motor Datasheets](https://www.modularcircuits.com/blog/articles/bridge-to-the-far-side/how-to-read-motor-datasheets/)
 4. [Modular Circuits - Motor Modeling](https://www.modularcircuits.com/blog/articles/bridge-to-the-far-side/motor-modeling/)
 5. [Control Automático Educación - Modelo de Motor DC](https://controlautomaticoeducacion.com/analisis-de-sistemas/modelo-de-motor-dc/)
+6. 
 - [Datasheet - vnh3asp30-e](https://www.st.com/resource/en/datasheet/vnh3asp30.pdf)
-- [Pololu Metal Gearmotors - Datasheet - 70:1 Metal Gearmotor 37Dx70L mm 12V with 64 CPR Encoder](https://www.pololu.com/product/4754)
+- [Pololu Metal Gearmotors - 70:1 Metal Gearmotor 37Dx70L mm 12V with 64 CPR Encoder](https://www.pololu.com/product/4754) - [Datasheet](https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf)
 
 ### [Cómo mostrar fórmulas matemáticas al estilo de LaTeX en Github en archivos Markdown](https://gist.github.com/a-rodin/fef3f543412d6e1ec5b6cf55bf197d7b)
 
