@@ -1,17 +1,109 @@
 # Identificación de los parámetros de un motor DC para un modelo matemático en espacio de estados.
 
-El próposito de esta entrada es la obtención del módelo matemático y los párametros que conforman un motor de corriente continua (DC)*. Una parte de estos parámetros mediante datos empíricos, sirviendo también como la validación del módelo. Este módelo puede ser más o menos complejo, ya sea con reductora o sin reductora, con carga y sin carga adicional en el eje rígido. Recordad que un módelo es una aproximación ya sea para diseñar un controlador o un observador del estado.
+El próposito de esta entrada es la obtención del módelo matemático y los párametros de un motor de corriente continua (DC)**(\*)**. Una parte de estos parámetros se obtiene mediante la hoja de datos del fabricante (datasheet) y por otra parte, mediante datos empíricos, sirviendo para ajustar parámetros no conocibles a através del "datasheet" y, estos resultados se puede emplear como la validación del módelo. Este módelo puede ser más o menos complejo, ya sea con reductora o sin reductora, con carga y sin carga adicional en el eje rígido. Recordad que un módelo es una aproximación ya sea para diseñar un controlador o un observador del estado.
 
 **(\*) Las abreviaturas están en inglés.**
 
 ## Módelo físico
 
-Mecanica y Circuito eléctrico equivalente
+![1](img/1_Motor_DC_Model.png)
+**Figura 1 - Módelo físico - Mecánico y Eléctrico**
 
-![1](img/1_esquema_mecanico_electrico_motor_dc.png)
-**[1] Módelo físico - Mecánico y Eléctrico**
+**Traducción de:
+ECE 758: Control System Implementation Laboratory
+Lab 2: Modeling and System Identification
+Rotary Electrodynamics of a DC Motor: Motor as Mechanical Capacitor
+Referencia [4] - PDF 4.3 y Referencia [1]**
 
-Los parametros físicos a hallar son:
+El sistema de la figura 1 es un modelo lineal con un motor DC con una carga estáticas y ejes rígidos. En el modelo podemos encontrar los siguientes parámetros:
+
+- $R_{m}\,[H]$ es la resistencia de entrada equivalente del motor (p.ej. el cable en las bobinas del inducido del motor).
+- $L_{a}\,[Ohm]$ es la inductancia de las bobinas del inducido del motor.
+- $i_{m}\,[A]$ es la corriente a través del motor. Debido a que el motor está en serie con todos los demás componentes eléctricos, esta corriente se comparte entre todos los componentes.
+- $v_{m}\,[V]$ es el voltaje en el motor. Como veremos, cuando el motor está conectado a cargas puramente inerciales, la relación $i_{m}-v_{m}$ coincide con la de un condensador. Es decir, la energía cinética almacenada en inercia rotacional induce un voltaje proporcional, y el par que se integra para incrementar esa energía cinética induce una corriente proporcional.
+- $K_{m}\,[V/(rad/s)]$ es una constante de proporcionalidad ("constante del motor") que relaciona la velocidad del motor $\omega_{m}$ con el voltaje del motor $v_{m}$ (la relación es $v_{m} = K_{m}\omega_{m}$). Porque la energia se conserva, $\tau_{m} = K_{m}i_{m}$.
+- $\tau_{m}\,[Nm = (k_g m^2)/s^2]$ es el par que entrega el motor a su eje de salida.
+- $\omega_{m}\,[rad/s]$ es la velocidad angular, es decir, derivada de la posición angular del eje del motor $\theta_{m}\,[rad]$.
+- $J_{m}\,[k_g m^2]$ es la inercia rotacional del eje de salida del motor. Por tanto, $\tau_{shaft}\,[Nm]$ es el par adicional requerido para rotar el eje de salida a una aceleración angular $\dot\omega_{m}\,[rad/s^{2}]$.
+- $K_{g}$ es la relación de transmisión de la caja de cambios interna del motor o del sistema de transmisión. La salida de la caja de cambios gira más lentamente que la entrada, pero se supone que la potencia transmitida a través de ella se conserva perfectamente (en la práctica, hay cierta pérdida por fricción o calor, pero se asume 0).
+- $\omega_{l}\,[rad/s]$ es la velocidad angular, es decir, derivada de la posición angular de la carga $\theta_{l}\,[rad]$, de la carga inercial giratoria.
+- $J_{l}\,[k_g m^2]$ es la inercia rotacional de la carga (un disco grande o una rueda). Por tanto, $\tau_{l}\,[Nm]$ es el par adicional necesario para rotar la carga con una aceleración angular $\dot\omega_{l}\,[rad/s^{2}]$.
+
+Este modelo newtoniano asume algunos componentes perfectamente eficientes y se descuida la fricción **(\*\*)** y la cuantificación digital.
+
+**(\*\*)** Vamos a modelar la fricción de todos los componentes como una única fricción que será proporcional a la velocidad. Obviamente, el valor será diferente si hay o no caja de cambios, pero a efectos prácticos, cuando compras un motor, vendrá con caja de cambios incorporada y será una fricción única, que se oprondrá al giro del motor, a la fuerza motriz, $K_{e}$.
+
+**En este punto**, vamos a suponer que solo tenemos desde la entrada de voltage hasta el eje de salida **(Motor shaft inertia)**, sin caja de cambios ni masa de carga.
+
+Las bobinas dentro de un motor de corriente continua giran a través de un campo magnético constante. A medida que gira cada bobina, los electrones que contiene se ven obligados a cruzar las líneas del campo magnético, lo que induce una fuerza sobre cada electrón. El campo de fuerza resultante a través de la bobina crea una diferencia energética entre los electrones en los extremos opuestos de la bobina, y esa diferencia energética se observa como un voltaje a través de los cables del motor. Por lo tanto, este voltaje a veces se denomina fuerza electromotriz (EMF) porque es una medida del campo de fuerza generado dentro del motor debido a su movimiento. [4]
+
+En general, el par generado por un motor de corriente continua (DC) es proporcional a la corriente del inducido y la fuerza del campo magnético. En este ejemplo, hasta el momento, el par del motor es proporcional solo a la corriente del inducido $i_{m}$ por un factor constante $K_m$ como se muestra en la siguiente ecuación. Esto se conoce como motor controlado por inducido.
+
+$$ \tau_m = K_m i_{m} $$
+
+La fuerza contraelectromotriz, la fuerza de fricción, $ e $, es proporcional a la velocidad angular del eje por un factor constante $ K_e $.
+
+$$ e = K_{e} \dot{\theta}_m = K_e \omega_{m} $$
+
+~~En unidades SI, el par motor y las constantes de fem inversa son iguales, es decir, $ K_t = K_e $; por lo tanto, usaremos $ K $ para representar tanto la constante de par del motor como la constante de fem inversa.~~ En la referencia [1] se asume este póstura, en este caso no podemos asumirlo, ya que más tarde introduciremos la caja de cambios, que hará que estas constantes no sean "iguales". 
+
+De la figura anterior, podemos derivar las siguientes ecuaciones de gobierno basadas en la segunda ley de Newton y la ley de voltaje de Kirchhoff, añadiendo la fuerza contraelectromotriz, la fuerza de fricción **(\*\*)**.
+
+$$ {L_{a}\frac{di_{m}}{dt}} + {R_{m}i_{m}} = v_{m} - K_e \omega_{m} $$
+
+$$ \tau_m = K_m i_{m} = \tau_{shaft} + \tau_{gm}$$
+
+Como no tenemos la caja cambios, el valor de $\tau_{gm} = 0$.
+
+$$ \tau_{shaft} = J_m \dot\omega_{m} + b_m\omega_{m}$$
+
+- $b_m\,[Nms]$ is motor viscous friction constant.
+
+Las ecuaciones resultantes son (de momento):
+
+$$ J_m \dot\omega_{m} + b_m\omega_{m} = K_m i_{m}$$
+
+$$ {L_{a}\frac{di_{m}}{dt}} + {R_{m}i_{m}} = v_{m} - K_e \omega_{m} $$
+
+En **espacio de estados** tendríamos las siguienta ecuación:
+
+$$ \dot{x} = Ax + Bu $$
+
+$$ \frac{d}{dt} \begin{bmatrix} \omega_m \\ i_m \end{bmatrix} = \begin{bmatrix} -\frac{b}{J_m} & \frac{K_m}{J_m} \\ -\frac{K_e}{L_a} & -\frac{R_m}{L_a} \end{bmatrix} \begin{bmatrix} \omega_m \\  i_m \end{bmatrix} + \begin{bmatrix} 0 \\  \frac{1}{L_a} \end{bmatrix} v_m $$
+
+
+### Incluyendo la caja de cambios
+
+$$ \tau_m = K_m i_{m} = $$ $$ = \tau_{shaft} + \tau_{gm} = $$ $$ = J_m \dot\omega_{m} - b_m\omega_{m} + \frac{1}{K_g} J_l \dot\omega_{gl} = $$ $$ = J_m \dot\omega_{m} - b_m\omega_{m} + \frac{1}{K_g} J_l \dot\omega_{gl} = $$
+
+Ahora la fricción se aplica sobre la carga de salida, por tanto, $\omega_{m}$ se sustituye por $\omega_{gm}$,
+
+$$ = J_m \dot\omega_{m} - b_m\omega_{gl} + \frac{1}{K_g} J_l \dot\omega_{gl} = $$ $$ = J_m K_g \dot\omega_{gl} - b_m\omega_{gl} + \frac{1}{K_g} J_l \dot\omega_{gl}$$
+
+$$ \omega = \omega_{gl}; \omega_{m} = \omega_{gm} $$
+
+**Ecuaciones resultantes**
+
+$$ K_m i_{m} = J_m K_g \dot\omega_{gl} - b_m\omega_{gl} + \frac{1}{K_g} J_l \dot\omega_{gl}$$
+$$ {L_{a}\frac{di_{m}}{dt}} + {R_{m}i_{m}} = v_{m} - K_e \omega_{m} $$
+
+
+## Módelo simplificado final de espacio de estados
+
+Reordenamos términos:
+
+$$ \dot\omega = -\frac{b_m}{K_gJ_m+\frac{1}{K_g}J_l} \omega_{m} + K_m i_{m}$$
+
+$$ \frac{di_{m}}{dt} = - \frac{K_e}{L_a} \omega_{m} - \frac{R_{m}}{L_a} i_{m} + \frac{1}{L_a} v_{m}  $$
+
+El resultado es:
+
+$$ \frac{d}{dt} \begin{bmatrix} \omega_m \\ i_m \end{bmatrix} = \begin{bmatrix} -\frac{b}{J_m} & \frac{K_m}{J_m} \\ -\frac{K_e}{L_a} & -\frac{R_m}{L_a} \end{bmatrix} \begin{bmatrix} \omega_m \\  i_m \end{bmatrix} + \begin{bmatrix} 0 \\  \frac{1}{L_a} \end{bmatrix} v_m $$
+
+
+## Aspectos prácticos
+
+### Convertir la salida del microcontrolador en voltage [V]
 
 
 ### Referencias: (Versiones en PDF recortadas como copia de seguridad y sus bibliografías)
@@ -25,9 +117,9 @@ Los parametros físicos a hallar son:
 
 ### [Cómo mostrar fórmulas matemáticas al estilo de LaTeX en Github en archivos Markdown](https://gist.github.com/a-rodin/fef3f543412d6e1ec5b6cf55bf197d7b)
 
-Ejemplo: <img src = "https://render.githubusercontent.com/render/math?math=e^{i \ p i} = -1">
+Ejemplo: $e^{i \ p i} = -1$
 
 Se escribiría de la siguiente forma: sin las comillas para mostrar la caja con el código.
 ```
-<img src = "https://render.githubusercontent.com/render/math?math=e^{i \ p i} = -1">
+$e^{i \ p i} = -1$
 ```
