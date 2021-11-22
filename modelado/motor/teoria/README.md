@@ -21,7 +21,7 @@ El sistema de la figura 1 es un modelo lineal con un motor DC con una carga est�
 - <img src="https://render.githubusercontent.com/render/math?math=L_{a}\,[Ohm]"> es la inductancia de las bobinas del inducido del motor.
 - <img src="https://render.githubusercontent.com/render/math?math=i_{m}\,[A]"> es la corriente a través del motor. Debido a que el motor está en serie con todos los demás componentes eléctricos, esta corriente se comparte entre todos los componentes.
 - <img src="https://render.githubusercontent.com/render/math?math=v_{m}\,[V]"> es el voltaje en el motor. Como veremos, cuando el motor está conectado a cargas puramente inerciales, la relación <img src="https://render.githubusercontent.com/render/math?math=i_{m}-v_{m}"> coincide con la de un condensador. Es decir, la energía cinética almacenada en inercia rotacional induce un voltaje proporcional, y el par que se integra para incrementar esa energía cinética induce una corriente proporcional.
-- <img src="https://render.githubusercontent.com/render/math?math=K_{m}\,[V/(rad/s)]"> es una constante de proporcionalidad ("constante del motor") que relaciona la velocidad del motor <img src="https://render.githubusercontent.com/render/math?math=\omega_{m}"> con el voltaje del motor <img src="https://render.githubusercontent.com/render/math?math=v_{m}"> (la relación es <img src="https://render.githubusercontent.com/render/math?math=v_{m} = K_{m}\omega_{m}">). Porque la energia se conserva, <img src="https://render.githubusercontent.com/render/math?math=\tau_{m} = K_{m}i_{m}">.
+- <img src="https://render.githubusercontent.com/render/math?math=K_{m}\,[V/(rad/s)]"> es una constante de proporcionalidad ("constante del motor") que relaciona la velocidad del motor <img src="https://render.githubusercontent.com/render/math?math=\omega_{m}"> con el voltaje del motor <img src="https://render.githubusercontent.com/render/math?math=v_{m}"> (la relación es <img src="https://render.githubusercontent.com/render/math?math=v_{m} = K_{m}\omega_{m}">). Porque la energia se conserva, <img src="https://render.githubusercontent.com/render/math?math=\tau_{m} = K_{m}i_{m}">. Esta constante también se conoce como constante de torque <img src="https://render.githubusercontent.com/render/math?math=K_{T}\,[Nm/A]">, dependiendo del modelo, las constantes usadas y las aproximaciones empleadas.
 - <img src="https://render.githubusercontent.com/render/math?math=\tau_{m}\,[Nm = (k_g m^2)/s^2]"> es el par que entrega el motor a su eje de salida.
 - <img src="https://render.githubusercontent.com/render/math?math=\omega_{m}\,[rad/s]"> es la velocidad angular, es decir, derivada de la posición angular del eje del motor <img src="https://render.githubusercontent.com/render/math?math=\theta_{m}\,[rad]">.
 - <img src="https://render.githubusercontent.com/render/math?math=J_{m}\,[k_g m^2]"> es la inercia rotacional del eje de salida del motor. Por tanto, <img src="https://render.githubusercontent.com/render/math?math=\tau_{shaft}\,[Nm]"> es el par adicional requerido para rotar el eje de salida a una aceleración angular <img src="https://render.githubusercontent.com/render/math?math=\dot\omega_{m}\,[rad/s^{2}]">.
@@ -98,7 +98,7 @@ Ahora la fricción se aplica sobre la carga de salida, podríamos añadir más t
 <img src="https://render.githubusercontent.com/render/math?math={L_{a}\frac{di_{m}}{dt}} %2B {R_{m}i_{m}} = v_{m} - K_e \omega_{m} ">
 
 
-## Modelo final en espacio de estados
+### Modelo final en espacio de estados
 
 Reordenamos términos:
 
@@ -113,6 +113,16 @@ El resultado es:
 <!---
 $\frac{d}{dt} \begin{bmatrix} \omega \\ i_m \end{bmatrix} = \begin{bmatrix} -\frac{b}{K_gJ_m+\frac{1}{K_g}J_l} & \frac{K_m}{K_gJ_m+\frac{1}{K_g}J_l} \\ -\frac{K_g K_e}{L_a} & -\frac{R_m}{L_a} \end{bmatrix} \begin{bmatrix} \omega \\  i_m \end{bmatrix} + \begin{bmatrix} 0 \\  \frac{1}{L_a} \end{bmatrix} v_m$
 -->
+
+**A efectos prácticos el modelo simple anterior, el modelo de la referencia [1], es práctico y más sencillo. Considerar las inercias de los diferentes elementos en un único elemento se puede asumir y seguir teniendo un buen modelo que refleje la realidad. Por tanto, usaremos el modelo más sencillo. Sólo hay que tener en consideración que <img src="https://render.githubusercontent.com/render/math?math=K_t"> y <img src="https://render.githubusercontent.com/render/math?math=K_e"> son diferentes, y más cuando hay una reductora. Serán valores diferentes.**
+
+<img src="https://render.githubusercontent.com/render/math?math=\dot{x} = Ax %2B Bu ">
+
+<!---
+$\frac{d}{dt} \begin{bmatrix} \omega_m \\ i_m \end{bmatrix} = \begin{bmatrix} -\frac{b}{J_m} & \frac{K_m}{J_m} \\ -\frac{K_e}{L_a} & -\frac{R_m}{L_a} \end{bmatrix} \begin{bmatrix} \omega_m \\  i_m \end{bmatrix} + \begin{bmatrix} 0 \\  \frac{1}{L_a} \end{bmatrix} v_m$
+-->
+
+![](img/SS3.png)
 
 ## Aspectos prácticos
 
@@ -136,8 +146,74 @@ Para obtener unos primeros valores iniciales, hay una serie de fórmulas que nos
 
 Una vez hemos planteado la anterior tabla, aplicamos las siguientes fórmulas que podemos extraer de la referencia [3].
 
-### Convertir la salida del microcontrolador en voltage [V]
+![](img/SS3.png)
 
+**Calcular la resistencia interna**
+<img src="https://render.githubusercontent.com/render/math?math=R_m = \frac{V}{I_{(stall)}} = \frac{12 V}{5.2 A} = 2.3 \Omega">
+
+**Calcular la constante de torque**
+<img src="https://render.githubusercontent.com/render/math?math=K_T = \frac{T_{(Stall)}}{I_{(stall)} - I_{(No Load)}} = \frac{2.65 Nm}{5.2 A - 0.11 A} = 0.52 \frac{Nm}{A}">
+
+**Calcular la contraelectromotriz**
+S = speed = velocidad angular 
+<img src="https://render.githubusercontent.com/render/math?math=K_e = \frac{V - I*R}{S} = \frac{12 - 2.3*0.11}{15.7} = 0.748 \frac{V}{rad/s}">
+<img src="https://render.githubusercontent.com/render/math?math=K_e = \frac{V - I*R}{S} = \frac{12 - 2.3*0.68}{13.6} = 0.767 \frac{V}{rad/s}">
+<img src="https://render.githubusercontent.com/render/math?math=K_e = \frac{V - I*R}{S} = \frac{12 - 2.3*1.37}{7.65} = 0.787 \frac{V}{rad/s}">
+
+Promediamos los valores y obtenemos:
+<img src="https://render.githubusercontent.com/render/math?math=K_e = \frac{V - I*R}{S} = \frac{0.748 + 0.767 + 0.787}{3} = 0.767 \frac{V}{rad/s}">
+
+**Para calcular el resto de parametros se puede realizar de varias formas, una de ellas es estimar los valores mediante datos de entrada salida y el modelo [2]. Que son:**
+
+**Momento de inertia, Inductancia eléctrica y constante de fricción viscosa del motor** y utilizamos algunos valores iniciales como base. 
+
+**Momento de inercia [Kg m^2]** 
+<img src="https://render.githubusercontent.com/render/math?math=J = 0.00001">  
+**Constante de fricción viscosa [N m s]** 
+<img src="https://render.githubusercontent.com/render/math?math=b = 0.1">  
+**Inductancia eléctrica [H]** 
+<img src="https://render.githubusercontent.com/render/math?math=L = 0.1">
+
+Los pasos que hemos seguido para el ajuste de parametros son, ver primero la respuesta del sistema ante escalones, tanto con valores positivos, con valores negativos. 
+
+Hemos ejecutado unos parametros base, como son los anteriormente descritos, estos nos dan una referencia a seguir. Pasos:
+1. Ajustar la constante <img src="https://render.githubusercontent.com/render/math?math=K_e"> hasta que la ganancia tome el mismo valor la salida en regimen estacionario.
+2. Ejecutar el algoritmo de estimación con el simulink proporcionado junto con la aplicación de Parameter Estimation, y así ajustar finamente los parametros del momento de inercia, la constante de fricción viscosa y la inductancia eléctrica.
+
+Estos son los resultados obtenidos:
+
+![](img/ident_model.png)
+
+Como vemos son unos resultados con un modelo bastante parecido y con resultados satisfactorios. También se podría utilizar para estimar el torque.
+
+Y los parametros son:
+
+**Resistencia interna [Ohm]** 
+<img src="https://render.githubusercontent.com/render/math?math=R = 2.3">  
+**Constante de torque [(N*m)/A]** 
+<img src="https://render.githubusercontent.com/render/math?math=K_T = 0.52">  
+**Constante electromotriz [V/(rad/s)]** 
+<img src="https://render.githubusercontent.com/render/math?math=K_e = 0.2557">
+**Momento de inercia [Kg*m^2]** 
+<img src="https://render.githubusercontent.com/render/math?math=J = 0.00001">  
+**Constante de fricción viscosa [N\*m*s]** 
+<img src="https://render.githubusercontent.com/render/math?math=b = 0.1">  
+**Inductancia eléctrica [H]** 
+<img src="https://render.githubusercontent.com/render/math?math=L = 0.1">
+
+### Como traducir la salida del microcontrolador en PWM a voltage [V]
+
+Este aspecto es sencillo, aunque no se suele explicar, se da por asumido, simplemente es una relación de proporcionalidad entre el valor del PWM y el valor de voltage de referencia del sistema, por ejemplo, el voltage del sistema que he empleado es 12V. Y por otra parte, la resolución del PWM de este experimento, del MCU, es de 12 bits, es decir, un rango de valores de [0-4095], es decir, si tomamos como valor del PWM a 4095, la salida al motor que toma el driver es de 12V.
+
+<img src="https://render.githubusercontent.com/render/math?math=K_v = 12/4096 = 0.002929">
+
+Si tenemos una bateria y queremos que el sistema funcione según el modelo dado, podemos estar midiendo el voltage de la bateria a una baja frecuencia o con un filtro con una frecuencia de corte baja para poder tener un valor de la referencia en tiempo real y así hacer la conversión en tiempo real. 
+
+Para mis proyectos recientes, he empleado este sensor que calidad precio proporciona gran rendimiento y es sencillo de calibrar y usar, y puedes obtener valores de voltage y amperaje en tiempo real.
+
+[DF Robot - SEN0291 - Gravity: I2C Digital Wattmeter](https://wiki.dfrobot.com/Gravity:%20I2C%20Digital%20Wattmeter%20SKU:%20SEN0291)
+
+![](img/sensor.jpg)
 
 ### Referencias: (Versiones en PDF recortadas como copia de seguridad y sus bibliografías)
 1. [Control Tutorials for MATLAB and Simulink (CTMS) - DC Motor Speed: System Modeling](https://ctms.engin.umich.edu/CTMS/index.php?example=MotorSpeed&section=SystemModeling) 
@@ -146,7 +222,6 @@ Una vez hemos planteado la anterior tabla, aplicamos las siguientes fórmulas qu
 4. [Modular Circuits - Motor Modeling](https://www.modularcircuits.com/blog/articles/bridge-to-the-far-side/motor-modeling/)
 5. [Control Automático Educación - Modelo de Motor DC](https://controlautomaticoeducacion.com/analisis-de-sistemas/modelo-de-motor-dc/)
 6. [Modelo Matemático MOTOR DC ⭐️ Explicación y SIMULINK [Parte 1]](https://www.youtube.com/watch?v=d1xfirFBd4Q) - [Modelo Matemático MOTOR DC ⭐️ Parámetros Experimentales [Parte 2] - DFRobot](https://www.youtube.com/watch?v=av7eS0-lWtU)
-- [Datasheet - vnh3asp30-e](https://www.st.com/resource/en/datasheet/vnh3asp30.pdf)
 - [Pololu Metal Gearmotors - 70:1 Metal Gearmotor 37Dx70L mm 12V with 64 CPR Encoder](https://www.pololu.com/product/4754) - [Datasheet](https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf)
 
 ### [Cómo mostrar fórmulas matemáticas al estilo de LaTeX en Github en archivos Markdown](https://gist.github.com/a-rodin/fef3f543412d6e1ec5b6cf55bf197d7b)
