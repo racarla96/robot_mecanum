@@ -149,18 +149,25 @@ Una vez hemos planteado la anterior tabla, aplicamos las siguientes fórmulas qu
 ![](img/SS3.png)
 
 **Calcular la resistencia interna**
+
 <img src="https://render.githubusercontent.com/render/math?math=R_m = \frac{V}{I_{(stall)}} = \frac{12 V}{5.2 A} = 2.3 \Omega">
 
 **Calcular la constante de torque**
+
 <img src="https://render.githubusercontent.com/render/math?math=K_T = \frac{T_{(Stall)}}{I_{(stall)} - I_{(No Load)}} = \frac{2.65 Nm}{5.2 A - 0.11 A} = 0.52 \frac{Nm}{A}">
 
 **Calcular la contraelectromotriz**
+
 S = speed = velocidad angular 
+
 <img src="https://render.githubusercontent.com/render/math?math=K_e = \frac{V - I*R}{S} = \frac{12 - 2.3*0.11}{15.7} = 0.748 \frac{V}{rad/s}">
+
 <img src="https://render.githubusercontent.com/render/math?math=K_e = \frac{V - I*R}{S} = \frac{12 - 2.3*0.68}{13.6} = 0.767 \frac{V}{rad/s}">
+
 <img src="https://render.githubusercontent.com/render/math?math=K_e = \frac{V - I*R}{S} = \frac{12 - 2.3*1.37}{7.65} = 0.787 \frac{V}{rad/s}">
 
 Promediamos los valores y obtenemos:
+
 <img src="https://render.githubusercontent.com/render/math?math=K_e = \frac{V - I*R}{S} = \frac{0.748 + 0.767 + 0.787}{3} = 0.767 \frac{V}{rad/s}">
 
 **Para calcular el resto de parametros se puede realizar de varias formas, una de ellas es estimar los valores mediante datos de entrada salida y el modelo [2]. Que son:**
@@ -168,10 +175,15 @@ Promediamos los valores y obtenemos:
 **Momento de inertia, Inductancia eléctrica y constante de fricción viscosa del motor** y utilizamos algunos valores iniciales como base. 
 
 **Momento de inercia [Kg m^2]** 
+
 <img src="https://render.githubusercontent.com/render/math?math=J = 0.00001">  
+
 **Constante de fricción viscosa [N m s]** 
+
 <img src="https://render.githubusercontent.com/render/math?math=b = 0.1">  
+
 **Inductancia eléctrica [H]** 
+
 <img src="https://render.githubusercontent.com/render/math?math=L = 0.1">
 
 Los pasos que hemos seguido para el ajuste de parametros son, ver primero la respuesta del sistema ante escalones, tanto con valores positivos, con valores negativos. 
@@ -189,16 +201,27 @@ Como vemos son unos resultados con un modelo bastante parecido y con resultados 
 Y los parametros son:
 
 **Resistencia interna [Ohm]** 
+
 <img src="https://render.githubusercontent.com/render/math?math=R = 2.3">  
+
 **Constante de torque [(N*m)/A]** 
+
 <img src="https://render.githubusercontent.com/render/math?math=K_T = 0.52">  
+
 **Constante electromotriz [V/(rad/s)]** 
+
 <img src="https://render.githubusercontent.com/render/math?math=K_e = 0.2557">
+
 **Momento de inercia [Kg*m^2]** 
+
 <img src="https://render.githubusercontent.com/render/math?math=J = 0.00001">  
+
 **Constante de fricción viscosa [N\*m*s]** 
+
 <img src="https://render.githubusercontent.com/render/math?math=b = 0.1">  
+
 **Inductancia eléctrica [H]** 
+
 <img src="https://render.githubusercontent.com/render/math?math=L = 0.1">
 
 ### Como traducir la salida del microcontrolador en PWM a voltage [V]
