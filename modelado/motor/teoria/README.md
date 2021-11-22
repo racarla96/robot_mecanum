@@ -134,7 +134,7 @@ Para obtener unos primeros valores iniciales, hay una serie de fórmulas que nos
 |   MAX. EFICIENCIA   |     0.31    |        13.6       |      0.68      |
 |    MAX. POTENCIA    |     1.37    |        7.65       |       2.6      |
 
-Una vez hemos planteado la anterior tabla, aplicamos las siguientes fórmulas.
+Una vez hemos planteado la anterior tabla, aplicamos las siguientes fórmulas que podemos extraer de la referencia [3].
 
 ### Convertir la salida del microcontrolador en voltage [V]
 
@@ -145,7 +145,7 @@ Una vez hemos planteado la anterior tabla, aplicamos las siguientes fórmulas.
 3. [Modular Circuits - How to Read Motor Datasheets](https://www.modularcircuits.com/blog/articles/bridge-to-the-far-side/how-to-read-motor-datasheets/)
 4. [Modular Circuits - Motor Modeling](https://www.modularcircuits.com/blog/articles/bridge-to-the-far-side/motor-modeling/)
 5. [Control Automático Educación - Modelo de Motor DC](https://controlautomaticoeducacion.com/analisis-de-sistemas/modelo-de-motor-dc/)
-6. 
+6. [Modelo Matemático MOTOR DC ⭐️ Explicación y SIMULINK [Parte 1]](https://www.youtube.com/watch?v=d1xfirFBd4Q) - [Modelo Matemático MOTOR DC ⭐️ Parámetros Experimentales [Parte 2] - DFRobot](https://www.youtube.com/watch?v=av7eS0-lWtU)
 - [Datasheet - vnh3asp30-e](https://www.st.com/resource/en/datasheet/vnh3asp30.pdf)
 - [Pololu Metal Gearmotors - 70:1 Metal Gearmotor 37Dx70L mm 12V with 64 CPR Encoder](https://www.pololu.com/product/4754) - [Datasheet](https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf)
 
