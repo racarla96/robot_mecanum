@@ -122,7 +122,7 @@ $\frac{d}{dt} \begin{bmatrix} \omega \\ i_m \end{bmatrix} = \begin{bmatrix} -\fr
 $\frac{d}{dt} \begin{bmatrix} \omega_m \\ i_m \end{bmatrix} = \begin{bmatrix} -\frac{b}{J_m} & \frac{K_m}{J_m} \\ -\frac{K_e}{L_a} & -\frac{R_m}{L_a} \end{bmatrix} \begin{bmatrix} \omega_m \\  i_m \end{bmatrix} + \begin{bmatrix} 0 \\  \frac{1}{L_a} \end{bmatrix} v_m$
 -->
 
-![](img/SS3.png)
+<img src="img/SS3.png" alt="drawing" width="400"/>
 
 ## Aspectos prácticos
 
@@ -146,7 +146,7 @@ Para obtener unos primeros valores iniciales, hay una serie de fórmulas que nos
 
 Una vez hemos planteado la anterior tabla, aplicamos las siguientes fórmulas que podemos extraer de la referencia [3].
 
-![](img/SS3.png)
+<img src="img/SS3.png" alt="drawing" width="400"/>
 
 **Calcular la resistencia interna**
 
@@ -214,15 +214,15 @@ Y los parametros son:
 
 **Momento de inercia [Kg*m^2]** 
 
-<img src="https://render.githubusercontent.com/render/math?math=J = 0.00001">  
+<img src="https://render.githubusercontent.com/render/math?math=J = 0044665">  
 
 **Constante de fricción viscosa [N\*m*s]** 
 
-<img src="https://render.githubusercontent.com/render/math?math=b = 0.1">  
+<img src="https://render.githubusercontent.com/render/math?math=b = 0.108">  
 
 **Inductancia eléctrica [H]** 
 
-<img src="https://render.githubusercontent.com/render/math?math=L = 0.1">
+<img src="https://render.githubusercontent.com/render/math?math=L = 0.101">
 
 ### Como traducir la salida del microcontrolador en PWM a voltage [V]
 
@@ -236,7 +236,7 @@ Para mis proyectos recientes, he empleado este sensor que calidad precio proporc
 
 [DF Robot - SEN0291 - Gravity: I2C Digital Wattmeter](https://wiki.dfrobot.com/Gravity:%20I2C%20Digital%20Wattmeter%20SKU:%20SEN0291)
 
-![](img/sensor.jpg)
+<img src="img/sensor.jpg" alt="drawing" width="200"/>
 
 ### Referencias: (Versiones en PDF recortadas como copia de seguridad y sus bibliografías)
 1. [Control Tutorials for MATLAB and Simulink (CTMS) - DC Motor Speed: System Modeling](https://ctms.engin.umich.edu/CTMS/index.php?example=MotorSpeed&section=SystemModeling) 
