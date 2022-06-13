@@ -52,5 +52,19 @@ AA_MOTOR_MODEL
 % EXP13_SL4 % SENS NT plus H Steps Ahead AND NOISE - P = 0.1
 % EXP14_SL4 % SENS NT plus H Steps Ahead AND NOISE - P = 0.2
 % EXP15_SL4 % SENS NT plus H Steps Ahead AND NOISE - P = 0.3
-EXP16_SL4 % SENS NT plus H Steps Ahead AND NOISE - P = 0.4
+% EXP16_SL4 % SENS NT plus H Steps Ahead AND NOISE - P = 0.4
 
+%% EXPERIMENTO 5 - EVENTS SC
+% AUMENTADO EL NÚMERO DE H Steps Ahead 
+% EXP17_SL5 % SENS NT plus H Steps Ahead AND NOISE - P = 0.1
+% EXP18_SL5 % SENS NT plus H Steps Ahead AND NOISE - P = 0.2
+EXP19_SL5 % SENS NT plus H Steps Ahead AND NOISE - P = 0.3
+
+%% EXPERIMENTO 6 - TIME-VARIYING
+% EXP20_SL6 % SENS NT plus H Steps Ahead AND NOISE - P = 0.3
+
+%% EXPERIMENTO 7 - EVENTS SC con TIME-VARIYING
+
+
+%% EXPERIMENTO 7 - EVENTS SC Dynamic (A renombrar)
+%EXP21_SL7 % SENS NT plus H Steps Ahead AND NOISE - P = 0.3
