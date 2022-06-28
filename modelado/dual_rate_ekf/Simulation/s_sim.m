@@ -145,7 +145,7 @@ id = id + 1;
 
 simulation(id).name        = "EVEKF 0.1s DP 0.6";  % Name of the experiment.
 simulation(id).plot_name   = "EVEKF 0.1s DP 0.6";  % Legend Name for plots
-simulation(id).exp_name    = "EXP6";      % Name experiment for slx, script and folder results
+simulation(id).exp_name    = "EXP";      % Name experiment for slx, script and folder results
 simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
 simulation(id).showSimOn   = 0;     % See environment running
 simulation(id).storeData   = 0;     % Store data on the folder experiment
