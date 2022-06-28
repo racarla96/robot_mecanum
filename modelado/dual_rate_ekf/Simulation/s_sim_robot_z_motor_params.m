@@ -31,8 +31,9 @@ DC_Joint_J = 0.192319441127320; % Joint inertia
 DC_Motor_V = 12;
 
 % Controller Discrete
-DC_Motor_P = 0.825; % Kp
-DC_Motor_I = 8.25/4; % Ki
+DC_Motor_P = 0.825/4; % Kp
+DC_Motor_I = 1; % Ki
+DC_Motor_D = 0.4; % Ki
 
 DC_Motor_Upper_Sat_Ref = 18;
 DC_Motor_Lower_Sat_Ref = -18;
