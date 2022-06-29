@@ -5,6 +5,6 @@ SIM_simulation_time = 10; % segundos
 
 Traj_id = 1;
 if Traj_id == 1 % Trajectories - Lissajous    
-   SIM_simulation_time = 200; % segundos 
+   SIM_simulation_time = 500; % segundos 
    s_TrajectoryGeneration_Lissajous
 end

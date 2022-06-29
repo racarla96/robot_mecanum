@@ -16,13 +16,13 @@ Simulink.Bus.createObject('SU_Packet_CA_Bus_Creator','SU_Packet_CA_Bus_Creator/b
 % %%
 % % CHANNELS
 % SENSOR TO CONTROLLER
-SC_DP_P = 0.3;
+SC_DP_P = 0;
 SC_DP_S = 4050;
 SC_VD_ETA = 0.05;
 SC_VD_PHI = 0.08;
 SC_VD_S = 4000;
 % CONTROLLER TO ACTUATOR
-CA_DP_P = 0.3;
+CA_DP_P = 0;
 CA_DP_S = 6000;
 CA_VD_ETA = 0.05;
 CA_VD_PHI = 0.08;

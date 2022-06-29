@@ -25,8 +25,12 @@ SIM_CTRL_Period_N = 1;
 %%% Simulations structure %%%
 id = 1;
 
-simulation(id).name        = "EVEKF 0.1s";  % Name of the experiment.
-simulation(id).plot_name   = "EVEKF 0.1s";  % Legend Name for plots
+%%%%%%%%%%%%%%%%
+% NOMINAL CASE %
+%%%%%%%%%%%%%%%%
+
+simulation(id).name        = "EKF 0.1s";  % Name of the experiment.
+simulation(id).plot_name   = "EKF 0.1s";  % Legend Name for plots
 simulation(id).exp_name    = "EXP0";      % Name experiment for slx, script and folder results
 simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
 simulation(id).showSimOn   = 0;     % See environment running
@@ -38,192 +42,473 @@ simulation(id).data        = [];
 simulation(id).J1          = 0;
 simulation(id).J2          = 0;
 simulation(id).J3          = 0;
-simulation(id).J4          = 0;
-simulation(id).J5          = 0;
 simulation(id).line        = ".";
 simulation(id).color       = '#0082BD';
 id = id + 1;
 
-%%%%%%%%%%%%%%%%%%
-% NO STEPS AHEAD %
-%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-simulation(id).name        = "EVEKF 0.1s DP 0.1";  % Name of the experiment.
-simulation(id).plot_name   = "EVEKF 0.1s DP 0.1";  % Legend Name for plots
-simulation(id).exp_name    = "EXP1";      % Name experiment for slx, script and folder results
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% NO STEPS AHEAD AND NO DUALRATE %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% simulation(id).name        = "EKF 0.1s DP 0.1";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.1";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP1";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 1; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.2";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.2";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP2";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 1; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.3";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.3";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP3";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 1; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.4";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.4";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP4";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 1; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.5";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.5";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP5";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 1; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.6";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.6";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP6";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 1; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 
+% simulation(id).name        = "EKF 0.1s N=2";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s N=2";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP0N2";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 2; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.1 N=2";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.1 N=2";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP1N2";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 2; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.2 N=2";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.2 N=2";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP2N2";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 2; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.3 N=2";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.3 N=2";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP3N2";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 2; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.4 N=2";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.4 N=2";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP4N2";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 2; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.5 N=2";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.5 N=2";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP5N2";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 2; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.6 N=2";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.6 N=2";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP6N2";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 2; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 
+% simulation(id).name        = "EKF 0.1s N=3";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s N=3";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP0N3";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 3; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.1 N=3";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.1 N=3";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP1N3";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 3; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.2 N=3";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.2 N=3";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP2N3";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 3; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.3 N=3";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.3 N=3";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP3N3";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 3; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.4 N=3";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.4 N=3";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP4N3";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 3; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 
+% simulation(id).name        = "EKF 0.1s N=4";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s N=4";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP0N4";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 2; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.1 N=4";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.1 N=4";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP1N4";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 4; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+% 
+% simulation(id).name        = "EKF 0.1s DP 0.2 N=4";  % Name of the experiment.
+% simulation(id).plot_name   = "EKF 0.1s DP 0.2 N=4";  % Legend Name for plots
+% simulation(id).exp_name    = "EXP2N4";      % Name experiment for slx, script and folder results
+% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
+% simulation(id).showSimOn   = 0;     % See environment running
+% simulation(id).storeData   = 0;     % Store data on the folder experiment
+% simulation(id).storeVid    = 0;     % Automatic video store
+% simulation(id).T           = 0.1; % Period - seg
+% simulation(id).N           = 4; % Period - multiplos de T
+% simulation(id).data        = [];
+% simulation(id).J1          = 0;
+% simulation(id).J2          = 0;
+% simulation(id).J3          = 0;
+% simulation(id).line        = ".";
+% simulation(id).color       = '#0082BD';
+% id = id + 1;
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% NO STEPS AHEAD AND WITH +++++ DUALRATE %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+simulation(id).name        = "DREKF 0.1s DP 0.1 N=2";  % Name of the experiment.
+simulation(id).plot_name   = "DREKF 0.1s DP 0.1 N=2";  % Legend Name for plots
+simulation(id).exp_name    = "EXP1N2DR";      % Name experiment for slx, script and folder results
 simulation(id).simOn       = 1;     % if no sim, load data from file, but if data no exist, run simulation
 simulation(id).showSimOn   = 1;     % See environment running
 simulation(id).storeData   = 1;     % Store data on the folder experiment
 simulation(id).storeVid    = 0;     % Automatic video store
 simulation(id).T           = 0.1; % Period - seg
-simulation(id).N           = 1; % Period - multiplos de T
+simulation(id).N           = 2; % Period - multiplos de T
 simulation(id).data        = [];
 simulation(id).J1          = 0;
 simulation(id).J2          = 0;
 simulation(id).J3          = 0;
-simulation(id).J4          = 0;
-simulation(id).J5          = 0;
 simulation(id).line        = ".";
 simulation(id).color       = '#0082BD';
 id = id + 1;
 
-simulation(id).name        = "EVEKF 0.1s DP 0.2";  % Name of the experiment.
-simulation(id).plot_name   = "EVEKF 0.1s DP 0.2";  % Legend Name for plots
-simulation(id).exp_name    = "EXP2";      % Name experiment for slx, script and folder results
-simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
-simulation(id).showSimOn   = 0;     % See environment running
-simulation(id).storeData   = 0;     % Store data on the folder experiment
+simulation(id).name        = "DREKF 0.1s DP 0.1 N=2";  % Name of the experiment.
+simulation(id).plot_name   = "DREKF 0.1s DP 0.1 N=2";  % Legend Name for plots
+simulation(id).exp_name    = "EXP1N2DR";      % Name experiment for slx, script and folder results
+simulation(id).simOn       = 1;     % if no sim, load data from file, but if data no exist, run simulation
+simulation(id).showSimOn   = 1;     % See environment running
+simulation(id).storeData   = 1;     % Store data on the folder experiment
 simulation(id).storeVid    = 0;     % Automatic video store
 simulation(id).T           = 0.1; % Period - seg
-simulation(id).N           = 1; % Period - multiplos de T
+simulation(id).N           = 2; % Period - multiplos de T
 simulation(id).data        = [];
 simulation(id).J1          = 0;
 simulation(id).J2          = 0;
 simulation(id).J3          = 0;
-simulation(id).J4          = 0;
-simulation(id).J5          = 0;
 simulation(id).line        = ".";
 simulation(id).color       = '#0082BD';
 id = id + 1;
 
-simulation(id).name        = "EVEKF 0.1s DP 0.3";  % Name of the experiment.
-simulation(id).plot_name   = "EVEKF 0.1s DP 0.3";  % Legend Name for plots
-simulation(id).exp_name    = "EXP3";      % Name experiment for slx, script and folder results
-simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
-simulation(id).showSimOn   = 0;     % See environment running
-simulation(id).storeData   = 0;     % Store data on the folder experiment
+simulation(id).name        = "DREKF 0.1s DP 0.1 N=2";  % Name of the experiment.
+simulation(id).plot_name   = "DREKF 0.1s DP 0.1 N=2";  % Legend Name for plots
+simulation(id).exp_name    = "EXP1N2DR";      % Name experiment for slx, script and folder results
+simulation(id).simOn       = 1;     % if no sim, load data from file, but if data no exist, run simulation
+simulation(id).showSimOn   = 1;     % See environment running
+simulation(id).storeData   = 1;     % Store data on the folder experiment
 simulation(id).storeVid    = 0;     % Automatic video store
 simulation(id).T           = 0.1; % Period - seg
-simulation(id).N           = 1; % Period - multiplos de T
+simulation(id).N           = 2; % Period - multiplos de T
 simulation(id).data        = [];
 simulation(id).J1          = 0;
 simulation(id).J2          = 0;
 simulation(id).J3          = 0;
-simulation(id).J4          = 0;
-simulation(id).J5          = 0;
 simulation(id).line        = ".";
 simulation(id).color       = '#0082BD';
 id = id + 1;
 
-simulation(id).name        = "EVEKF 0.1s DP 0.4";  % Name of the experiment.
-simulation(id).plot_name   = "EVEKF 0.1s DP 0.4";  % Legend Name for plots
-simulation(id).exp_name    = "EXP4";      % Name experiment for slx, script and folder results
-simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
-simulation(id).showSimOn   = 0;     % See environment running
-simulation(id).storeData   = 0;     % Store data on the folder experiment
+simulation(id).name        = "DREKF 0.1s DP 0.1 N=2";  % Name of the experiment.
+simulation(id).plot_name   = "DREKF 0.1s DP 0.1 N=2";  % Legend Name for plots
+simulation(id).exp_name    = "EXP1N2DR";      % Name experiment for slx, script and folder results
+simulation(id).simOn       = 1;     % if no sim, load data from file, but if data no exist, run simulation
+simulation(id).showSimOn   = 1;     % See environment running
+simulation(id).storeData   = 1;     % Store data on the folder experiment
 simulation(id).storeVid    = 0;     % Automatic video store
 simulation(id).T           = 0.1; % Period - seg
-simulation(id).N           = 1; % Period - multiplos de T
+simulation(id).N           = 2; % Period - multiplos de T
 simulation(id).data        = [];
 simulation(id).J1          = 0;
 simulation(id).J2          = 0;
 simulation(id).J3          = 0;
-simulation(id).J4          = 0;
-simulation(id).J5          = 0;
 simulation(id).line        = ".";
 simulation(id).color       = '#0082BD';
 id = id + 1;
 
-simulation(id).name        = "EVEKF 0.1s DP 0.5";  % Name of the experiment.
-simulation(id).plot_name   = "EVEKF 0.1s DP 0.5";  % Legend Name for plots
-simulation(id).exp_name    = "EXP5";      % Name experiment for slx, script and folder results
-simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
-simulation(id).showSimOn   = 0;     % See environment running
-simulation(id).storeData   = 0;     % Store data on the folder experiment
+simulation(id).name        = "DREKF 0.1s DP 0.1 N=2";  % Name of the experiment.
+simulation(id).plot_name   = "DREKF 0.1s DP 0.1 N=2";  % Legend Name for plots
+simulation(id).exp_name    = "EXP1N2DR";      % Name experiment for slx, script and folder results
+simulation(id).simOn       = 1;     % if no sim, load data from file, but if data no exist, run simulation
+simulation(id).showSimOn   = 1;     % See environment running
+simulation(id).storeData   = 1;     % Store data on the folder experiment
 simulation(id).storeVid    = 0;     % Automatic video store
 simulation(id).T           = 0.1; % Period - seg
-simulation(id).N           = 1; % Period - multiplos de T
+simulation(id).N           = 2; % Period - multiplos de T
 simulation(id).data        = [];
 simulation(id).J1          = 0;
 simulation(id).J2          = 0;
 simulation(id).J3          = 0;
-simulation(id).J4          = 0;
-simulation(id).J5          = 0;
 simulation(id).line        = ".";
 simulation(id).color       = '#0082BD';
 id = id + 1;
-
-simulation(id).name        = "EVEKF 0.1s DP 0.6";  % Name of the experiment.
-simulation(id).plot_name   = "EVEKF 0.1s DP 0.6";  % Legend Name for plots
-simulation(id).exp_name    = "EXP";      % Name experiment for slx, script and folder results
-simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
-simulation(id).showSimOn   = 0;     % See environment running
-simulation(id).storeData   = 0;     % Store data on the folder experiment
-simulation(id).storeVid    = 0;     % Automatic video store
-simulation(id).T           = 0.1; % Period - seg
-simulation(id).N           = 1; % Period - multiplos de T
-simulation(id).data        = [];
-simulation(id).J1          = 0;
-simulation(id).J2          = 0;
-simulation(id).J3          = 0;
-simulation(id).J4          = 0;
-simulation(id).J5          = 0;
-simulation(id).line        = ".";
-simulation(id).color       = '#0082BD';
-id = id + 1;
-
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%
-% simulation(id).name        = "DREKF 0.1s N=5";  % Name of the experiment.
-% simulation(id).plot_name   = "DREKF 0.1s N=5";  % Legend Name for plots
-% simulation(id).exp_name    = "EXP8";      % Name experiment for slx, script and folder results
-% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
-% simulation(id).showSimOn   = 0;     % See environment running
-% simulation(id).storeData   = 0;     % Store data on the folder experiment
-% simulation(id).storeVid    = 0;     % Automatic video store
-% simulation(id).T           = 0.1; % Period - seg
-% simulation(id).N           = 5; % Period - multiplos de T
-% simulation(id).data        = [];
-% simulation(id).J1          = 0;
-% simulation(id).J2          = 0;
-% simulation(id).J3          = 0;
-% simulation(id).J4          = 0;
-% simulation(id).J5          = 0;
-% simulation(id).line        = ".";
-% simulation(id).color       = '#0082BD';
-% id = id + 1;
-% 
-% simulation(id).name        = "DREKF 0.1s N=10";  % Name of the experiment.
-% simulation(id).plot_name   = "DREKF 0.1s N=10";  % Legend Name for plots
-% simulation(id).exp_name    = "EXP9";      % Name experiment for slx, script and folder results
-% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
-% simulation(id).showSimOn   = 0;     % See environment running
-% simulation(id).storeData   = 0;     % Store data on the folder experiment
-% simulation(id).storeVid    = 0;     % Automatic video store
-% simulation(id).T           = 0.1; % Period - seg
-% simulation(id).N           = 10; % Period - multiplos de T
-% simulation(id).data        = [];
-% simulation(id).J1          = 0;
-% simulation(id).J2          = 0;
-% simulation(id).J3          = 0;
-% simulation(id).J4          = 0;
-% simulation(id).J5          = 0;
-% simulation(id).line        = ".";
-% simulation(id).color       = '#0082BD';
-% id = id + 1;
-% 
-% simulation(id).name        = "DREKF 0.1s N=20";  % Name of the experiment.
-% simulation(id).plot_name   = "DREKF 0.1s N=20";  % Legend Name for plots
-% simulation(id).exp_name    = "EXP10";      % Name experiment for slx, script and folder results
-% simulation(id).simOn       = 0;     % if no sim, load data from file, but if data no exist, run simulation
-% simulation(id).showSimOn   = 0;     % See environment running
-% simulation(id).storeData   = 0;     % Store data on the folder experiment
-% simulation(id).storeVid    = 0;     % Automatic video store
-% simulation(id).T           = 0.1; % Period - seg
-% simulation(id).N           = 20; % Period - multiplos de T
-% simulation(id).data        = [];
-% simulation(id).J1          = 0;
-% simulation(id).J2          = 0;
-% simulation(id).J3          = 0;
-% simulation(id).J4          = 0;
-% simulation(id).J5          = 0;
-% simulation(id).line        = ".";
-% simulation(id).color       = '#0082BD';
-% id = id + 1;
-% 
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Conclusiones en este punto,
 % el parametro epsilon tiene efecto directo en cuanto la probabilidad de
@@ -345,32 +630,32 @@ fprintf("\n");
 fprintf("ÍNDICE DE COSTES");
 fprintf("\n");
 
-% Lmax = zeros(SIM_N, 1);
-% for i=SIM_range
-%     data = simulation(i).data;
-%     
-%     end_ref_est_E = get(data,'end_ref').Values.Data;
-% 
-%     L = find(end_ref_est_E, 1, 'first') + 15;
-%     if(isempty(L))
-%        L = length(end_ref_est_E);
-%        fprintf("\n");
-%        disp(simulation(i).name + " - Caution: The simulation has not reached all references");
-%     end
-% 
-%     if(L > length(end_ref_est_E))
-%        L = length(end_ref_est_E);
-%     end
-% 
-%     Lmax(i) = L;   
-% end
-
-Lmax = zeros(SIM_N, 1); 
+Lmax = zeros(SIM_N, 1);
 for i=SIM_range
     data = simulation(i).data;
-X_real  = get(data,'pose_real').Values.Data(:,1); 
-    Lmax(i) = length(X_real);
+    
+    end_ref_est_E = get(data,'end_ref').Values.Data;
+
+    L = find(end_ref_est_E, 1, 'first') + 15;
+    if(isempty(L))
+       L = length(end_ref_est_E);
+       fprintf("\n");
+       disp(simulation(i).name + " - Caution: The simulation has not reached all references");
+    end
+
+    if(L > length(end_ref_est_E))
+       L = length(end_ref_est_E);
+    end
+
+    Lmax(i) = L;   
 end
+
+% Lmax = zeros(SIM_N, 1); 
+% for i=SIM_range
+%     data = simulation(i).data;
+%     X_real  = get(data,'pose_real').Values.Data(:,1); 
+%     Lmax(i) = length(X_real);
+% end
 
 o = 2;
 modelNames = [];
@@ -415,11 +700,6 @@ for k=flip(SIM_range)
 simulation(k).J1 = simulation(k).J1 / simulation(1).J1;
 simulation(k).J2 = simulation(k).J2 / simulation(1).J2;
 simulation(k).J3 = simulation(k).J3 / simulation(1).J3;
-end
-
-for k=flip(SIM_range(3:end))
-simulation(k).J4 = simulation(k).J4 / simulation(3).J4;
-simulation(k).J5 = simulation(k).J5 / simulation(3).J5;
 end
 
 fprintf("\n");
