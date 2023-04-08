@@ -238,6 +238,10 @@ Para mis proyectos recientes, he empleado este sensor que calidad precio proporc
 
 <img src="img/sensor.jpg" alt="drawing" width="200"/>
 
+### Modelo de primer orden 
+
+https://github.com/racarla96/Ident_Model_Simscape_Pololu_Motor_70_OLD
+
 ### Referencias: (Versiones en PDF recortadas como copia de seguridad y sus bibliografías)
 1. [Control Tutorials for MATLAB and Simulink (CTMS) - DC Motor Speed: System Modeling](https://ctms.engin.umich.edu/CTMS/index.php?example=MotorSpeed&section=SystemModeling) 
 2. [Youtube - MATLAB Channel - Estimating Parameters of a DC Motor](https://www.youtube.com/watch?v=AfJnNFiUbfY)
