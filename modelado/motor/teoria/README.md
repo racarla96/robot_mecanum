@@ -17,7 +17,7 @@ Referencia [4] - PDF 4.3 y Referencia [1]**
 
 El sistema de la figura 1 es un modelo lineal con un motor DC con una carga estáticas y ejes rígidos. En el modelo podemos encontrar los siguientes parámetros:
 
-- <img src="https://render.githubusercontent.com/render/math?math=R_{m}\,[H]"> es la resistencia de entrada equivalente del motor (p.ej. el cable en las bobinas del inducido del motor).
+- $R_{m}\,[H]$ es la resistencia de entrada equivalente del motor (p.ej. el cable en las bobinas del inducido del motor).
 - <img src="https://render.githubusercontent.com/render/math?math=L_{a}\,[Ohm]"> es la inductancia de las bobinas del inducido del motor.
 - <img src="https://render.githubusercontent.com/render/math?math=i_{m}\,[A]"> es la corriente a través del motor. Debido a que el motor está en serie con todos los demás componentes eléctricos, esta corriente se comparte entre todos los componentes.
 - <img src="https://render.githubusercontent.com/render/math?math=v_{m}\,[V]"> es el voltaje en el motor. Como veremos, cuando el motor está conectado a cargas puramente inerciales, la relación <img src="https://render.githubusercontent.com/render/math?math=i_{m}-v_{m}"> coincide con la de un condensador. Es decir, la energía cinética almacenada en inercia rotacional induce un voltaje proporcional, y el par que se integra para incrementar esa energía cinética induce una corriente proporcional.
