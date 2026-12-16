@@ -1,0 +1,42 @@
+# Robot Mecanum
+
+Robot holonómico de 4 ruedas mecanum (chasis Nexus 4WD) con motores Pololu 37D 70:1, Arduino Due,
+Adafruit Motor Shield V2 y vatímetro INA219. Este repositorio reúne en uno solo los 9 repositorios en los que
+se desarrolló el robot, con su historial de git completo.
+
+## Documentación
+
+| Documento | Contenido |
+| --- | --- |
+| [docs/hardware.md](docs/hardware.md) | Componentes, conexiones y pines |
+| [docs/alimentacion.md](docs/alimentacion.md) | Baterías 2S/3S/4S, convertidor buck-boost a 12 V y corte por descarga |
+| [docs/arquitectura.md](docs/arquitectura.md) | Capas de control, firmware y paquetes ROS 2 |
+| [docs/cinematica.md](docs/cinematica.md) | Cinemática directa e inversa mecanum |
+| [docs/identificacion_motor.md](docs/identificacion_motor.md) | Modelo e identificación del motor DC |
+| [docs/historial.md](docs/historial.md) | De qué repositorio viene cada carpeta |
+
+## Estructura
+
+```text
+docs/                         documentación unificada
+firmware/
+  due_microros/               firmware micro-ROS (jun. 2025)          ← ros2_mecanum_robot
+  legacy_simulink_rosserial/  firmware Simulink + rosserial ROS 1     ← Simulink_Arduino_..._Noetic
+hardware/
+  cad/nexus_4wd/              descripción y mallas del chasis Nexus   ← Nexus_Robot_Mecanum_4WD
+  cad/base/                   tapa delantera (SolidWorks)             ← Robot_Mecanum_Wheel_Base
+  datasheets/
+modelado/
+  motor/teoria/               modelo del motor DC y referencias       ← Ident_Ident_Model_State_Space_Pololu_Motor_70
+  motor/identificacion/       identificación en espacio de estados    ← Identification_DC_Motor_State_Space_with_Matlab
+  motor/v1_simscape/          primera identificación (2021)           ← Ident_Model_Simscape_Pololu_Motor_70_OLD
+  robot_simscape/             modelo Simscape Multibody del robot     ← Simscape_Robot_Mecanum
+  dual_rate_ekf/              simulaciones del artículo dual-rate EKF ← MECANUM_WHEEL_MOBILE_3nd_iteration
+```
+
+## Publicación
+
+Si usas los modelos, cita: R. Pizá, R. Carbonell, V. Casanova, Á. Cuenca y J. J. Salt Llobregat,
+*Nonuniform Dual-Rate Extended Kalman-Filter-Based Sensor Fusion for Path-Following Control of a Holonomic
+Mobile Robot with Four Mecanum Wheels*, Applied Sciences, 2022. https://doi.org/10.3390/app12073560 ·
+[vídeo](https://youtu.be/Ygz6oj7O_UY)

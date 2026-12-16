@@ -1,0 +1,12 @@
+# Cachés de MATLAB/Simulink
+slprj/
+*.slxc
+*.asv
+*.autosave
+# PlatformIO
+.pio/
+# ROS 2 / colcon
+build/
+install/
+log/
+__pycache__/
