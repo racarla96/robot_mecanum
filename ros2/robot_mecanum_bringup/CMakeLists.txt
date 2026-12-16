@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(robot_mecanum_bringup)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY config launch worlds DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/twist_to_stamped.py DESTINATION lib/${PROJECT_NAME} RENAME twist_to_stamped)
+install(PROGRAMS scripts/fake_due.py DESTINATION lib/${PROJECT_NAME} RENAME fake_due)
+ament_package()

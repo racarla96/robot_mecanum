@@ -11,7 +11,8 @@ se desarrolló el robot, con su historial de git completo.
 | [docs/hardware.md](docs/hardware.md) | Componentes, conexiones y pines |
 | [docs/alimentacion.md](docs/alimentacion.md) | Baterías 2S/3S/4S, convertidor buck-boost a 12 V y corte por descarga |
 | [docs/arquitectura.md](docs/arquitectura.md) | Capas de control, firmware y paquetes ROS 2 |
-| [docs/cinematica.md](docs/cinematica.md) | Cinemática directa e inversa mecanum |
+| [docs/cinematica.md](docs/cinematica.md) | Cinemática directa e inversa mecanum (resumen) |
+| [docs/modelo_y_estimacion.md](docs/modelo_y_estimacion.md) | Cinemática, dinámica aproximada y filtro de Kalman |
 | [docs/identificacion_motor.md](docs/identificacion_motor.md) | Modelo e identificación del motor DC |
 | [docs/historial.md](docs/historial.md) | De qué repositorio viene cada carpeta |
 
@@ -20,8 +21,10 @@ se desarrolló el robot, con su historial de git completo.
 ```text
 docs/                         documentación unificada
 firmware/
+  due_ros2serial/             firmware actual: ros2serial, doble modo, batería, watchdog
   due_microros/               firmware micro-ROS (jun. 2025)          ← ros2_mecanum_robot
   legacy_simulink_rosserial/  firmware Simulink + rosserial ROS 1     ← Simulink_Arduino_..._Noetic
+ros2/                         paquetes ROS 2 Jazzy: descripción, hardware ros2_control, bringup y Gazebo
 hardware/
   cad/nexus_4wd/              descripción y mallas del chasis Nexus   ← Nexus_Robot_Mecanum_4WD
   cad/base/                   tapa delantera (SolidWorks)             ← Robot_Mecanum_Wheel_Base
@@ -32,6 +35,16 @@ modelado/
   motor/v1_simscape/          primera identificación (2021)           ← Ident_Model_Simscape_Pololu_Motor_70_OLD
   robot_simscape/             modelo Simscape Multibody del robot     ← Simscape_Robot_Mecanum
   dual_rate_ekf/              simulaciones del artículo dual-rate EKF ← MECANUM_WHEEL_MOBILE_3nd_iteration
+```
+
+## Puesta en marcha rápida
+
+```bash
+# Firmware (ver firmware/due_ros2serial/README.md)
+cd firmware/due_ros2serial && pio run -t upload
+# PC con ROS 2 Jazzy (ver ros2/README.md)
+ros2 launch robot_mecanum_bringup robot.launch.py        # robot real
+ros2 launch robot_mecanum_bringup gazebo.launch.py       # simulación
 ```
 
 ## Publicación

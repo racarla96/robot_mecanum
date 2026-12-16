@@ -41,7 +41,7 @@ La cinemática directa usa la pseudoinversa, porque hay 4 ruedas y 3 grados de l
 ```
 
 La redundancia es útil: el residuo r = ω − (1/R) J v̂ solo es distinto de cero si alguna rueda desliza o
-patina. Su componente útil es r_s = ω1 − ω2 − ω3 + ω4, que debería valer 0; sirve como detector de deslizamiento.
+patina. Su componente útil es r_s = ω1 + ω2 − ω3 − ω4 (delanteras menos traseras), que debería valer 0; sirve como detector de deslizamiento.
 
 Paso al marco del mundo:
 

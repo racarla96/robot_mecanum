@@ -1,0 +1,7 @@
+<library path="robot_mecanum_hardware">
+  <class name="robot_mecanum_hardware/RobotMecanumSystem"
+         type="robot_mecanum_hardware::RobotMecanumSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Robot mecanum con Arduino Due conectado por ros2serial (topics wheel_cmd y wheel_state).</description>
+  </class>
+</library>
