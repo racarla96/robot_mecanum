@@ -98,6 +98,13 @@ M\dot{\mathbf v} = -\Big(C + \frac{k_\omega}{R^2}J^\top J\Big)\mathbf v + \frac{
 Al ser Jᵀ J diagonal, los tres ejes quedan desacoplados. Cada uno es un primer orden con su propia constante de
 tiempo, que se puede identificar con escalones en vx, vy y ωz igual que se hizo con los motores.
 
+Con los parámetros del motor reidentificados (`docs/identificacion_motor.md`) y la masa del URDF, este modelo
+da constantes de tiempo de unos 72 ms en vx y vy y 58 ms en ωz. La inercia de rotor y reductora reflejada al
+cuerpo (4 I_w / R²) equivale a unos 13 kg, frente a los 4,4 kg del robot: domina la dinámica.
+
+Límite de velocidades alcanzables (octaedro), con un 90 % de la velocidad máxima de rueda:
+|vx| + |vy| + (Lx + Ly)·|ωz| ≤ 0,75 m/s.
+
 ### 3.4 Límites del modelo
 
 - Supone que no hay deslizamiento. En mecanum real hay bastante, sobre todo en giro y en suelo liso.
