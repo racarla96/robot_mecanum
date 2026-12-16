@@ -1,0 +1,7 @@
+2022/04/29-14:08:48.321 2b88 Reusing MANIFEST leveldb/MANIFEST-000001
+2022/04/29-14:22:46.960 230c Level-0 table #5: started
+2022/04/29-14:22:46.966 230c Level-0 table #5: 1230289 bytes OK
+2022/04/29-14:22:46.968 230c Delete type=0 #3
+2022/04/29-15:38:09.428 203c Level-0 table #7: started
+2022/04/29-15:38:09.430 203c Level-0 table #7: 17431 bytes OK
+2022/04/29-15:38:09.431 203c Delete type=0 #4
