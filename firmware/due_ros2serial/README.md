@@ -1,0 +1,57 @@
+# Firmware del Arduino Due con ros2serial
+
+Firmware actual del robot. Cierra los 4 lazos de velocidad de rueda a 40 Hz y habla con el PC por
+[ros2serial](https://github.com/ramonvp/ros2serial) (rosserial para ROS 2). Acepta dos modos de mando y
+obedece a la última consigna recibida:
+
+| Topic (entrada) | Tipo | Modo |
+| --- | --- | --- |
+| `wheel_cmd` | `std_msgs/Float32MultiArray` [FL, FR, RL, RR] rad/s | ros2_control (`mecanum_drive_controller` en el PC) |
+| `cmd_vel` | `geometry_msgs/Twist` | Autónomo: la cinemática inversa se hace en el Due |
+
+Publica `wheel_state` (posición y velocidad de las 4 ruedas, 40 Hz), `odom_twist` (cinemática directa, 20 Hz) y
+`battery_state` (`sensor_msgs/BatteryState`, 1 Hz).
+
+Seguridad: si no llegan consignas en 500 ms suelta los motores; con la batería por debajo de 3,3 V por celda
+durante 2 s corta los motores hasta reiniciar (y apaga el convertidor si `POWER_ENABLE_PIN` está cableado).
+
+## Compilar y subir
+
+```bash
+pip install platformio
+cd firmware/due_ros2serial
+pio run -t upload        # puerto de programación del Due, /dev/ttyACM0
+pio test -e native       # tests de cinemática, controlador y batería en el PC
+```
+
+Toda la configuración (geometría, signos de motores y encoders, pines, alimentación) está en
+[include/config.h](include/config.h).
+
+## En el PC
+
+```bash
+ros2 launch robot_mecanum_bringup robot.launch.py                 # modo ros2_control
+ros2 launch robot_mecanum_bringup robot.launch.py mode:=autonomo  # cinemática en el Due
+ros2 run teleop_twist_keyboard teleop_twist_keyboard              # publica /cmd_vel (holonómico: teclas en mayúscula)
+```
+
+## Librería ros2serial
+
+`lib/ros2serial_lib` es un subconjunto (std_msgs, geometry_msgs, sensor_msgs) de la librería que genera
+ros2serial. Para regenerarla con más mensajes:
+
+```bash
+ros2 run rosserial_stm32 make_libraries /tmp/out
+cp -r /tmp/out/ros2serial_lib/<paquete> lib/ros2serial_lib/
+```
+
+En el Due el constructor por defecto de `ArduinoHardware` elige `Serial1`, porque el core define `USBCON`.
+El firmware fuerza `Serial` (puerto de programación) con `nh.getHardware()->setPort(&Serial)`.
+
+## Qué está comprobado
+
+- Los tests de `test/` pasan (9/9) en el PC.
+- El firmware compila y enlaza para el Due con arm-none-eabi-gcc 14.2 y ArduinoCore-sam: 37 KB de flash
+  (de 512 KB) y 6 KB de RAM (de 96 KB).
+- **No se ha probado en el robot.** Antes de la primera prueba, revisar con las ruedas en el aire los signos
+  `ENCODER_SIGN` y `MOTOR_SIGN` de `config.h` (se han copiado del firmware micro-ROS de 2025).

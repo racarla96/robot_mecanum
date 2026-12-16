@@ -1,0 +1,6 @@
+{
+  "name": "ros2serial_lib",
+  "version": "0.1.0",
+  "description": "Cliente ros2serial (CDR) generado con `ros2 run rosserial_stm32 make_libraries` (ramonvp/ros2serial, rama jazzy). Solo std_msgs, geometry_msgs, sensor_msgs, builtin_interfaces y rosserial_msgs.",
+  "build": { "includeDir": ".", "srcDir": ".", "srcFilter": ["+<*.cpp>", "+<ucdr/*.c>", "+<ucdr/types/*.c>"] }
+}
