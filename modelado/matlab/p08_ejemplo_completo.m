@@ -13,7 +13,7 @@ P  = params_robot();
 Pr = P; Pr.mot.Ke = P.mot.Ke_i(:); Pr.mot.tc = P.mot.tc_i(:);   % robot "real"
 eta = 0.9; wu = eta*P.wmax;
 [A, b] = limites_cuerpo(P, wu);
-PI = pi_rueda_diseno(P, 12, 0.9); PI.aw = 'condicional'; PI.limI = true; PI.Imax = P.mot.Ipk;
+PI = pi_rueda_diseno(P); PI.aw = 'condicional'; PI.limI = true; PI.Imax = P.mot.Ipk;
 
 Cl = struct('K', diag([1.5 1.5 2]), 'modo', 'presupuesto', 'A', A, 'b', b, 'rho', 0.8);
 Cm = struct('N', 20, 'Tm', 0.05, 'Q', diag([20 20 5]), 'Qf', diag([50 50 10]), ...
@@ -64,7 +64,7 @@ for c = 1:nc
     subplot(2,2,c); hold on; grid on; axis equal;
     plot(Rg.p(1,:), Rg.p(2,:), 'k--'); plot(Ls{c}.pose(1,:), Ls{c}.pose(2,:), col{c});
     plot(Ls{c}.pose_odo(1,:), Ls{c}.pose_odo(2,:), ':', 'Color', [0.4 0.4 0.4]);
-    title(casos{c,5}); if c == 1, legend('camino', 'verdadera', 'odometría', 'location', 'southoutside'); end
+    title(casos{c,5}); if c == 1, legend('camino', 'verdadera', 'odometría', 'location', 'best'); end
 end
 L = Ls{1};
 figure('Name','P08 Señales (Lyapunov, pose verdadera)');

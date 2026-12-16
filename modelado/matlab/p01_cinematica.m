@@ -60,7 +60,7 @@ end
 figure('Name','P01 Cinemática'); subplot(1,2,1); hold on; axis equal; grid on;
 plot(x1(1,:), x1(2,:), 'b', x2(1,:), x2(2,:), 'r');
 for k = 1:40:N, dibujar_robot(x2(:,k), P, 'r'); dibujar_robot(x1(:,k), P, 'b'); end
-legend('nu constante en el cuerpo', 'nu = R(th)^T v_{mundo}', 'location', 'southoutside');
+legend('nu constante en el cuerpo', 'nu = R(th)^T v_{mundo}', 'location', 'best');
 xlabel('X [m]'); ylabel('Y [m]'); title('Trasladar y girar a la vez');
 
 %% 4. Odometría con encoders reales (cuantización 4480 cuentas/vuelta, 40 Hz)
@@ -80,7 +80,7 @@ for k = 1:N-1
     xo(:,k+1) = xo(:,k) + Ts*[rotz2(xo(3,k)+nuo(3)*Ts/2)*nuo(1:2); nuo(3)];
 end
 subplot(1,2,2); plot(x(1,:), x(2,:), 'k', xo(1,:), xo(2,:), 'r--'); axis equal; grid on;
-legend('real', 'odometría (encoders)', 'location', 'southoutside'); title('Odometría');
+legend('real', 'odometría (encoders)', 'location', 'best'); title('Odometría');
 xlabel('X [m]'); ylabel('Y [m]');
 fprintf('\nError final de odometría sin deslizamiento: %.1f mm, %.2f grados\n', ...
     1e3*norm(x(1:2,end)-xo(1:2,end)), 180/pi*(x(3,end)-xo(3,end)));

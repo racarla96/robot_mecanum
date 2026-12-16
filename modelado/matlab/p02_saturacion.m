@@ -46,7 +46,7 @@ for wz = [0 1 2]
     polar_xy(phi, vmax); hold on;
 end
 axis equal; grid on; xlabel('v_x [m/s]'); ylabel('v_y [m/s]');
-legend('\omega_z = 0', '\omega_z = 1 rad/s', '\omega_z = 2 rad/s', 'location', 'southoutside');
+legend('\omega_z = 0', '\omega_z = 1 rad/s', '\omega_z = 2 rad/s', 'location', 'best');
 title('Rapidez máxima según la dirección');
 fprintf('Rapidez máxima: adelante/lateral %.3f m/s, diagonal %.3f m/s (%.0f %%)\n', ...
     vm, vm/sqrt(2), 100/sqrt(2));
@@ -80,7 +80,7 @@ end
 figure('Name','P02 Recorte vs escalado');
 subplot(1,2,1); hold on; grid on; axis equal;
 plot(X(1,:,1), X(2,:,1), 'k--'); plot(X(1,:,2), X(2,:,2), 'r'); plot(X(1,:,3), X(2,:,3), 'b');
-legend('pedida (imposible)', 'recorte por rueda', 'escalado común', 'location', 'southoutside');
+legend('pedida (imposible)', 'recorte por rueda', 'escalado común', 'location', 'best');
 xlabel('X [m]'); ylabel('Y [m]'); title('Mismo comando, 3 s');
 % Error de dirección según la dirección pedida (rapidez 1,5 veces el límite, sin giro)
 subplot(1,2,2);
@@ -142,5 +142,5 @@ Zm = zono([0;0;0], Mt \ (J'*diag((M.Kt*M.Ipk - M.tc)*ones(4,1))) / r);
 zono_dibujar(Zm, [1 2], 'FaceColor', 'b');
 zono_dibujar(Zt, [1 2], 'FaceColor', 'r');
 xlabel('a_x [m/s^2]'); ylabel('a_y [m/s^2]');
-legend('por par motor (3 A)', 'por tracción (\mu N)', 'location', 'southoutside');
+legend('por par motor (3 A)', 'por tracción (\mu N)', 'location', 'best');
 title('Aceleraciones alcanzables (\omega_z = 0, proyección)');

@@ -49,7 +49,7 @@ dsin = vm*T./(abs(cos(phi)) + abs(sin(phi)));
 dbest = max(dgir, dsin);
 plot(dbest.*cos(phi), dbest.*sin(phi), 'g', 'LineWidth', 1.5);
 xlabel('X [m]'); ylabel('Y [m]'); title(sprintf('Posiciones alcanzables en %.0f s desde el reposo', T));
-legend('Monte Carlo (girando)', 'sin girar: T \Omega_{xy}', 'cota |v| \leq v_{max}', 'girar y luego avanzar', 'location', 'southoutside');
+legend('Monte Carlo (girando)', 'sin girar: T \Omega_{xy}', 'cota |v| \leq v_{max}', 'girar y luego avanzar', 'location', 'best');
 fprintf('Alcance en %.1f s: adelante %.2f m; en diagonal sin girar %.2f m;\n', T, vm*T, vm*T/sqrt(2));
 fprintf('  en diagonal girando 45 grados primero: %.2f m (Monte Carlo: %.2f m)\n', ...
     vm*(T - (pi/4)/(vm/Lg)), max((pf(1,:)+pf(2,:))/sqrt(2)));
@@ -107,7 +107,7 @@ Pr = P; Pr.mot.Ke = P.mot.Ke_i(:); Pr.mot.tc = P.mot.tc_i(:);
 Cl = struct('K', diag([k k kth]), 'modo', 'presupuesto', 'A', A, 'b', b, 'rho', 0.8);
 cfg = struct('modelo', 'deslizamiento', 'ctrl', 'lyapunov', 'Cl', Cl, 'sat_ruedas', 'escalado', ...
     'wmax_ref', wu, 'ref', @(t) trayectoria_ocho(t, 1.0, 25, 0.5), 'Tf', 25, 'realim', 'verdad', ...
-    'PI', pi_rueda_diseno(P, 12, 0.9), 'Preal', Pr);
+    'PI', pi_rueda_diseno(P), 'Preal', Pr);
 cfg.PI.aw = 'condicional';
 Ls = sim_lazo_cerrado(P, cfg);
 dn = Ls.nu - Ls.nu_cmd;                          % error de ejecución observado

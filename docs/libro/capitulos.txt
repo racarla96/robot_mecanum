@@ -1,0 +1,14 @@
+# Orden de los capítulos del libro (ruta relativa a la raíz del repo | título del capítulo).
+# Una línea por capítulo. Las líneas con # se ignoran.
+README.md | Introducción
+docs/hardware.md | Hardware
+docs/alimentacion.md | Alimentación
+docs/arquitectura.md | Arquitectura de control y software
+firmware/due_ros2serial/README.md | Firmware del Arduino Due
+ros2/README.md | Paquetes ROS 2
+docs/cinematica.md | Cinemática
+docs/modelo_y_estimacion.md | Modelo dinámico y estimación
+docs/identificacion_motor.md | Identificación del motor
+modelado/matlab/GUIA.md | Simulación y control en MATLAB
+docs/libro/pendientes.md | Qué falta
+docs/historial.md | Anexo: origen de cada carpeta

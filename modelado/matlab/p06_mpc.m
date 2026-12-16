@@ -35,7 +35,7 @@ fprintf('Tiempo medio por QP: %.1f ms (Tm = %.0f ms)\n', 1e3*tm/(numel(Lm.t)/cfg
 figure('Name','P06 MPC vs Lyapunov (arranque)');
 subplot(1,3,1); hold on; grid on; axis equal;
 plot(Lm.pref(1,:), Lm.pref(2,:), 'k--'); plot(Lm.pose(1,:), Lm.pose(2,:), 'r'); plot(Ll.pose(1,:), Ll.pose(2,:), 'b');
-legend('referencia', 'MPC', 'Lyapunov', 'location', 'southoutside'); title('Arranque desplazado');
+legend('referencia', 'MPC', 'Lyapunov', 'location', 'best'); title('Arranque desplazado');
 subplot(1,3,2); hold on; grid on;
 plot(Lm.t, sqrt(sum(Lm.e(1:2,:).^2,1)), 'r'); plot(Ll.t, sqrt(sum(Ll.e(1:2,:).^2,1)), 'b');
 xlabel('t [s]'); ylabel('|e_{xy}| [m]'); title('Error de posición');
@@ -60,7 +60,7 @@ Rg = trayectoria_ocho(linspace(0, 8, 2000), 1.0, 8, 0.5);
 figure('Name','P06 MPC con referencia imposible');
 subplot(1,2,1); hold on; grid on; axis equal;
 plot(Rg.p(1,:), Rg.p(2,:), 'k--'); plot(Lm2.pose(1,:), Lm2.pose(2,:), 'r'); plot(Ll2.pose(1,:), Ll2.pose(2,:), 'g');
-legend('camino', 'MPC', 'Lyapunov + escalado temporal', 'location', 'southoutside');
+legend('camino', 'MPC', 'Lyapunov + escalado temporal', 'location', 'best');
 title('Ocho imposible (periodo 8 s)');
 subplot(1,2,2); hold on; grid on;
 plot(Lm2.t, max(abs(Lm2.w_ref),[],1), 'r'); plot(Ll2.t, max(abs(Ll2.w_ref),[],1), 'g'); plot([0 16], [wu wu], 'k--');
