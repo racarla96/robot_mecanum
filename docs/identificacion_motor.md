@@ -23,3 +23,21 @@ El trabajo de modelado se hizo en tres fases; cada carpeta conserva su README or
 El controlador de velocidad discreto (T = 25 ms) usado en el firmware tiene dos bloques de primer orden por
 motor, con polo en 0,9512, y su salida en voltios. Al estar en voltios, el modelo es válido para cualquier
 tensión de alimentación siempre que el PWM se escale con la tensión real de la batería.
+
+## Reidentificación (dic. 2026)
+
+Con los CSV de `modelado/motor/identificacion`, teniendo en cuenta que el INA219 mide la corriente del lado de
+la fuente (i_bat = duty · i_motor), y fijando R = 2,3 Ω y Kt = 0,51 N·m/A de la hoja de datos, los 4 motores dan
+valores coherentes (referidos al eje de salida, con rueda):
+
+| Parámetro | Valor |
+| --- | --- |
+| Ke | ≈ 0,69 V·s/rad |
+| J | ≈ 0,0082 kg·m² |
+| Fricción de Coulomb | ≈ 0,11 N·m |
+| Fricción viscosa | ≈ 0 |
+| L | ≈ 5 mH (poco identificable a 40 Hz) |
+
+Los valores antiguos de `s_parametros.m` (Ke = 0,256, b = 0,108) predicen 3,4 A en vacío y no cuadran con la
+corriente medida. Con Ke = 0,69, la velocidad en vacío a 12 V sale 12/0,69 ≈ 17,4 rad/s, cerca de los 15,7 rad/s
+del datasheet. El detalle está en `modelado/matlab/`.
