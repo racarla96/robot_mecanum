@@ -16,7 +16,7 @@ from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import cmd_vel_adapter, controllers_file, robot_description, spawners  # noqa: E402
+from common import TF_ODOM_REMAP, cmd_vel_adapter, geometry_args, controllers_file, robot_description, spawners  # noqa: E402
 
 
 def generate_launch_description():
@@ -26,8 +26,7 @@ def generate_launch_description():
         DeclareLaunchArgument('mode', default_value='ros2_control', choices=['ros2_control', 'autonomo']),
         DeclareLaunchArgument('port', default_value='/dev/ttyACM0'),
         DeclareLaunchArgument('baud', default_value='115200'),
-        DeclareLaunchArgument('lx', default_value='0.15'),
-        DeclareLaunchArgument('ly', default_value='0.15'),
+        *geometry_args(),
         DeclareLaunchArgument('fake_due', default_value='false'),
 
         # Puente serie con el Due (ros2serial), o el simulador del Due.
@@ -43,7 +42,7 @@ def generate_launch_description():
              parameters=[{'robot_description': robot_description('real')}], condition=with_control),
         Node(package='controller_manager', executable='ros2_control_node', output='screen',
              parameters=[controllers_file()],
-             remappings=[('~/robot_description', '/robot_description')], condition=with_control),
+             remappings=[('~/robot_description', '/robot_description'), TF_ODOM_REMAP], condition=with_control),
         cmd_vel_adapter(condition=with_control),
         *spawners(condition=with_control),
     ])

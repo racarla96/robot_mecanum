@@ -22,6 +22,12 @@
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>ros_gz_bridge</exec_depend>
   <exec_depend>gz_ros2_control</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <!-- slam:=slam_toolbox necesita rplidar_ros con soporte del C1 (rama ros2 de Slamtec, aún no en apt).
+       slam:=slamkit necesita slamware_ros2_bridge y slamware_ros_sdk del workspace de tamiya_slamkit.
+       No se declaran como dependencia para no romper rosdep: ver ros2/README.md. -->
 
   <export>
     <build_type>ament_cmake</build_type>

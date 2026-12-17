@@ -1,8 +1,28 @@
 """Piezas comunes de los launch del robot mecanum."""
+from launch.actions import DeclareLaunchArgument
 from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
+
+
+# mecanum_drive_controller publica el TF odom -> base_footprint en ~/tf_odometry, no en /tf (a diferencia de
+# diff_drive_controller). Remapeo para ros2_control_node; en Gazebo va en el plugin del URDF.
+TF_ODOM_REMAP = ('/mecanum_drive_controller/tf_odometry', '/tf')
+
+LASER_ARGS = ('laser_x', 'laser_y', 'laser_z', 'laser_yaw')
+
+
+def geometry_args():
+    """Argumentos de geometría comunes: semidistancias entre ruedas y pose del RPLIDAR respecto a base_link."""
+    return [
+        DeclareLaunchArgument('lx', default_value='0.15', description='Semidistancia longitudinal entre ruedas [m]'),
+        DeclareLaunchArgument('ly', default_value='0.15', description='Semidistancia lateral entre ruedas [m]'),
+        DeclareLaunchArgument('laser_x', default_value='0.0', description='RPLIDAR: x respecto a base_link [m]'),
+        DeclareLaunchArgument('laser_y', default_value='0.0', description='RPLIDAR: y respecto a base_link [m]'),
+        DeclareLaunchArgument('laser_z', default_value='0.12', description='RPLIDAR: z respecto a base_link [m]'),
+        DeclareLaunchArgument('laser_yaw', default_value='0.0', description='RPLIDAR: giro respecto a base_link [rad]'),
+    ]
 
 
 def controllers_file():
@@ -17,6 +37,7 @@ def robot_description(hardware):
         ' hardware:=', hardware,
         ' lx:=', LaunchConfiguration('lx'),
         ' ly:=', LaunchConfiguration('ly'),
+        *[part for name in LASER_ARGS for part in (' ' + name + ':=', LaunchConfiguration(name))],
         ' controllers_file:=', controllers_file(),
     ]), value_type=str)
 

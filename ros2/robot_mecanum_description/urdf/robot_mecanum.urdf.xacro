@@ -3,12 +3,18 @@
      Argumentos:
        hardware: real | mock | gazebo
        controllers_file: YAML de controladores (solo gazebo)
-       lx, ly:   semidistancias entre ejes [m] (medir en el robot; ver docs/modelo_y_estimacion.md) -->
+       lx, ly:   semidistancias entre ejes [m] (medir en el robot; ver docs/modelo_y_estimacion.md)
+       laser_x, laser_y, laser_z, laser_yaw: pose del centro óptico del RPLIDAR respecto a base_link
+                 (x adelante, y izquierda, z arriba desde el eje de las ruedas) [m, rad] -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robot_mecanum">
   <xacro:arg name="hardware" default="real"/>
   <xacro:arg name="lx" default="0.15"/>
   <xacro:arg name="ly" default="0.15"/>
   <xacro:arg name="prefix" default=""/>
+  <xacro:arg name="laser_x" default="0.0"/>
+  <xacro:arg name="laser_y" default="0.0"/>
+  <xacro:arg name="laser_z" default="0.12"/>
+  <xacro:arg name="laser_yaw" default="0.0"/>
   <!-- Solo para hardware:=gazebo: YAML de controladores que carga gz_ros2_control. -->
   <xacro:arg name="controllers_file" default=""/>
 
@@ -104,6 +110,10 @@
   <xacro:mecanum_wheel name="fr" x="${lx}"  y="${-ly}" traction_x="1" traction_y="1"/>
   <xacro:mecanum_wheel name="rl" x="${-lx}" y="${ly}"  traction_x="1" traction_y="1"/>
   <xacro:mecanum_wheel name="rr" x="${-lx}" y="${-ly}" traction_x="1" traction_y="-1"/>
+
+  <xacro:include filename="$(find robot_mecanum_description)/urdf/rplidar_c1.xacro"/>
+  <xacro:rplidar_c1 prefix="${prefix}" parent="${prefix}base_link"
+                    x="$(arg laser_x)" y="$(arg laser_y)" z="$(arg laser_z)" yaw="$(arg laser_yaw)"/>
 
   <xacro:include filename="$(find robot_mecanum_description)/urdf/robot_mecanum.ros2_control.xacro"/>
   <xacro:robot_mecanum_ros2_control hardware="$(arg hardware)" prefix="${prefix}" controllers_file="$(arg controllers_file)"/>

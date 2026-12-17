@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<!-- SLAMTEC RPLIDAR C1 (datasheet v1.2: Ø55,6 x 41,3 mm, 110 g, 0,05-12 m, 360°, ~10 Hz, ~5 kHz).
+     El frame "laser" está en el centro óptico (la ventana del láser), que es el que usan el driver rplidar_ros
+     y SLAMKit (lidar.installation_pose). x, y, z, yaw: pose de ese centro respecto a parent.
+     En Gazebo añade un sensor gpu_lidar que publica en /scan (puenteado en gazebo.launch.py). -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="rplidar_c1" params="prefix parent x y z yaw">
+    <!-- Altura del centro óptico sobre la base del lidar (aprox., por medir con el lidar en la mano). -->
+    <xacro:property name="c1_radius" value="0.0278"/>
+    <xacro:property name="c1_height" value="0.0413"/>
+    <xacro:property name="c1_optical_z" value="0.030"/>
+
+    <link name="${prefix}laser">
+      <visual>
+        <origin xyz="0 0 ${c1_height/2 - c1_optical_z}"/>
+        <geometry><cylinder radius="${c1_radius}" length="${c1_height}"/></geometry>
+        <material name="lidar"><color rgba="0.1 0.1 0.1 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${c1_height/2 - c1_optical_z}"/>
+        <geometry><cylinder radius="${c1_radius}" length="${c1_height}"/></geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 ${c1_height/2 - c1_optical_z}"/>
+        <mass value="0.11"/>
+        <inertia ixx="${0.11*(3*c1_radius*c1_radius + c1_height*c1_height)/12}" ixy="0" ixz="0"
+                 iyy="${0.11*(3*c1_radius*c1_radius + c1_height*c1_height)/12}" iyz="0"
+                 izz="${0.11*c1_radius*c1_radius/2}"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}laser_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}laser"/>
+      <origin xyz="${x} ${y} ${z}" rpy="0 0 ${yaw}"/>
+    </joint>
+
+    <gazebo reference="${prefix}laser">
+      <sensor name="rplidar_c1" type="gpu_lidar">
+        <topic>scan</topic>
+        <gz_frame_id>${prefix}laser</gz_frame_id>
+        <update_rate>10</update_rate>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>500</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>12.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+</robot>
