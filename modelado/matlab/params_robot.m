@@ -19,8 +19,8 @@ function P = params_robot()
 
 %% Geometría
 P.r  = 0.050;      % radio de rueda [m] (rueda mecanum de 100 mm)
-P.lx = 0.150;      % semidistancia entre ejes delantero/trasero [m] (A MEDIR; dual_rate_ekf)
-P.ly = 0.1025;     % semi-vía izquierda/derecha [m]           (A MEDIR; dual_rate_ekf)
+P.lx = 0.150;      % semidistancia entre ejes delantero/trasero [m] (Rafa, dic. 2026; confirmar midiendo)
+P.ly = 0.150;      % semi-vía izquierda/derecha [m] (Rafa, dic. 2026: Lx = Ly = 0,15; confirmar midiendo)
 P.L  = P.lx + P.ly;
 
 %% Masas e inercias del cuerpo (A MEDIR)

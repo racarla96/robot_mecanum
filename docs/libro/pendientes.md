@@ -7,7 +7,7 @@ robot con seguridad, después lo que afecta a la calidad del control y al final 
 
 | Pendiente | Por qué importa | Dónde |
 | --- | --- | --- |
-| **Medir Lx, Ly, masa, Iz y rozamiento** | El firmware usa Lx = Ly = 0,15 m, `controllers.yaml` usa Lx + Ly = 0,30 m y el modelo usa 0,2525 m. Con un 19 % de error en Lx + Ly, el giro que estima la odometría también falla un 19 %. Masa, Iz y μ solo afectan a la simulación | `config.h`, `controllers.yaml`, URDF, `params_robot.m` |
+| **Medir Lx, Ly, masa, Iz y rozamiento** | Ahora todo el repo usa Lx = Ly = 0,15 m (Lx + Ly = 0,30 m), el valor que recuerda Rafa, pero está sin medir. El modelo del artículo usaba Ly = 0,1025 m. Si el valor real fuera ese, la odometría calcularía el giro con un 19 % de error. La masa, Iz y μ solo afectan a la simulación | `config.h`, `controllers.yaml`, URDF, `params_robot.m` |
 | **Probar el firmware en el robot** | Ni `due_ros2serial` ni `rosserial_server` con el Due real se han probado. Los signos `ENCODER_SIGN` y `MOTOR_SIGN` vienen del firmware de 2025 | `firmware/due_ros2serial` |
 | **Driver de motores** | El TB6612 da 1,2 A continuos y 3 A de pico. La simulación (p03, p08) muestra picos de 2 a 3,7 A al arrancar y de unos 2,2 A siguiendo un ocho. Hace falta limitar la aceleración en el firmware o cambiar a un driver de 5 A o más por canal | `docs/hardware.md`, p02 y p03 de MATLAB |
 | **Esquema eléctrico completo** | No hay un esquema del montaje actual con el buck-boost, el fusible, el TVS, el pin EN y los conversores de nivel de los encoders. Solo existe `firmware/due_microros/Esquema1.png`, que es de 2025 | `hardware/` |
@@ -26,7 +26,7 @@ robot con seguridad, después lo que afecta a la calidad del control y al final 
 
 | Pendiente | Detalle |
 | --- | --- |
-| **IMU** | Sin giróscopo, la orientación deriva en cuanto las ruedas deslizan. En p08, si se realimenta con la odometría, la pose real se desvía entre 4 y 25 cm en dos vueltas a un ocho, y nada lo detecta |
+| **IMU** | Sin giróscopo, la orientación deriva en cuanto las ruedas deslizan. En p08, si se realimenta con la odometría, la pose real se desvía entre 4 y 21 cm en dos vueltas a un ocho, y nada lo detecta |
 | **Filtro de Kalman** | Está diseñado en `docs/modelo_y_estimacion.md` (sección 4), pero no está implementado ni en MATLAB, ni en el firmware, ni en `robot_localization` |
 | **Medida absoluta de posición** | Balizas, cámara cenital o LiDAR con AMCL. Sin ella la posición siempre acaba derivando |
 

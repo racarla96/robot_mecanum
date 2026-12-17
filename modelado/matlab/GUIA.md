@@ -129,8 +129,8 @@ $$
 $$
 
 un **octaedro** en el espacio $(v_x, v_y, \omega_z)$. Con los parámetros reales, el robot llega a 0,75 m/s adelante o
-de lado, a 0,53 m/s en diagonal (el 71 %) y a 3 rad/s de giro. Además, girar resta rapidez: cada rad/s de giro quita
-0,25 m/s a la traslación.
+de lado, a 0,53 m/s en diagonal (el 71 %) y a 2,5 rad/s de giro. Además, girar resta rapidez: cada rad/s de giro quita
+0,30 m/s a la traslación.
 
 ![Octaedro de velocidades del cuerpo y rapidez máxima según la dirección](figuras/p02_saturacion_1.png)
 
@@ -139,7 +139,7 @@ de lado, a 0,53 m/s en diagonal (el 71 %) y a 3 rad/s de giro. Además, girar re
 Cuando la orden no cabe en $\Omega$, hay dos formas de hacerla caber:
 
 - **Recortar** cada rueda a $\pm\omega_{max}$ por separado. Es lo que pasa si se deja actuar al PWM. Cambia la dirección del
-  movimiento (hasta 17°) y la curvatura, y deja $\omega$ fuera de la imagen de $J$, así que las ruedas deslizan.
+  movimiento (hasta 16°) y la curvatura, y deja $\omega$ fuera de la imagen de $J$, así que las ruedas deslizan.
 - **Escalar** las cuatro por el mismo factor $k \le 1$. Conserva la dirección y la curvatura. Es lo que hace el firmware
   (`MecanumKinematics::limit`).
 
@@ -237,7 +237,7 @@ recorre el mismo camino, más despacio.
 
 ![Arranque desplazado con trayectoria factible: V(t) decrece](figuras/p05_lyapunov_1.png)
 
-Con un ocho imposible (el 223 % del octaedro), las variantes ingenuas se separan del camino entre 9 y 12 cm de media.
+Con un ocho imposible (el 225 % del octaedro), las variantes ingenuas se separan del camino entre 9 y 12 cm de media.
 Con escalado temporal el error medio es de unos 2 mm.
 
 ![Cuatro formas de saturar con una referencia imposible](figuras/p05_lyapunov_2.png)
@@ -271,13 +271,13 @@ suma de Minkowski. Eso basta para propagar sistemas lineales con perturbación a
 $\mathcal R_{k+1} = A\mathcal R_k \oplus \mathcal W$ (`lib/zono_*.m`, sin toolboxes).
 
 1. **¿A dónde llega el robot en $T$ segundos?** Sin girar, a $T\,\Omega_{xy}$ (un rombo). Girando primero para orientar el
-   eje rápido llega más lejos en diagonal a partir de $T \approx 0{,}9$ s.
+   eje rápido llega más lejos en diagonal a partir de $T \approx 1{,}1$ s.
 2. **Tubo de error.** Si cada rueda se equivoca como mucho $\delta$, el error de seguimiento con Lyapunov queda dentro de
    un zonotopo invariante. Con $\delta = 0{,}5$ rad/s la cota es de 17 mm. Con el modelo completo (deslizamiento y
    motores distintos), el error real es de unos 9 mm.
 3. **¿Cuánto reservar a la realimentación?** La función soporte de $K\mathcal E$ sobre cada cara del octaedro dice qué
-   fracción necesita la realimentación. Sale un 10 % en régimen y un 26 % con un error inicial de 5 cm y 5°, así que
-   $\rho \approx 0{,}75$–$0{,}9$. Es la misma idea que el *tube MPC*.
+   fracción necesita la realimentación. Sale un 10 % en régimen y un 27 % con un error inicial de 5 cm y 5°, así que
+   $\rho \approx 0{,}73$–$0{,}9$. Es la misma idea que el *tube MPC*.
 
 ![Conjunto de posiciones alcanzables en 1 s](figuras/p07_alcanzabilidad_1.png)
 
@@ -289,7 +289,7 @@ $\mathcal R_{k+1} = A\mathcal R_k \oplus \mathcal W$ (`lib/zono_*.m`, sin toolbo
 
 La cadena completa con los efectos reales: motores con su $K_e$ y su fricción, deslizamiento ($\mu = 0{,}3$), PI 2GDL a
 40 Hz con antiwindup y límite de corriente, PWM de 12 bits, encoders y odometría. La referencia es un ocho de 12 s,
-que usa el 148 % del octaedro.
+que usa el 150 % del octaedro.
 
 ![Trayectorias con Lyapunov y MPC, con realimentación de la pose verdadera o de la odometría](figuras/p08_ejemplo_completo_1.png)
 
