@@ -1,0 +1,70 @@
+<!--
+  Robot mecanum (chasis Nexus 4WD) para MVSim >= clase "mecanum" (ruedas con rodillos a 45°).
+  Debe coincidir con urdf/robot_mecanum.urdf.xacro y config/controllers.yaml.
+
+  Variables (atributos del <include> en el mundo):
+    lx, ly                   semidistancias entre ruedas [m] (por defecto 0,15)
+    laser_x/y/z/yaw          pose del centro óptico del RPLIDAR respecto a base_link [m, rad]
+    controllers_yaml         YAML de ros2_control (relativo al fichero del mundo)
+
+  Motor Pololu 37D 70:1 a 12 V (modelado/matlab, motor reidentificado):
+    Kt = 0,51 N·m/A, Ke = 0,68 V·s/rad, R = 2,3 Ω, J = 0,008 kg·m² (en el eje de salida),
+    rozamiento de Coulomb ~0,1 N·m.
+  En MVSim:
+    - inertia = 0,008: inercia del motor reflejada + rueda.
+    - C_damping = Kt·Ke/R = 0,15 N·m·s/rad: la fuerza contraelectromotriz con el puente en marcha.
+    - max_torque = Kt·12 V/R = 2,66 N·m (par de bloqueo). Junto con C_damping da la recta par-velocidad del
+      motor: par nulo a 12/Ke = 17,6 rad/s.
+    - C_rr = 0,16: el rozamiento de Coulomb de la reductora (0,09 N·m = C_rr · peso por rueda · r).
+    - PI de velocidad (KP, KI) con la misma constante de tiempo que el firmware (~0,5 s): cancela el polo
+      mecánico (KI/KP = C_damping/J_total) y deja tau = J_total/(KP·r).
+-->
+<vehicle:class name="robot_mecanum">
+  <base_frame_id>base_footprint</base_frame_id>
+
+  <dynamics class="mecanum">
+    <fl_wheel pos="$f{ ${lx|0.15}}  $f{ ${ly|0.15}}" mass="0.35" width="0.05" diameter="0.10" inertia="0.008" joint_name="fl_wheel_joint" />
+    <fr_wheel pos="$f{ ${lx|0.15}}  $f{-${ly|0.15}}" mass="0.35" width="0.05" diameter="0.10" inertia="0.008" joint_name="fr_wheel_joint" />
+    <rl_wheel pos="$f{-${lx|0.15}}  $f{ ${ly|0.15}}" mass="0.35" width="0.05" diameter="0.10" inertia="0.008" joint_name="rl_wheel_joint" />
+    <rr_wheel pos="$f{-${lx|0.15}}  $f{-${ly|0.15}}" mass="0.35" width="0.05" diameter="0.10" inertia="0.008" joint_name="rr_wheel_joint" />
+
+    <!-- Chasis (3,0 kg) + RPLIDAR (0,11 kg): caja de 0,36 x 0,23 m (con lx = ly = 0,15), de 4 a 12 cm del suelo. -->
+    <chassis mass="3.11" zmin="0.04" zmax="0.12">
+      <shape>
+        <pt>-0.18 -0.115</pt>
+        <pt> 0.18 -0.115</pt>
+        <pt> 0.18  0.115</pt>
+        <pt>-0.18  0.115</pt>
+      </shape>
+    </chassis>
+
+    <controller class="${controller|ros2_control}">
+      <command_interface>velocity</command_interface>
+      <!-- tau = 0,5 s con J_total ~ 0,011 kg·m² (motor + 1/4 del robot en la rueda) -->
+      <KP>${wheel_kp|0.44}</KP> <KI>${wheel_ki|6.0}</KI> <KD>0</KD>
+      <max_torque>2.66</max_torque>
+      <controllers_yaml>${controllers_yaml|}</controllers_yaml>
+      <robot_description>topic</robot_description>
+    </controller>
+  </dynamics>
+
+  <friction class="default">
+    <mu>${mu|0.8}</mu>
+    <C_damping>0.15</C_damping>
+    <C_rr>0.16</C_rr>
+  </friction>
+
+  <!-- RPLIDAR C1: 10 Hz, 0,05-12 m, ~500 puntos por vuelta. Su pose es respecto al suelo (base_footprint):
+       base_link está a r = 0,05 m sobre él. Publica /laser (los launch lo remapean a /scan), frame "laser". -->
+  <sensor class="laser" name="laser">
+    <pose_3d>$f{${laser_x|0.0}} $f{${laser_y|0.0}} $f{${laser_z|0.12}+0.05} $f{${laser_yaw|0.0}*180/3.14159265358979} 0 0</pose_3d>
+    <fov_degrees>360</fov_degrees>
+    <sensor_period>0.1</sensor_period>
+    <nrays>500</nrays>
+    <range_std_noise>0.01</range_std_noise>
+    <angle_std_noise_deg>0.01</angle_std_noise_deg>
+    <max_range>12.0</max_range>
+    <ignore_parent_body>true</ignore_parent_body>
+    <viz_pointSize>3.0</viz_pointSize>
+  </sensor>
+</vehicle:class>
