@@ -4,7 +4,7 @@ function [w, i, im] = motor_sim(u, Ts, P, idx)
 %   im(k): corriente MEDIA en el periodo (lo que ve un sensor que promedia).
 %   idx (opcional): usa Ke y tc del motor idx (1..4) para ver la dispersión.
 M = P.mot;
-if nargin >= 4 && ~isempty(idx), M.Ke = M.Ke_i(idx); M.tc = M.tc_i(idx); end
+if nargin >= 4 && ~isempty(idx), M.Ke = M.Ke_i(idx); M.tc = M.tc_i(idx); M.J = M.J_i(idx); end
 n = numel(u); w = zeros(n,1); i = zeros(n,1); im = i; x = [0;0];
 h = 2.5e-4; ns = max(1, round(Ts/h)); h = Ts/ns;
 f = @(x,uk) [ (M.Kt*x(2) - M.tc*tanh(x(1)/0.1) - M.b*x(1))/M.J ;

@@ -67,7 +67,7 @@ if exist(f, 'file')
         D = dlmread(fullfile(ruta, sprintf('Experimento_M%d_steps.csv', m)), ',', 1, 0);
         t = (D(:,1) - D(1,1))/1000; Vn = D(1,3);
         u = D(:,2)/4096*Vn; wm = D(:,5); im = D(:,6)/1000; im = im - min(im(1:10));
-        [ws, ~, is] = motor_sim(u, 0.025, P, m);   % corriente media en cada periodo
+        [ws, is] = motor_sim(u, 0.025, P, m);   % cada motor con sus parámetros (el INA muestrea la corriente)
         subplot(2,4,m); plot(t, wm, 'r', t, ws, 'k'); grid on; title(sprintf('M%d velocidad', m));
         if m == 1, ylabel('\omega [rad/s]'); legend('medida','modelo','location','northwest'); end
         subplot(2,4,4+m); plot(t, im, 'r', t, is.*u/Vn, 'k'); grid on; title('i batería = duty i');
@@ -78,4 +78,92 @@ if exist(f, 'file')
     end
 else
     fprintf('\n(No se han encontrado los ensayos en %s; se omite la validación.)\n', ruta);
+end
+
+%% 3. Variabilidad entre los 4 motores (ensayos en escalón)
+% Los 4 motores son del mismo modelo pero no son iguales. Aquí se ve de tres formas:
+%  (a) curva estática tensión -> velocidad de cada motor;
+%  (b) un modelo local de primer orden por escalón (4 motores x 8 escalones de subida,
+%      como los 28 modelos de models_identified.png): ganancia K y constante de tiempo tau;
+%  (c) los parámetros físicos reidentificados de cada motor (params_robot.m).
+% Un modelo local w[k+1] = a w[k] + b u[k] se ajusta por mínimos cuadrados en
+% cada escalón:  tau = -Ts/ln(a),  K = b/(1-a)  [rad/s por V].
+if exist(f, 'file')
+    col = lines(4); Ts = 0.025;
+    figure('Name','P00 Variabilidad entre motores');
+    K = nan(4,8); tau = K; Ulev = K;
+    for m = 1:4
+        D = dlmread(fullfile(ruta, sprintf('Experimento_M%d_steps.csv', m)), ',', 1, 0);
+        Vn = D(1,3); u = D(:,2)/4096*Vn; wm = D(:,5);
+        % (a) régimen permanente de cada nivel (segunda mitad del escalón)
+        niv = unique(u(u > 0)); wss = zeros(size(niv));
+        for j = 1:numel(niv)
+            idx = find(u == niv(j)); wss(j) = mean(wm(idx(round(end/2):end)));
+        end
+        subplot(2,2,1); hold on; plot([0; niv], [0; wss], 'o-', 'Color', col(m,:));
+        % (b) modelo local por escalón: desde el cambio de nivel hasta el siguiente
+        cambios = find(diff(u) ~= 0) + 1;
+        j = 0;
+        for c = 1:numel(cambios)
+            k0 = cambios(c) - 1;
+            if u(k0+1) <= u(k0) || j >= size(K,2), continue; end   % sólo escalones de subida
+            k1 = min(numel(u), k0 + 120);
+            if c < numel(cambios), k1 = min(k1, cambios(c+1) - 1); end
+            y = wm(k0+1:k1); x = [wm(k0:k1-1) u(k0:k1-1)];
+            th = x \ y; a = th(1); b = th(2);
+            if a > 0 && a < 1
+                j = j + 1; K(m,j) = b/(1-a); tau(m,j) = -Ts/log(a); Ulev(m,j) = u(k0+1);
+            end
+        end
+        subplot(2,2,2); hold on; plot(Ulev(m,:), K(m,:), 'o-', 'Color', col(m,:));
+        subplot(2,2,3); hold on; plot(Ulev(m,:), 1e3*tau(m,:), 'o-', 'Color', col(m,:));
+        fprintf('M%d: w(%.2f V) = %.2f rad/s; K = %.2f..%.2f rad/s/V; tau = %.0f..%.0f ms\n', ...
+            m, niv(end), wss(end), min(K(m,:)), max(K(m,:)), 1e3*min(tau(m,:)), 1e3*max(tau(m,:)));
+    end
+    subplot(2,2,1); grid on; xlabel('u [V]'); ylabel('\omega permanente [rad/s]');
+    title('Curva estática'); legend('M1','M2','M3','M4','location','northwest');
+    subplot(2,2,2); grid on; xlabel('u del escalón [V]'); ylabel('K [rad/s/V]'); title('Ganancia local');
+    subplot(2,2,3); grid on; xlabel('u del escalón [V]'); ylabel('\tau [ms]'); title('Constante de tiempo local');
+    % (c) parámetros físicos de cada motor, normalizados a la media
+    subplot(2,2,4);
+    Pm = [M.Ke_i(:) M.J_i(:) M.tc_i(:)]; Pm = Pm./mean(Pm, 1);
+    bar(100*(Pm - 1)); grid on; set(gca, 'XTickLabel', {'M1','M2','M3','M4'});
+    ylabel('desviación [%]'); legend('K_e','J','\tau_c','location','best');
+    title('Parámetros físicos de cada motor');
+    fprintf('\nDispersión respecto a la media: Ke %.1f %%, J %.1f %%, tc %.0f %% (máx.)\n', ...
+        100*max(abs(Pm(:,1)-1)), 100*max(abs(Pm(:,2)-1)), 100*max(abs(Pm(:,3)-1)));
+    fprintf('La ganancia local K crece con la tensión: es la fricción de Coulomb (una\n');
+    fprintf('"zona muerta" de R tc/Kt ~ %.2f V). Un modelo lineal único no la reproduce;\n', M.R*M.tc/M.Kt);
+    fprintf('el modelo físico con tc sí (por eso salen 28 modelos lineales distintos).\n');
+end
+
+%% 4. Validación cruzada con el chirp
+% Los parámetros se ajustaron con los escalones; el chirp (400 s, frecuencia y
+% amplitud variables) es un ensayo DISTINTO, así que sirve para validar.
+% Se compara el modelo de cada motor con el modelo nominal (medio).
+fc = fullfile(ruta, 'Experimento_M1_chirp.csv');
+if exist(fc, 'file')
+    figure('Name','P00 Validación con el chirp');
+    fprintf('\nChirp (validación):      RMSE w modelo propio | modelo medio\n');
+    for m = 1:4
+        D = dlmread(fullfile(ruta, sprintf('Experimento_M%d_chirp.csv', m)), ',', 1, 0);
+        t = (D(:,1) - D(1,1))/1000; Vn = D(1,3); u = D(:,2)/4096*Vn; wm = D(:,5);
+        Mi = M; Mi.Ke = M.Ke_i(m); Mi.J = M.J_i(m); Mi.tc = M.tc_i(m);
+        ws  = motor_sim_disc(u, 0.025, Mi);
+        wsn = motor_sim_disc(u, 0.025, M);
+        fprintf('  M%d                       %.2f rad/s     | %.2f rad/s\n', m, ...
+            sqrt(mean((ws-wm).^2)), sqrt(mean((wsn-wm).^2)));
+        subplot(4,1,m); plot(t, wm, 'r', t, ws, 'k'); grid on; ylabel(sprintf('M%d \\omega', m));
+        if m == 1, title('Chirp: medida (rojo) y modelo de cada motor (negro)'); end
+    end
+    xlabel('t [s]');
+    % Zoom: los 4 motores superpuestos con la misma entrada
+    figure('Name','P00 Chirp, 4 motores superpuestos'); hold on; grid on;
+    for m = 1:4
+        D = dlmread(fullfile(ruta, sprintf('Experimento_M%d_chirp.csv', m)), ',', 1, 0);
+        t = (D(:,1) - D(1,1))/1000; sel = t >= 345 & t <= 365;
+        plot(t(sel), D(sel,5), 'Color', col(m,:));
+    end
+    xlabel('t [s]'); ylabel('\omega [rad/s]'); legend('M1','M2','M3','M4','location','best');
+    title('Misma entrada, cuatro motores (detalle de 20 s del chirp)');
 end

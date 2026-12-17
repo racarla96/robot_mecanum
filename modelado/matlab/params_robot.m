@@ -42,8 +42,10 @@ P.mot.J   = 0.0082;    % inercia en el eje de salida (rotor*70^2 + reductora + r
 P.mot.b   = 1e-4;      % fricción viscosa [N m s/rad] (identificada ~0)
 P.mot.tc  = 0.11;      % fricción de Coulomb [N m]
 % Dispersión entre los 4 motores identificados (para robustez / alcanzabilidad)
-P.mot.Ke_i = [0.680 0.677 0.691 0.700];   % FL FR RL RR (asignación supuesta)
-P.mot.tc_i = [0.104 0.134 0.112 0.100];
+% (herramientas/reidentificar_motor.m; motores M1..M4 asignados a FL FR RL RR por suposición)
+P.mot.Ke_i = [0.678 0.678 0.687 0.698];
+P.mot.J_i  = [0.00803 0.00819 0.00816 0.00798];
+P.mot.tc_i = [0.090 0.133 0.097 0.086];
 P.mot.Imax = 1.2;      % corriente continua por canal del TB6612 (Motor Shield V2) [A]
 P.mot.Ipk  = 3.0;      % pico por canal del TB6612 [A]
 

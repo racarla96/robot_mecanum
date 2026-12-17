@@ -103,7 +103,7 @@ fprintf('  Monte Carlo dentro del tubo: %.1f %%\n', 100*mean(all(all(emc <= hi +
 
 %% 3. Comprobación con el modelo completo (deslizamiento + motores distintos)
 % Robot "real": cada motor con su Ke y su fricción identificados (dispersión).
-Pr = P; Pr.mot.Ke = P.mot.Ke_i(:); Pr.mot.tc = P.mot.tc_i(:);
+Pr = P; Pr.mot.Ke = P.mot.Ke_i(:); Pr.mot.tc = P.mot.tc_i(:); Pr.mot.J = P.mot.J_i(:);
 Cl = struct('K', diag([k k kth]), 'modo', 'presupuesto', 'A', A, 'b', b, 'rho', 0.8);
 cfg = struct('modelo', 'deslizamiento', 'ctrl', 'lyapunov', 'Cl', Cl, 'sat_ruedas', 'escalado', ...
     'wmax_ref', wu, 'ref', @(t) trayectoria_ocho(t, 1.0, 25, 0.5), 'Tf', 25, 'realim', 'verdad', ...

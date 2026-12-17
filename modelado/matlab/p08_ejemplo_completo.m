@@ -10,7 +10,7 @@
 clear; close all; clc;
 addpath(fullfile(fileparts(mfilename('fullpath')), 'lib')); startup_mecanum();
 P  = params_robot();
-Pr = P; Pr.mot.Ke = P.mot.Ke_i(:); Pr.mot.tc = P.mot.tc_i(:);   % robot "real"
+Pr = P; Pr.mot.Ke = P.mot.Ke_i(:); Pr.mot.tc = P.mot.tc_i(:); Pr.mot.J = P.mot.J_i(:);   % robot "real"
 eta = 0.9; wu = eta*P.wmax;
 [A, b] = limites_cuerpo(P, wu);
 PI = pi_rueda_diseno(P); PI.aw = 'condicional'; PI.limI = true; PI.Imax = P.mot.Ipk;

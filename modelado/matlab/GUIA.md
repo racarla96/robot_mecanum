@@ -35,10 +35,49 @@ Hay dos detalles en la identificación que conviene conocer:
 2. **Con la rueda en el aire solo se identifica $K_t/J$.** Por eso $K_t$ se fija con la hoja de datos. Que
    $K_t < K_e$ en el eje de salida se explica por el rendimiento de la reductora ($\eta \approx 0{,}74$).
 
-El modelo reproduce los ensayos de los cuatro motores con un error de 0,26 a 0,30 rad/s en velocidad y de unos 0,015 A en
-corriente (`herramientas/reidentificar_motor.m` repite el ajuste).
+Cada motor tiene sus propios parámetros (`herramientas/reidentificar_motor.m` repite el ajuste). Con ellos el modelo
+reproduce los escalones de los cuatro motores con un error de 0,26 a 0,30 rad/s en velocidad y de 0,015 a 0,02 A
+en corriente.
 
 ![Validación del modelo con los ensayos en escalón de los 4 motores (rojo: medida; negro: modelo)](figuras/p00_parametros_2.png)
+
+### Variabilidad entre los cuatro motores
+
+Los cuatro motores son del mismo modelo, pero no se comportan igual. Con la misma entrada, a 12,35 V, M1 llega a 17,4 rad/s
+y M4 a 16,8 rad/s, un 3,5 % menos. El ajuste físico separa bien de dónde viene la diferencia:
+
+| Motor | $K_e$ [V·s/rad] | $J$ [kg·m²] | $\tau_c$ [N·m] |
+| --- | --- | --- | --- |
+| M1 | 0,678 | 0,00803 | 0,090 |
+| M2 | 0,678 | 0,00819 | 0,133 |
+| M3 | 0,687 | 0,00816 | 0,097 |
+| M4 | 0,698 | 0,00798 | 0,086 |
+
+$K_e$ y $J$ apenas cambian (menos del 2 %). **La fricción de Coulomb cambia hasta un 31 %**: M2 tiene bastante más
+rozamiento que los demás.
+
+Si en cada escalón se ajusta un modelo lineal de primer orden, $\omega_{k+1} = a\,\omega_k + b\,u_k$, salen tantos
+modelos como escalones (los 28 de la identificación original). La ganancia local crece con la tensión, de
+1,2 a 1,4 rad/s/V, y la constante de tiempo pasa de 55 a 70 ms. No son motores distintos en cada punto de trabajo: es la
+fricción de Coulomb, que funciona como una zona muerta de $R\tau_c/K_t \approx 0{,}5$ V. Un único modelo lineal no la
+reproduce; el modelo físico con $\tau_c$ sí.
+
+![Curva estática, modelos locales por escalón y parámetros físicos de cada motor](figuras/p00_parametros_3.png)
+
+**Validación cruzada con el chirp.** Los parámetros se ajustaron solo con los escalones. El chirp, de 400 s, es un ensayo distinto.
+Con el modelo de cada motor el error en velocidad es de 0,26 a 0,36 rad/s. Si se usa el modelo medio para todos, el de M1
+sube a 0,45 rad/s.
+
+![Chirp: medida y modelo de cada motor](figuras/p00_parametros_4.png)
+
+![Misma entrada, cuatro motores: la diferencia se ve sobre todo a alta velocidad](figuras/p00_parametros_5.png)
+
+En la simulación del robot (p07 y p08), cada rueda lleva un motor con sus parámetros, asignados FL = M1, FR = M2,
+RL = M3 y RR = M4 a falta de saber cuál es cuál. Con la misma tensión, las ruedas no giran igual. El PI de rueda
+compensa la diferencia y lo que no compensa del todo aparece como parte del error de ejecución de rueda que acota el análisis de
+alcanzabilidad.
+
+### Límites de par
 
 La curva par-velocidad muestra el primer límite importante: **el driver limita más que el motor**. Con
 1,2 A continuos, el TB6612 deja unos 0,5 N·m, frente a los 2,6 N·m de bloqueo del motor.
@@ -235,7 +274,7 @@ $\mathcal R_{k+1} = A\mathcal R_k \oplus \mathcal W$ (`lib/zono_*.m`, sin toolbo
    eje rápido llega más lejos en diagonal a partir de $T \approx 0{,}9$ s.
 2. **Tubo de error.** Si cada rueda se equivoca como mucho $\delta$, el error de seguimiento con Lyapunov queda dentro de
    un zonotopo invariante. Con $\delta = 0{,}5$ rad/s la cota es de 17 mm. Con el modelo completo (deslizamiento y
-   motores distintos), el error real es de unos 8 mm.
+   motores distintos), el error real es de unos 9 mm.
 3. **¿Cuánto reservar a la realimentación?** La función soporte de $K\mathcal E$ sobre cada cara del octaedro dice qué
    fracción necesita la realimentación. Sale un 10 % en régimen y un 26 % con un error inicial de 5 cm y 5°, así que
    $\rho \approx 0{,}75$–$0{,}9$. Es la misma idea que el *tube MPC*.

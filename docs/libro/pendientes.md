@@ -26,7 +26,7 @@ robot con seguridad, después lo que afecta a la calidad del control y al final 
 
 | Pendiente | Detalle |
 | --- | --- |
-| **IMU** | Sin giróscopo, la orientación deriva en cuanto las ruedas deslizan. En p08, si se realimenta con la odometría, la pose real se desvía entre 4 y 23 cm en dos vueltas a un ocho, y nada lo detecta |
+| **IMU** | Sin giróscopo, la orientación deriva en cuanto las ruedas deslizan. En p08, si se realimenta con la odometría, la pose real se desvía entre 4 y 25 cm en dos vueltas a un ocho, y nada lo detecta |
 | **Filtro de Kalman** | Está diseñado en `docs/modelo_y_estimacion.md` (sección 4), pero no está implementado ni en MATLAB, ni en el firmware, ni en `robot_localization` |
 | **Medida absoluta de posición** | Balizas, cámara cenital o LiDAR con AMCL. Sin ella la posición siempre acaba derivando |
 
@@ -35,7 +35,7 @@ robot con seguridad, después lo que afecta a la calidad del control y al final 
 | Pendiente | Detalle |
 | --- | --- |
 | **Identificar el robot en el suelo** | El motor se identificó con la rueda en el aire. Faltan escalones en vx, vy y wz con el robot en el suelo para ajustar el modelo lineal de la sección 3.3 de `docs/modelo_y_estimacion.md`, que predice 72 ms en vx y vy y 58 ms en wz, y para estimar el deslizamiento |
-| **Asignación motor–rueda** | Los ensayos M1–M4 se han asignado a FL, FR, RL y RR por suposición |
+| **Asignación motor–rueda** | Los ensayos M1–M4 se han asignado a FL, FR, RL y RR por suposición. Importa porque M2 tiene un 31 % más de fricción de Coulomb que la media: conviene saber en qué rueda está (o marcar los motores) |
 | **Validar la simulación con datos reales** | No hay ensayos en lazo cerrado del robot completo para comparar con p08. Lo ideal es grabar un rosbag siguiendo el ocho y reproducirlo en MATLAB |
 | **Gazebo completo** | `gazebo.launch.py` con `gz_ros2_control` está sin probar. MVSim no tiene modelo mecanum |
 | **Probar en MATLAB** | Los scripts se han probado en GNU Octave 8, no en MATLAB. p03 y p04 necesitan Control System Toolbox, y p06 y p08 necesitan `quadprog` |
