@@ -300,3 +300,7 @@ que usa el 150 % del octaedro.
 La conclusión más práctica: **si se realimenta con la odometría, el controlador sigue muy bien… a la odometría**.
 El deslizamiento hace que la pose verdadera derive sin que nada lo detecte. Hacen falta una IMU, una medida absoluta y el
 filtro de Kalman de `docs/modelo_y_estimacion.md`.
+
+## 10. Lyapunov y funciones barrera (`p09`)
+
+La estabilidad de Lyapunov desde cero, las CLF y las funciones barrera de control (CBF) aplicadas a esquivar obstáculos con este robot tienen su propio capítulo: [LYAPUNOV_CBF.md](LYAPUNOV_CBF.md).

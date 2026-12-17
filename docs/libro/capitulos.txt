@@ -10,5 +10,6 @@ docs/cinematica.md | Cinemática
 docs/modelo_y_estimacion.md | Modelo dinámico y estimación
 docs/identificacion_motor.md | Identificación del motor
 modelado/matlab/GUIA.md | Simulación y control en MATLAB
+modelado/matlab/LYAPUNOV_CBF.md | Lyapunov y funciones barrera
 docs/libro/pendientes.md | Qué falta
 docs/historial.md | Anexo: origen de cada carpeta

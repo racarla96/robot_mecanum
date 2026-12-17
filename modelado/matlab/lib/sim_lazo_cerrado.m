@@ -7,6 +7,7 @@ function L = sim_lazo_cerrado(P, cfg)
 %
 %   cfg.modelo       'cinematico' | 'sin_deslizamiento' | 'deslizamiento'
 %   cfg.ctrl         'lyapunov' | 'mpc' | 'abierto' (sólo prealimentación)
+%                    | 'funcion' (nu = cfg.fn(pose, t), p. ej. el QP de p09)
 %   cfg.Cl, cfg.Cm   parámetros de cada controlador (ver ctrl_lyapunov/ctrl_mpc)
 %   cfg.mpc_div      el MPC se ejecuta cada mpc_div periodos (Tm = mpc_div*Ts)
 %   cfg.sat_ruedas   'recorte' | 'escalado' | 'ninguna'
@@ -65,6 +66,8 @@ for k = 1:N
             th = pose_fb(3); Rt = [cos(th) sin(th); -sin(th) cos(th)];
             L.e(:,k) = [Rt*(R.p(1:2)-pose_fb(1:2)); wrap_pi(R.p(3)-th)];
             L.V(k) = 0.5*sum(L.e(:,k).^2);
+        case 'funcion'      % cualquier controlador: nu = cfg.fn(pose, t)
+            nu_cmd = cfg.fn(pose_fb, t);
         case 'abierto'
             th = pose_fb(3);
             nu_cmd = [[cos(th) sin(th); -sin(th) cos(th)]*R.dp(1:2); R.dp(3)];

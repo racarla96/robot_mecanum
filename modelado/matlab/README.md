@@ -19,7 +19,7 @@ Cada uno añade `lib/` al path. Todos los números están en `params_robot.m`.
 | --- | --- |
 | MATLAB base | p00, p01, p02, p05, p07 |
 | Control System Toolbox (`ss`, `lsim`, `tf`, `c2d`) | p03, p04 |
-| Optimization Toolbox (`quadprog`) | p06, p08 |
+| Optimization Toolbox (`quadprog`) | p06, p08, p09 |
 
 También funciona en **GNU Octave 8** con los paquetes `control` y `optim` (así se ha probado).
 El análisis de alcanzabilidad no usa CORA ni MPT: los zonotopos están programados en `lib/zono_*.m`.
@@ -39,6 +39,7 @@ Hay una explicación más completa, con las ecuaciones y todas las figuras, en [
 | `p06_mpc` | MPC lineal variante en el tiempo con las restricciones del octaedro y de aceleración (QP) | Corrige el arranque en 1 s, cuando el Lyapunov con presupuesto tarda 5 s. Con una referencia imposible acorta el ocho para no quedarse atrás |
 | `p07_alcanzabilidad` | Conjunto alcanzable en T s, tubo de error con zonotopos, comprobación con el modelo completo y elección de rho | Con 0,5 rad/s de error por rueda, el error queda por debajo de 17 mm (en el modelo completo, unos 9 mm). La realimentación necesita entre el 10 y el 27 % del octaedro |
 | `p08_ejemplo_completo` | Todo junto: motores distintos, deslizamiento, PI, PWM, encoders y odometría, comparando Lyapunov y MPC con realimentación ideal o por odometría | Si se realimenta con la odometría, la pose real deriva entre 4 y 21 cm sin que nadie lo detecte. Por eso hacen falta una IMU, una medida absoluta y un filtro de Kalman |
+| `p09_lyapunov_cbf` | Lyapunov desde cero, CLF-QP, **funciones barrera (CBF)** como filtro de seguridad que esquiva obstáculos respetando el octaedro, bloqueos y prueba con el modelo completo. Explicado en [LYAPUNOV_CBF.md](LYAPUNOV_CBF.md) | El filtro nunca choca en el modelo cinemático. Con el modelo completo, alfa = 8 choca (−54 mm) aunque se añada margen. Con alfa = 2 y el margen del tubo de p07 queda a +36 mm. Regla: alfa ≤ a_max/v_max ≈ 4 1/s |
 
 `herramientas/reidentificar_motor.m` repite el ajuste del motor con los CSV y solo usa `fminsearch`.
 

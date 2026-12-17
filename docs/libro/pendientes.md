@@ -20,7 +20,7 @@ robot con seguridad, después lo que afecta a la calidad del control y al final 
 | **Margen de tensión para el PI** | `MAX_WHEEL_SPEED = 16 rad/s` deja muy poco margen respecto a los 16,7 rad/s alcanzables a 12 V, y nada con 2S directa. Conviene limitar a un 90 % de `(V_medida − R·tc/Kt)/Ke`, calculado con la tensión que mide el INA |
 | **Límite de aceleración o de corriente** | No existe. Es una banda de tensión `|u − Ke·w| ≤ R·Imax` (p02 y p04) o una rampa en `w_ref`. Protege el TB6612 y reduce el deslizamiento |
 | **Saturación coherente** | El firmware ya escala las cuatro ruedas a la vez (`MecanumKinematics::limit`), que es lo correcto (p02). Falta que los controladores del PC (Nav2, teleoperación) conozcan el octaedro de velocidades `|vx| + |vy| + (Lx+Ly)|wz| ≤ r·wmax`. En `mecanum_drive_controller` solo hay límites por eje |
-| **Controladores de trayectoria en ROS 2** | Lyapunov y MPC solo existen en MATLAB. Falta un nodo ROS 2 que los ejecute, y para el MPC hace falta un solucionador QP en C++, por ejemplo OSQP o acados |
+| **Controladores de trayectoria en ROS 2** | Lyapunov, MPC y el filtro de seguridad CBF solo existen en MATLAB. Falta un nodo ROS 2 que los ejecute (el filtro CBF iría entre Nav2 y `mecanum_drive_controller`), y para el MPC hace falta un solucionador QP en C++, por ejemplo OSQP o acados |
 
 ## 3. Estimación
 
