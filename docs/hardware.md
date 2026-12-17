@@ -2,7 +2,7 @@
 
 | Componente | Modelo | Datos clave |
 | --- | --- | --- |
-| Chasis | Nexus Robot 4WD mecanum | Ruedas mecanum de 100 mm; Lx = 0,15 m, Ly = 0,15 m (firmware) o 0,1025 m (modelo del artículo): **por medir** |
+| Chasis | Nexus Robot 4WD mecanum | Ruedas mecanum de 100 mm; Lx = Ly = 0,15 m (confirmado; los parámetros de simulación del artículo traen Ly = 0,1025 m) |
 | Motores (x4) | Pololu 37D 70:1, 12 V, encoder 64 CPR | 150 rpm a 12 V; en vacío 0,2 A y en bloqueo 5,5 A según la web de Pololu (producto 4754), 0,11 A y 5,2 A según la tabla del datasheet usada en la identificación; 4480 cuentas/vuelta de rueda |
 | Microcontrolador | Arduino Due (SAM3X8E) | Lógica 3,3 V, **pines no tolerantes a 5 V**; Vin 7–12 V (límite 6–16 V) |
 | Driver | Adafruit Motor Shield V2 (TB6612 + PCA9685) | Motores 4,5–13,5 V; 1,2 A continuos y 3 A en picos de 20 ms por canal; PWM 12 bits por I2C |

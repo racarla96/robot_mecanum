@@ -7,12 +7,13 @@ Convenciones: `x` adelante, `y` a la izquierda, `z` arriba; ruedas en orden FL, 
 
 ## 0. Antes de empezar
 
-**Medidas** (en metros, con cinta o calibre):
+**Geometría:** `lx = ly = 0,15 m` ya son los valores por defecto del firmware,
+del URDF, de los launch y de `config/controllers.yaml`; no hace falta pasarlos.
+
+**Pose del lidar** (en metros, con cinta o calibre):
 
 | Qué | Dónde se usa |
 | --- | --- |
-| `lx`: mitad de la distancia entre ejes delantero y trasero | launch (`lx:=`), `config/controllers.yaml` (`lx + ly`), `firmware/due_ros2serial/include/config.h` |
-| `ly`: mitad de la distancia entre los centros de las ruedas izquierda y derecha | igual que `lx` |
 | Pose del centro óptico del lidar respecto al centro del robot a la altura del eje de las ruedas (`laser_x`, `laser_y`, `laser_z`, `laser_yaw`) | launch; con SLAMKit también `lidar.installation_pose` de `tamiya_slamkit/config/slamware_customized.json` |
 
 El lidar debe ir lo más alto posible y sin que nada del chasis corte el plano del láser (si algo lo corta,
@@ -44,6 +45,20 @@ Para SLAMKit, además, el workspace de [tamiya_slamkit](https://github.com/racar
 `source ~/ws/install/setup.bash`.
 
 El Due (puerto de programación, `/dev/ttyACM0`) y el C1 (CP210x, `/dev/ttyUSB0` o `/dev/rplidar`) no chocan.
+
+### Primera prueba con el portátil al lado del robot
+
+Para no cargar con el portátil, ROS 2 corre en él y se camina junto al robot, con cable USB al Due y al lidar:
+
+- Un solo cable del portátil a un **hub USB con alimentación propia** montado en el robot (o un hub alimentado
+  desde la batería con un buck de 5 V), y del hub al Due y al C1 con cables cortos. Así solo hay un cable que
+  tensar. USB 2.0 admite hasta 5 m por tramo; con más, usa un alargador activo.
+- Asegura el cable al chasis con una brida, con algo de holgura, para que un tirón no arranque los conectores.
+- El Due debe estar alimentado por la batería (VIN), no solo por el USB: si se desconecta el cable, el Due
+  sigue vivo y el watchdog de 500 ms suelta los motores. Esto se comprueba en la fase 2 (2b).
+- Velocidad máxima 0,2 m/s, que es un paseo lento, y siempre detrás o al lado del robot, nunca delante.
+- Con slam_toolbox no hay problema de cómputo; SLAMKit en el portátil ya funciona en x86_64 (README de
+  tamiya_slamkit).
 
 ## Fase 1. Banco, sin batería (solo USB)
 
@@ -85,6 +100,9 @@ Si gira bien pero la velocidad medida es negativa o se embala: el signo de encod
 (vuelve a la fase 1).
 
 **2b. Watchdog:** con una rueda girando, corta el `ros2 topic pub` (Ctrl+C). Criterio: se para en menos de 0,5 s.
+Repite **desenchufando el cable USB** del Due con la rueda girando (simula un tirón del cable): debe pararse
+igual. Si sigue girando, no pases a la fase 4 con el portátil al lado: el Motor Shield mantiene el último PWM
+si el Due deja de mandarle órdenes sin reiniciarse.
 
 **2c. Movimientos del cuerpo** (`cmd_vel`, cinemática en el Due):
 
@@ -103,7 +121,7 @@ ros2 topic pub -r 10 /cmd_vel geometry_msgs/msg/Twist "{angular: {z: 0.5}}"    #
 **2d. Lo mismo con ros2_control** (cinemática en el PC):
 
 ```bash
-ros2 launch robot_mecanum_bringup robot.launch.py lx:=<lx> ly:=<ly>
+ros2 launch robot_mecanum_bringup robot.launch.py
 ```
 
 Repite 2c. Además: `ros2 topic hz /mecanum_drive_controller/odometry` ≈ 40 Hz y, con `rviz2`, el robot se mueve
@@ -117,7 +135,7 @@ en el frame `odom` en el sentido de la orden. Al dejar de mandar, se para (timeo
 Monta el lidar, conéctalo y lanza, en dos terminales:
 
 ```bash
-ros2 launch robot_mecanum_bringup robot.launch.py lx:=<lx> ly:=<ly> laser_x:=<x> laser_z:=<z>
+ros2 launch robot_mecanum_bringup robot.launch.py laser_x:=<x> laser_z:=<z>
 ros2 launch robot_mecanum_bringup slam.launch.py lidar_port:=/dev/ttyUSB0 rviz:=true      # slam_toolbox
 ```
 
@@ -130,7 +148,7 @@ Espacio despejado de 3 × 3 m como mínimo, alguien con la mano en la desconexi�
 
 1. Teleoperación a 0,1 m/s (`teleop_twist_keyboard`; baja la velocidad con `z` antes de mover, empieza en 0,5 m/s): adelante 1 m, lateral 1 m, giro de 90°. Compara con cinta métrica lo que marca
    `/mecanum_drive_controller/odometry`. Si el giro sale corto o largo de forma sistemática, el `lx + ly` real es
-   distinto: corrígelo (es el primer dato para cerrar las medidas pendientes).
+   distinto de 0,30 m: corrígelo en los tres sitios (firmware, `controllers.yaml` y argumentos `lx`/`ly`).
 2. Mapa con slam_toolbox: recorre la habitación a 0,1-0,2 m/s, con giros suaves (sin IMU, la odometría derrapa
    en los giros rápidos). Guarda el mapa con el panel de slam_toolbox en RViz o
    `ros2 run nav2_map_server map_saver_cli -f mapa`.
