@@ -5,6 +5,7 @@
 | `robot_mecanum_description` | URDF/xacro, bloque `ros2_control` (`hardware:=real|mock|gazebo`) y fricción mecanum para Gazebo |
 | `robot_mecanum_hardware` | `SystemInterface` de ros2_control que habla con el Due a través de los topics de ros2serial |
 | `robot_mecanum_bringup` | `controllers.yaml` (`mecanum_drive_controller` + `joint_state_broadcaster`) y launch files |
+| `robot_mecanum_navigation` | Navegación autónoma con EasyNav (MPPI holonómico, AMCL, A*): [README](robot_mecanum_navigation/README.md) |
 
 ## Instalación
 
@@ -26,7 +27,9 @@ colcon build --symlink-install && source install/setup.bash
 | `ros2 launch robot_mecanum_bringup robot.launch.py fake_due:=true` | Igual, con un simulador del Due en vez del robot |
 | `ros2 launch robot_mecanum_bringup mock.launch.py` | Controladores con hardware simulado de ros2_control |
 | `ros2 launch robot_mecanum_bringup gazebo.launch.py` | Simulación física en Gazebo Harmonic |
-| `ros2 launch robot_mecanum_bringup gazebo.launch.py world:=sala` | Gazebo en una sala con paredes (para SLAM) |
+| `ros2 launch robot_mecanum_bringup gazebo.launch.py world:=sala` | Gazebo en una sala con paredes (para SLAM y navegación) |
+| `ros2 launch robot_mecanum_bringup gazebo.launch.py headless:=true` | Gazebo sin ventana (el lidar funciona igual) |
+| `ros2 launch robot_mecanum_navigation navigation.launch.py` | Navegación con EasyNav (junto a `robot.launch.py` o `gazebo.launch.py ... use_sim_time:=true`) |
 | `ros2 launch robot_mecanum_bringup slam.launch.py` | SLAM con el RPLIDAR C1 y slam_toolbox (junto a `robot.launch.py`) |
 | `ros2 launch robot_mecanum_bringup slam.launch.py slam:=slamkit` | SLAM con SLAMKit de SLAMTEC ([tamiya_slamkit](https://github.com/racarla96/tamiya_slamkit)) |
 | `ros2 launch robot_mecanum_description view.launch.py` | Ver el modelo en RViz |
@@ -66,7 +69,10 @@ Los parámetros `lx` y `ly` (semidistancias entre ruedas) deben coincidir en el 
 - `robot.launch.py fake_due:=true` + `slam.launch.py lidar:=false` con un `/scan` sintético: slam_toolbox
   construye el mapa y el árbol `map → odom → base_footprint → base_link → laser` está completo.
 - `slamkit_map_to_odom` con `/robot_pose` sintética: `map → base_footprint` coincide con la pose de SLAMKit.
-- **Pendiente de probar:** el RPLIDAR y SLAMKit reales, el `gpu_lidar` de Gazebo, `gazebo.launch.py` completo con `gz_ros2_control`, y `rosserial_server` con el Due
+- `gazebo.launch.py world:=sala headless:=true` completo (gz sim 8.16, `gz_ros2_control` y `gpu_lidar` con render
+  EGL por software): controladores activos y `/scan` a 10 Hz. Encima, EasyNav con MPPI holonómico alcanza 6/6
+  objetivos ([robot_mecanum_navigation](robot_mecanum_navigation/README.md)).
+- **Pendiente de probar:** el RPLIDAR y SLAMKit reales, y `rosserial_server` con el Due
   real. `rosserial_server` no compila con Boost ≥ 1.87 (usa `io_service` y `deadline_timer`); con la Boost 1.83 de
   Ubuntu 24.04 compila normalmente.
 

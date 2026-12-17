@@ -1,0 +1,16 @@
+# EasyNav desde fuentes (vcs import src < easynav.repos). Rama rolling: es la que tiene el MPPI y el MPC
+# holonómicos (motion_model: omni); la rama jazzy (0.5.x) solo los tiene para robots diferenciales.
+# Probado en Jazzy (dic. 2026) con estos commits.
+repositories:
+  EasyNavigation:
+    type: git
+    url: https://github.com/EasyNavigation/EasyNavigation.git
+    version: 595ea396d242c9d114bdddaab9b867e1203249cd
+  easynav_plugins:
+    type: git
+    url: https://github.com/EasyNavigation/easynav_plugins.git
+    version: f2f29bfb766134ce3b23be35a2aba6a7ee91a14e
+  yaets:
+    type: git
+    url: https://github.com/fmrico/yaets.git
+    version: c63e5c3d0d6c015f252ff075a12e9994137c5066

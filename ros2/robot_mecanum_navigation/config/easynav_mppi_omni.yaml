@@ -1,0 +1,116 @@
+# EasyNav para el robot mecanum: mapa de costes 2D, AMCL sobre ese mapa, A* y MPPI holonómico.
+#
+# - controller: MPPI con motion_model: omni (manda linear.x, linear.y y angular.z): el robot se desplaza en
+#   lateral y en diagonal y orienta el chasis por separado (heading_mode).
+# - localizer: AMCL de EasyNav sobre el mapa cargado (publica map -> odom). La odometría la lee del TF
+#   odom -> base_footprint del mecanum_drive_controller.
+# - maps_manager: mapa estático (maps/<map>.yaml, se elige en el launch) + obstáculos del lidar + inflado.
+# - planner: A* sobre el mapa de costes, replanificando.
+#
+# use_sim_time se fija en el launch (navigation.launch.py use_sim_time:=true|false).
+#
+# Geometría (Lx = Ly = 0,15 m): chasis de 0,36 m de largo y 0,35 m de ancho con las ruedas.
+# Velocidades conservadoras para la primera prueba; el motor (Pololu 70:1 a 12 V) da ~0,75 m/s en la rueda.
+
+controller_node:
+  ros__parameters:
+    # Publica TwistStamped en cmd_vel_stamped, que el launch lleva a /mecanum_drive_controller/reference.
+    use_cmd_vel_stamped: true
+    robot_limits:
+      max_linear_vel: 0.3
+      min_linear_vel: -0.3
+      max_lateral_vel: 0.3
+      max_angular_vel: 1.0
+      max_linear_acc: 0.8
+      max_linear_decel: 1.0
+      max_lateral_acc: 0.8
+      max_lateral_decel: 1.0
+      max_angular_acc: 2.0
+      max_angular_decel: 2.5
+    controller_types: [mppi]
+    mppi:
+      rt_freq: 20.0
+      plugin: easynav_mppi_controller/MPPIController
+      motion_model: omni
+      # path: mira hacia donde va y corrige en lateral; goal: mantiene desde el principio la orientación del
+      # objetivo (se mueve en lateral/diagonal sin girar); free: la que menos cueste; hold: la del inicio.
+      heading_mode: goal
+      num_samples: 400
+      horizon_steps: 30
+      dt: 0.1
+      safety_radius: 0.40
+      obstacle_range: 1.5
+      # Los puntos del lidar están a la altura del láser: no hay que filtrar suelo.
+      z_min_filter: -1.0
+      xy_goal_tolerance: 0.08
+      yaw_goal_tolerance: 0.1
+
+localizer_node:
+  ros__parameters:
+    localizer_types: [amcl]
+    amcl:
+      rt_freq: 50.0
+      freq: 5.0
+      reseed_freq: 1.0
+      plugin: easynav_costmap_localizer/AMCLLocalizer
+      num_particles: 200
+      noise_translation: 0.05
+      noise_rotation: 0.1
+      noise_translation_to_rotation: 0.1
+      compute_odom_from_tf: true
+      min_height: 0.0
+      # Pose inicial en el mapa. Se puede corregir desde RViz con "2D Pose Estimate".
+      initial_pose:
+        x: 0.0
+        y: 0.0
+        yaw: 0.0
+        std_dev_xy: 0.1
+        std_dev_yaw: 0.05
+
+maps_manager_node:
+  ros__parameters:
+    map_types: [costmap]
+    costmap:
+      freq: 10.0
+      plugin: easynav_costmap_maps_manager/CostmapMapsManager
+      package: robot_mecanum_navigation
+      map_path_file: maps/sala.yaml  # el launch lo cambia con map:=<nombre>
+      filters: [obstacles, inflation]
+      obstacles:
+        plugin: easynav_costmap_maps_manager/CostmapMapsManager/ObstaclesFilter
+        min_height: 0.0
+        update_distance: 3.0
+      inflation:
+        plugin: easynav_costmap_maps_manager/CostmapMapsManager/InflationFilter
+        inflation_radius: 0.45
+        cost_scaling_factor: 4.0
+
+planner_node:
+  ros__parameters:
+    planner_types: [astar]
+    astar:
+      freq: 1.0
+      plugin: easynav_costmap_planner/CostmapPlanner
+      cost_factor: 10.0
+      continuous_replan: true
+
+sensors_node:
+  ros__parameters:
+    forget_time: 0.5
+    sensors: [laser]
+    laser:
+      topic: /scan
+      type: sensor_msgs/msg/LaserScan
+
+system_node:
+  ros__parameters:
+    robot_frame: base_link
+    robot_footprint_frame: base_footprint
+    odom_frame: odom
+    map_frame: map
+    robot_geometry:
+      # Rectángulo del chasis con las ruedas (x hacia delante, y a la izquierda), con 1 cm de margen.
+      footprint: [0.19, 0.185, -0.19, 0.185, -0.19, -0.185, 0.19, -0.185]
+      height: 0.25
+    position_tolerance: 0.1
+    angle_tolerance: 0.12

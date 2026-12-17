@@ -1,6 +1,7 @@
 """Simulación en Gazebo (gz sim Harmonic) con gz_ros2_control y los mismos controladores que el robot real.
 
-  world:=empty (por defecto) | sala   (sala: habitación con paredes y obstáculos, para probar SLAM)
+  world:=empty (por defecto) | sala   (sala: habitación con paredes y obstáculos, para probar SLAM y navegación)
+  headless:=false                     true: sin interfaz gráfica de Gazebo (servidor con render sin pantalla)
 
 El RPLIDAR simulado publica sensor_msgs/LaserScan en /scan, con frame_id laser, igual que el real.
 """
@@ -10,7 +11,7 @@ import sys
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
@@ -24,10 +25,15 @@ def generate_launch_description():
     gz = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             PathJoinSubstitution([FindPackageShare('ros_gz_sim'), 'launch', 'gz_sim.launch.py'])),
-        launch_arguments={'gz_args': ['-r ', world], 'on_exit_shutdown': 'true'}.items())
+        launch_arguments={'gz_args': ['-r ', PythonExpression(["'-s --headless-rendering ' if '",
+                                                               LaunchConfiguration('headless'),
+                                                               "' == 'true' else ''"]), world],
+                          'on_exit_shutdown': 'true'}.items())
 
     return LaunchDescription([
         DeclareLaunchArgument('world', default_value='empty', choices=['empty', 'sala']),
+        DeclareLaunchArgument('headless', default_value='false',
+                              description='true: solo el servidor de Gazebo, sin ventana (el lidar sigue funcionando)'),
         *geometry_args(),
         gz,
         Node(package='robot_state_publisher', executable='robot_state_publisher',
