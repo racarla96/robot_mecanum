@@ -25,7 +25,7 @@ puesto el seguro (pestaña LOCK) de la tarjeta o del adaptador: `cat /sys/block/
 ## Configuración del primer arranque (cloud-init)
 
 Después de grabar, se editan dos archivos de la partición `system-boot`. Hay copia en
-[`raspberry_pi/user-data`](raspberry_pi/user-data) (sin la clave SSH) y [`raspberry_pi/network-config`](raspberry_pi/network-config). Los originales de la imagen se
+[`raspberry_pi/user-data`](raspberry_pi/user-data) (sin la clave pública SSH) y [`raspberry_pi/network-config`](raspberry_pi/network-config). Los originales de la imagen se
 diferencian de estos en lo siguiente:
 
 | Archivo | Imagen original | Robot |
@@ -50,8 +50,8 @@ diferencian de estos en lo siguiente:
 
 - **`eth0`:** DHCP. El PC le da IP e internet al compartir su conexión (ver abajo).
 - **`wlan0`:** wifi de respaldo, que se conecta al punto de acceso del móvil.
-  - SSID `robot-mecanum`. La contraseña se escribe en la tarjeta antes del primer arranque (en el repositorio
-    queda `CAMBIAR_ESTA_CLAVE`) y debe ser la misma que la del punto de acceso del móvil.
+  - SSID `robot-mecanum`, clave `LpiCFvHVVKGnnSbZ` (WPA2). Hay que configurar el punto de acceso del móvil con esos mismos
+    datos. Es un robot educativo y único, así que la clave se guarda aquí a propósito.
   - Dominio regulatorio `ES`.
 - Las dos interfaces son `optional`, así que el arranque no espera a que haya red.
 
