@@ -4,6 +4,7 @@
 | --- | --- |
 | `robot_mecanum_description` | URDF/xacro, bloque `ros2_control` (`hardware:=real|mock|gazebo`) y fricción mecanum para Gazebo |
 | `robot_mecanum_hardware` | `SystemInterface` de ros2_control que habla con el Due a través de los topics de ros2serial |
+| `robot_mecanum_sim` | Arduino Due simulado para MVSim: el lazo del firmware y los motores como controlador ros2_control de par |
 | `robot_mecanum_bringup` | `controllers.yaml` (`mecanum_drive_controller` + `joint_state_broadcaster`), launch files y mundos de Gazebo y MVSim |
 
 ## Instalación
@@ -73,6 +74,6 @@ Los parámetros `lx` y `ly` (semidistancias entre ruedas) deben coincidir en el 
 
 ## Simulación con MVSim
 
-`mvsim.launch.py` simula el robot en MVSim con los mismos controladores e interfaces que el real (`/cmd_vel`,
-odometría, TF y `/scan`). Necesita MVSim con la clase de vehículo `mecanum`, que de momento está en un fork: ver
+`mvsim.launch.py` es `robot.launch.py` con MVSim en el lugar del Due, los motores y el lidar: ejecuta el lazo del
+firmware y tiene los mismos topics, controladores y modos que el robot real. Necesita MVSim con la clase de vehículo `mecanum`, que de momento está en un fork: ver
 [robot_mecanum_bringup/mvsim/README.md](robot_mecanum_bringup/mvsim/README.md).

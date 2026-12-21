@@ -5,4 +5,5 @@ install(DIRECTORY config launch mvsim rviz worlds DESTINATION share/${PROJECT_NA
 install(PROGRAMS scripts/twist_to_stamped.py DESTINATION lib/${PROJECT_NAME} RENAME twist_to_stamped)
 install(PROGRAMS scripts/fake_due.py DESTINATION lib/${PROJECT_NAME} RENAME fake_due)
 install(PROGRAMS scripts/slamkit_map_to_odom.py DESTINATION lib/${PROJECT_NAME} RENAME slamkit_map_to_odom)
+install(PROGRAMS scripts/prueba_mvsim.py DESTINATION lib/${PROJECT_NAME} RENAME prueba_mvsim)
 ament_package()

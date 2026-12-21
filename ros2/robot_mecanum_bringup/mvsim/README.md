@@ -13,9 +13,27 @@ ros2 launch robot_mecanum_bringup mvsim.launch.py               # mundo vacío
 ros2 launch robot_mecanum_bringup mvsim.launch.py world:=sala   # sala, para SLAM
 ```
 
-Mismas interfaces que el robot real y Gazebo: `/cmd_vel`, `/mecanum_drive_controller/odometry`, TF
-`odom → base_footprint`, `/joint_states` y `/scan` (frame `laser`). MVSim publica `/clock` y la pose real en
-`/base_pose_ground_truth`.
+MVSim ocupa el lugar del Arduino Due, los motores y el lidar; lo demás es lo mismo que lanza `robot.launch.py`:
+
+```
+/cmd_vel ─ mecanum_drive_controller ─ RobotMecanumSystem ─ wheel_cmd ──► Due simulado ─ par ─► MVSim
+                                                         ◄─ wheel_state ─ (firmware + motores) ◄─ ruedas
+```
+
+- El **Due simulado** (`robot_mecanum_sim`) compila `config.h` y `robot_core` del firmware, así que un cambio de
+  parámetros o de lazo en `firmware/due_ros2serial` llega a la simulación al recompilar. Tiene los mismos topics
+  (`wheel_cmd`, `cmd_vel`, `wheel_state`, `odom_twist`, `battery_state`) y el mismo watchdog de 500 ms.
+- `mode:=autonomo` funciona igual que en `robot.launch.py`: sin ros2_control, el Due obedece a `/cmd_vel`.
+- Interfaces del robot: `/cmd_vel`, `/mecanum_drive_controller/odometry`, TF `odom → base_footprint`,
+  `/joint_states` y `/scan` (frame `laser`). MVSim publica además `/clock` y la pose real en
+  `/base_pose_ground_truth`.
+- Para probar el corte por batería: `ros2 param set /robot_mecanum/due battery_voltage 12.8`.
+
+Comprobación automática en el mundo vacío (avance, lateral, giro y diagonal: pedido, odometría y pose real):
+
+```bash
+ros2 run robot_mecanum_bringup prueba_mvsim --ros-args -p use_sim_time:=true
+```
 
 ## MVSim con ruedas mecanum
 
@@ -38,12 +56,11 @@ el CI de MVSim).
 - **Ruedas:** cada una solo transmite fuerza a lo largo del eje del rodillo que toca el suelo; en la dirección
   perpendicular rueda libre. MVSim resuelve esa fuerza con Coulomb (`mu = 0,8`), la dinámica de la rueda y la
   reacción del chasis, así que el robot patina si se pide más de lo que da la tracción.
-- **Motores** (parámetros reidentificados de `modelado/`): inercia reflejada 0,008 kg·m², fuerza
-  contraelectromotriz como amortiguamiento `Kt·Ke/R = 0,15 N·m·s/rad`, par máximo de bloqueo a 12 V
-  (`Kt·12/R = 2,66 N·m`) y el rozamiento de Coulomb de la reductora (~0,09 N·m) como resistencia a la rodadura.
-  Juntos dan la recta par-velocidad del motor (velocidad en vacío 17,6 rad/s).
-- **Lazo de velocidad de cada rueda:** PI con la misma constante de tiempo que el firmware (~0,5 s). Se puede
-  cambiar con las variables `wheel_kp` y `wheel_ki` del `<include>` del vehículo.
+- **Motores** (parámetros reidentificados de `modelado/`): `par = Kt·(V − Ke·ω)/R` con R = 2,3 Ω, Kt = 0,51 y un Ke
+  por motor, alimentados a los 10,5 V del regulador (par de bloqueo 2,33 N·m, ~15,4 rad/s en vacío). PWM a cero es
+  `RELEASE`: el motor queda suelto. Inercia reflejada 0,008 kg·m² y rozamiento de Coulomb de la reductora
+  (~0,10 N·m, el mismo en las cuatro ruedas) como resistencia a la rodadura.
+- **Lazo de velocidad de cada rueda:** el del firmware, a 40 Hz y con la resolución de los encoders.
 - **Masa:** 3,11 kg de chasis + lidar y 4 x 0,35 kg de ruedas (4,5 kg, por pesar).
 - **Lidar:** 360°, 500 rayos, 10 Hz, 12 m, ruido 1 cm, en `laser_x/y/z/yaw` (los mismos argumentos que el URDF).
 
@@ -51,7 +68,24 @@ Los launch pasan `lx`, `ly` y la pose del lidar al mundo con variables de entorn
 valen 0,15 m y el lidar centrado 12 cm sobre el eje de las ruedas. El contorno del chasis está fijo para
 `lx = ly = 0,15`.
 
-Comprobado sin ROS, con la librería de MVSim de la rama (las órdenes de rueda como las da
-`mecanum_drive_controller`): avance, lateral, giro y diagonal alcanzan la velocidad pedida con error < 0,5 %,
-la odometría coincide con la pose real y la constante de tiempo es 0,55 s. **Pendiente:** el launch completo
-con ROS 2 Jazzy.
+## Parecido con el robot real
+
+Medido con el robot levantado el 21 dic 2026 y el modelo en las mismas condiciones
+(`robot_mecanum_sim/test/test_due_model.cpp`):
+
+| | Robot | Simulación |
+| --- | --- | --- |
+| 30 % de PWM en vacío | ~3000 cuentas/s (~40 rpm) | 2880 / 2680 / 2810 / 2820 (FL, FR, RL, RR) |
+| Escalón de 3 rad/s | llega en ~2 s | 2,94 rad/s a los 2 s |
+| `cmd_vel` de 0,1 m/s, `odom_twist` | 0,099 m/s | 0,100 m/s |
+
+`mvsim.launch.py` completo con ROS 2 Jazzy (RoboStack, dic. 2026) y `prueba_mvsim`, en los dos modos: avance y lateral
+a 0,2 m/s, giro a 0,5 rad/s y diagonal alcanzan lo pedido con error < 1 %, la odometría coincide con la pose real y el
+robot para al dejar de mandar. `wheel_state` sale a 40 Hz, `odom_twist` a 20, `battery_state` a 1 y `/scan` a 10.
+
+En régimen permanente la rueda sigue lo pedido casi sin error porque el lazo tiene integrador; donde se nota el robot
+real es en los transitorios (unos 2 s hasta la velocidad pedida) y al parar.
+
+**Sin comparar todavía:** el robot en el suelo. La fricción de los rodillos (`mu`), la masa (4,5 kg, por pesar) y qué
+motor va en cada rueda son supuestos; con un registro de `cmd_vel`, `odom_twist` y la distancia real recorrida se
+pueden ajustar. Tampoco se simula el retardo del puerto serie.

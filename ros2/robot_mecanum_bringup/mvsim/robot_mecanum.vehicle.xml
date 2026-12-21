@@ -7,17 +7,12 @@
     laser_x/y/z/yaw          pose del centro óptico del RPLIDAR respecto a base_link [m, rad]
     controllers_yaml         YAML de ros2_control (relativo al fichero del mundo)
 
-  Motor Pololu 37D 70:1 a 12 V (modelado/matlab, motor reidentificado):
-    Kt = 0,51 N·m/A, Ke = 0,68 V·s/rad, R = 2,3 Ω, J = 0,008 kg·m² (en el eje de salida),
-    rozamiento de Coulomb ~0,1 N·m.
-  En MVSim:
-    - inertia = 0,008: inercia del motor reflejada + rueda.
-    - C_damping = Kt·Ke/R = 0,15 N·m·s/rad: la fuerza contraelectromotriz con el puente en marcha.
-    - max_torque = Kt·12 V/R = 2,66 N·m (par de bloqueo). Junto con C_damping da la recta par-velocidad del
-      motor: par nulo a 12/Ke = 17,6 rad/s.
-    - C_rr = 0,16: el rozamiento de Coulomb de la reductora (0,09 N·m = C_rr · peso por rueda · r).
-    - PI de velocidad (KP, KI) con la misma constante de tiempo que el firmware (~0,5 s): cancela el polo
-      mecánico (KI/KP = C_damping/J_total) y deja tau = J_total/(KP·r).
+  El mando de las ruedas es el par: lo calcula el Due simulado (robot_mecanum_sim/DueController), que ejecuta el lazo
+  del firmware y modela los motores Pololu 37D 70:1 a 10,5 V (par de bloqueo 2,33 N·m, ~15,4 rad/s en vacío). Aquí solo
+  queda la parte mecánica:
+    - inertia = 0,008 kg·m²: inercia del motor reflejada + rueda (modelado/matlab, motor reidentificado).
+    - C_rr = 0,18: el rozamiento de Coulomb de la reductora (media de los 4 motores, 0,10 N·m = C_rr · peso por rueda · r).
+    - C_damping = 0: la fuerza contraelectromotriz ya está en el motor.
 -->
 <vehicle:class name="robot_mecanum">
   <base_frame_id>base_footprint</base_frame_id>
@@ -39,19 +34,15 @@
     </chassis>
 
     <controller class="${controller|ros2_control}">
-      <command_interface>velocity</command_interface>
-      <!-- tau = 0,5 s con J_total ~ 0,011 kg·m² (motor + 1/4 del robot en la rueda) -->
-      <KP>${wheel_kp|0.44}</KP> <KI>${wheel_ki|6.0}</KI> <KD>0</KD>
-      <max_torque>2.66</max_torque>
+      <command_interface>effort</command_interface>
       <controllers_yaml>${controllers_yaml|}</controllers_yaml>
-      <robot_description>topic</robot_description>
     </controller>
   </dynamics>
 
   <friction class="default">
     <mu>${mu|0.8}</mu>
-    <C_damping>0.15</C_damping>
-    <C_rr>0.16</C_rr>
+    <C_damping>0</C_damping>
+    <C_rr>0.18</C_rr>
   </friction>
 
   <!-- RPLIDAR C1: 10 Hz, 0,05-12 m, ~500 puntos por vuelta. Su pose es respecto al suelo (base_footprint):

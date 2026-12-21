@@ -12,18 +12,16 @@ import sys
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.conditions import IfCondition, UnlessCondition
-from launch.substitutions import LaunchConfiguration, PythonExpression
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import TF_ODOM_REMAP, cmd_vel_adapter, geometry_args, controllers_file, robot_description, spawners  # noqa: E402
+from common import control_nodes, geometry_args, mode_arg  # noqa: E402
 
 
 def generate_launch_description():
-    with_control = IfCondition(PythonExpression(["'", LaunchConfiguration('mode'), "' == 'ros2_control'"]))
-
     return LaunchDescription([
-        DeclareLaunchArgument('mode', default_value='ros2_control', choices=['ros2_control', 'autonomo']),
+        mode_arg(),
         DeclareLaunchArgument('port', default_value='/dev/ttyACM0'),
         DeclareLaunchArgument('baud', default_value='115200'),
         *geometry_args(),
@@ -37,12 +35,5 @@ def generate_launch_description():
              parameters=[{'lx': LaunchConfiguration('lx'), 'ly': LaunchConfiguration('ly')}],
              condition=IfCondition(LaunchConfiguration('fake_due'))),
 
-        # Solo en modo ros2_control.
-        Node(package='robot_state_publisher', executable='robot_state_publisher',
-             parameters=[{'robot_description': robot_description('real')}], condition=with_control),
-        Node(package='controller_manager', executable='ros2_control_node', output='screen',
-             parameters=[controllers_file()],
-             remappings=[('~/robot_description', '/robot_description'), TF_ODOM_REMAP], condition=with_control),
-        cmd_vel_adapter(condition=with_control),
-        *spawners(condition=with_control),
+        *control_nodes(),
     ])

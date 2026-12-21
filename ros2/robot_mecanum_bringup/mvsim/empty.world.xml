@@ -1,6 +1,6 @@
 <!-- Mundo vacío para el robot mecanum (equivale a worlds/empty.sdf de Gazebo). -->
 <mvsim_world version="1.0">
-  <!-- 200 Hz: múltiplo de los 40 Hz del controller_manager (config/controllers.yaml). -->
+  <!-- 200 Hz: un paso del controller_manager del simulador (config/mvsim_due.yaml) y 5 por ciclo del Due. -->
   <simul_timestep>0.005</simul_timestep>
 
   <gui>
@@ -28,7 +28,7 @@
     laser_x="$env{ROBOT_MECANUM_LASER_X|0.0}" laser_y="$env{ROBOT_MECANUM_LASER_Y|0.0}"
     laser_z="$env{ROBOT_MECANUM_LASER_Z|0.12}" laser_yaw="$env{ROBOT_MECANUM_LASER_YAW|0.0}"
     controller="ros2_control"
-    controllers_yaml="$env{ROBOT_MECANUM_CONTROLLERS_YAML|../config/controllers.yaml}"
+    controllers_yaml="$env{ROBOT_MECANUM_CONTROLLERS_YAML|../config/mvsim_due.yaml}"
   />
 
   <vehicle name="robot_mecanum" class="robot_mecanum">
