@@ -1,0 +1,29 @@
+#cloud-config
+# Robot mecanum, RPi 4. Ubuntu Server 24.04.5 (arm64+raspi). Ver docs/raspberry_pi.md del repo robot_mecanum.
+hostname: robot-mecanum
+preserve_hostname: false
+timezone: Europe/Madrid
+locale: es_ES.UTF-8
+keyboard:
+  layout: es
+
+users:
+  - name: racarla96
+    gecos: Rafa
+    groups: [adm, dialout, plugdev, sudo, video]
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    lock_passwd: true
+    ssh_authorized_keys:
+      - <clave pública SSH: ~/.ssh/id_ed25519.pub>
+
+ssh_pwauth: false
+
+package_update: true
+packages:
+  - avahi-daemon
+  - git
+  - htop
+
+runcmd:
+  - systemctl enable --now avahi-daemon

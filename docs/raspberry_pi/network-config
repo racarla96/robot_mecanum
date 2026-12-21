@@ -1,0 +1,17 @@
+# Robot mecanum, RPi 4. Ver docs/raspberry_pi.md del repo robot_mecanum.
+# eth0: DHCP desde el PC (conexión "Compartida con otros equipos" de NetworkManager, red 10.42.0.0/24).
+# wlan0: wifi de respaldo, el punto de acceso del móvil. Cambia la contraseña antes del primer arranque.
+network:
+  version: 2
+  ethernets:
+    eth0:
+      dhcp4: true
+      optional: true
+  wifis:
+    wlan0:
+      dhcp4: true
+      optional: true
+      regulatory-domain: ES
+      access-points:
+        "robot-mecanum":
+          password: "CAMBIAR_ESTA_CLAVE"
