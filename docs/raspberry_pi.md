@@ -86,3 +86,12 @@ entonces se pierde este respaldo.
 2. Instalar ROS 2 Jazzy (`ros-jazzy-ros-base`).
 3. Compilar `racarla96/ros2serial` (`rosserial_server`) y los paquetes `ros2/` de este repositorio.
 4. Conectar el Due por USB y lanzar `robot_mecanum_bringup`.
+5. Instalar el RPLIDAR C1 y SLAMKit siguiendo el tutorial de la rama `Jazzy` de `racarla96/tamiya_slamkit`:
+   - SLAMKit va en Docker (`slamwared`) y hace falta el puente ROS 2 propio (`slamware_ros2_bridge`), porque
+     `ros1_bridge` no funciona con Jazzy.
+   - En aarch64 se usan los paquetes de `docs/slamkit/`. El tutorial está pensado para la Pi 5 y en una Pi
+     real todavía no se ha probado; en la Pi 4 (también aarch64) debería ser igual.
+   - Para el lidar: regla udev o `RPLIDAR_DEVICE=/dev/serial/by-id/usb-Silicon_Labs_CP2102N...` en `.env`
+     (460800 baudios).
+   - La odometría la da este robot: `odom_twist` del Due o `mecanum_drive_controller` publicando
+     `nav_msgs/Odometry` en `/odom` a más de 20 Hz.
