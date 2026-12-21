@@ -9,7 +9,6 @@
 #include <Wire.h>
 #include <Adafruit_MotorShield.h>
 #include <Encoder.h>
-#include <DFRobot_INA219.h>
 
 #include <ros.h>
 #include <std_msgs/msg/float32_multi_array.hpp>
@@ -17,6 +16,7 @@
 #include <sensor_msgs/msg/battery_state.hpp>
 
 #include "config.h"
+#include "ina226.h"
 #include <kinematics.h>
 #include <wheel_controller.h>
 #include <battery_monitor.h>
@@ -27,7 +27,8 @@ Adafruit_DCMotor* motors[4];
 Encoder encoders[4] = {
     Encoder(ENCODER_PINS[0][0], ENCODER_PINS[0][1]), Encoder(ENCODER_PINS[1][0], ENCODER_PINS[1][1]),
     Encoder(ENCODER_PINS[2][0], ENCODER_PINS[2][1]), Encoder(ENCODER_PINS[3][0], ENCODER_PINS[3][1])};
-DFRobot_INA219_IIC ina219(&Wire1, INA219_ADDRESS);
+// Motor Shield V2 en Wire1 (SDA1/SCL1); INA226 en Wire (pines 20 SDA, 21 SCL).
+Ina226 ina226(&Wire, INA226_ADDRESS, INA226_SHUNT_OHM);
 bool ina_ok = false;
 
 // ---------------------------------------------------------------- Control
@@ -109,7 +110,7 @@ void setPowerEnabled(bool on) {
   }
 }
 
-float readBatteryVoltage() { return ina_ok ? ina219.getBusVoltage_V() : 0.0f; }
+float readBatteryVoltage() { return ina_ok ? ina226.busVoltage() : 0.0f; }
 
 void controlStep() {
   // 1. Encoders: diferencia en enteros para no perder resolución.
@@ -195,11 +196,12 @@ void setup() {
   setPowerEnabled(true);
 
   Wire1.begin();
+  Wire.begin();
   if (!shield.begin(1600, &Wire1)) fatalError();
   for (int i = 0; i < 4; i++) motors[i] = shield.getMotor(MOTOR_CHANNEL[i]);
   releaseMotors();
 
-  ina_ok = ina219.begin();
+  ina_ok = ina226.begin();
   delay(200);  // tensión en reposo, antes de mover nada
   battery.begin(readBatteryVoltage());
 
@@ -236,7 +238,7 @@ void loop() {
 
     if (cycle % 4 == 0 && ina_ok) {  // 10 Hz
       battery.update(readBatteryVoltage(), millis());
-      battery_current = ina219.getCurrent_mA() / 1000.0f;
+      battery_current = ina226.current();
       if (battery.state() == BatteryMonitor::State::CUTOFF) {
         releaseMotors();
         setPowerEnabled(false);
