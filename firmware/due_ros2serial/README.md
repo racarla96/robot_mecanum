@@ -53,5 +53,13 @@ El firmware fuerza `Serial` (puerto de programación) con `nh.getHardware()->set
 - Los tests de `test/` pasan (9/9) en el PC.
 - El firmware compila y enlaza para el Due con arm-none-eabi-gcc 14.2 y ArduinoCore-sam: 37 KB de flash
   (de 512 KB) y 6 KB de RAM (de 96 KB).
-- **No se ha probado en el robot.** Antes de la primera prueba, revisar con las ruedas en el aire los signos
-  `ENCODER_SIGN` y `MOTOR_SIGN` de `config.h` (se han copiado del firmware micro-ROS de 2025).
+- Probado en el robot el 2026-12-21, con las ruedas en el aire y una fuente de 12 V antes del INA226 y del regulador
+  de 10,5 V:
+  - Los 4 motores y encoders funcionan, y los signos `MOTOR_SIGN` / `ENCODER_SIGN` y la posición de cada rueda son
+    correctos.
+  - Con `rosserial_server` (fork `racarla96/ros2serial`, 115200 baudios), `wheel_state` llega a 40 Hz y
+    `battery_state` marca 12,34 V. `wheel_cmd` y `cmd_vel` mueven las ruedas, `odom_twist` sigue a la consigna y el
+    watchdog suelta los motores a los 500 ms.
+- `lib/ros2serial_lib/ros/cdr.h` cuenta la alineación CDR desde el final de la encapsulación, como Fast-CDR. Sin
+  ese arreglo los mensajes con `double` (`Twist`) llevan 4 bytes de relleno de más: `rosserial_server` no los
+  puede publicar y los `cmd_vel` que recibe el Due se leen mal.

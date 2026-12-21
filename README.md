@@ -1,7 +1,7 @@
 # Robot Mecanum
 
 Robot holonómico de 4 ruedas mecanum (chasis Nexus 4WD) con motores Pololu 37D 70:1, Arduino Due,
-Adafruit Motor Shield V2 y vatímetro INA219. Este repositorio reúne en uno solo los 9 repositorios en los que
+Adafruit Motor Shield V2 y vatímetro INA226. Este repositorio reúne en uno solo los 9 repositorios en los que
 se desarrolló el robot, con su historial de git completo.
 
 ## Documentación
