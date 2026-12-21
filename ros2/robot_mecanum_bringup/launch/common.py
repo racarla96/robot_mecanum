@@ -1,6 +1,8 @@
 """Piezas comunes de los launch del robot mecanum."""
 from launch.actions import DeclareLaunchArgument
-from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
+from launch.conditions import IfCondition
+from launch.substitutions import (
+    Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution, PythonExpression)
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
@@ -59,3 +61,22 @@ def cmd_vel_adapter(use_sim_time=False, condition=None):
     return Node(package='robot_mecanum_bringup', executable='twist_to_stamped',
                 remappings=[('reference', '/mecanum_drive_controller/reference')],
                 parameters=[{'use_sim_time': use_sim_time}], condition=condition)
+
+
+def mode_arg():
+    return DeclareLaunchArgument('mode', default_value='ros2_control', choices=['ros2_control', 'autonomo'])
+
+
+def control_nodes(use_sim_time=False):
+    """Lo que corre en el ordenador por encima del Due (real o simulado). Solo con mode:=ros2_control."""
+    condition = IfCondition(PythonExpression(["'", LaunchConfiguration('mode'), "' == 'ros2_control'"]))
+    sim_time = {'use_sim_time': use_sim_time}
+    return [
+        Node(package='robot_state_publisher', executable='robot_state_publisher',
+             parameters=[{'robot_description': robot_description('real')}, sim_time], condition=condition),
+        Node(package='controller_manager', executable='ros2_control_node', output='screen',
+             parameters=[controllers_file(), sim_time],
+             remappings=[('~/robot_description', '/robot_description'), TF_ODOM_REMAP], condition=condition),
+        cmd_vel_adapter(use_sim_time=use_sim_time, condition=condition),
+        *spawners(use_sim_time=use_sim_time, condition=condition),
+    ]

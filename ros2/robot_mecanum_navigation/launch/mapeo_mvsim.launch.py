@@ -2,8 +2,8 @@
 
   ros2 launch robot_mecanum_navigation mapeo_mvsim.launch.py
 
-En RViz, "2D Goal Pose" manda un objetivo. Tiene que estar en zona ya vista por el lidar: el planificador no cruza
-celdas desconocidas. El mapa crece mientras el robot se mueve.
+En RViz, "2D Goal Pose" manda un objetivo, también en zona aún sin ver mientras esté dentro del rectángulo del mapa. El
+mapa crece mientras el robot se mueve y EasyNav replanifica con lo que va descubriendo.
 
 Argumentos: world:=sala | empty, headless:=false (ventana de MVSim), rviz:=true.
 """

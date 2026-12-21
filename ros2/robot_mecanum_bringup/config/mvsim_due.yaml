@@ -1,0 +1,13 @@
+# controller_manager interno de MVSim: solo ejecuta el Due simulado. Los controladores del robot van aparte, en
+# config/controllers.yaml, igual que con el robot real.
+/robot_mecanum/controller_manager:
+  ros__parameters:
+    update_rate: 200  # Hz, un ciclo por paso del simulador (el lazo del Due va a 40 Hz por dentro)
+
+    due:
+      type: robot_mecanum_sim/DueController
+
+/robot_mecanum/due:
+  ros__parameters:
+    use_sim_time: true
+    battery_voltage: 15.2  # [V] 4S. Se puede cambiar en marcha: ros2 param set /robot_mecanum/due battery_voltage 12.8

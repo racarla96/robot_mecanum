@@ -1,6 +1,6 @@
 # Mapear y navegar a la vez: se carga después de easynav_mppi_omni.yaml con navigation.launch.py slam:=<slam>.
 #
-# El mapa llega del SLAM por incoming_map (el launch lo conecta a /map o /slamware_map) y la pose, de su TF
+# El mapa llega del SLAM por incoming_map (a través de mapa_slam, que hace transitable lo desconocido) y la pose, de su TF
 # map -> odom. EasyNav no publica map -> odom en este modo.
 
 localizer_node:

@@ -1,0 +1,78 @@
+<!-- Sala de 8 x 6 m con un tabique y obstáculos para probar SLAM (la misma que worlds/sala.sdf de Gazebo). -->
+<mvsim_world version="1.0">
+  <!-- 200 Hz: un paso del controller_manager del simulador (config/mvsim_due.yaml) y 5 por ciclo del Due. -->
+  <simul_timestep>0.005</simul_timestep>
+
+  <gui>
+    <ortho>false</ortho>
+    <show_forces>false</show_forces>
+    <cam_distance>4</cam_distance>
+    <fov_deg>60</fov_deg>
+    <follow_vehicle>robot_mecanum</follow_vehicle>
+  </gui>
+
+  <lights> <enable_shadows>true</enable_shadows> </lights>
+
+  <element class="horizontal_plane">
+    <cull_face>BACK</cull_face>
+    <x_min>-10</x_min> <y_min>-10</y_min> <x_max>10</x_max> <y_max>10</y_max>
+    <z>0.0</z>
+    <color>#d0d0d0</color>
+  </element>
+  <element class="ground_grid"> <interval>1.0</interval> </element>
+
+  <block name="pared_n">
+    <static>true</static> <zmin>0</zmin> <zmax>0.5</zmax> <color>#998066</color>
+    <init_pose>0 3 0</init_pose>
+    <shape> <pt>-4.05 -0.05</pt> <pt>4.05 -0.05</pt> <pt>4.05 0.05</pt> <pt>-4.05 0.05</pt> </shape>
+  </block>
+  <block name="pared_s">
+    <static>true</static> <zmin>0</zmin> <zmax>0.5</zmax> <color>#998066</color>
+    <init_pose>0 -3 0</init_pose>
+    <shape> <pt>-4.05 -0.05</pt> <pt>4.05 -0.05</pt> <pt>4.05 0.05</pt> <pt>-4.05 0.05</pt> </shape>
+  </block>
+  <block name="pared_e">
+    <static>true</static> <zmin>0</zmin> <zmax>0.5</zmax> <color>#998066</color>
+    <init_pose>4 0 0</init_pose>
+    <shape> <pt>-0.05 -3.05</pt> <pt>0.05 -3.05</pt> <pt>0.05 3.05</pt> <pt>-0.05 3.05</pt> </shape>
+  </block>
+  <block name="pared_o">
+    <static>true</static> <zmin>0</zmin> <zmax>0.5</zmax> <color>#998066</color>
+    <init_pose>-4 0 0</init_pose>
+    <shape> <pt>-0.05 -3.05</pt> <pt>0.05 -3.05</pt> <pt>0.05 3.05</pt> <pt>-0.05 3.05</pt> </shape>
+  </block>
+  <block name="tabique">
+    <static>true</static> <zmin>0</zmin> <zmax>0.5</zmax> <color>#998066</color>
+    <init_pose>1.0 1.0 0</init_pose>
+    <shape> <pt>-0.05 -2.0</pt> <pt>0.05 -2.0</pt> <pt>0.05 2.0</pt> <pt>-0.05 2.0</pt> </shape>
+  </block>
+  <block name="caja_1">
+    <static>true</static> <zmin>0</zmin> <zmax>0.5</zmax> <color>#998066</color>
+    <init_pose>-2 -1.5 0</init_pose>
+    <shape> <pt>-0.3 -0.3</pt> <pt>0.3 -0.3</pt> <pt>0.3 0.3</pt> <pt>-0.3 0.3</pt> </shape>
+  </block>
+  <block name="caja_2">
+    <static>true</static> <zmin>0</zmin> <zmax>0.5</zmax> <color>#998066</color>
+    <init_pose>2.5 -1.8 0</init_pose>
+    <shape> <pt>-0.2 -0.4</pt> <pt>0.2 -0.4</pt> <pt>0.2 0.4</pt> <pt>-0.2 0.4</pt> </shape>
+  </block>
+  <block name="columna">
+    <static>true</static> <zmin>0</zmin> <zmax>0.5</zmax> <color>#998066</color>
+    <init_pose>-1.5 1.5 0</init_pose>
+    <shape> <pt>-0.15 -0.15</pt> <pt>0.15 -0.15</pt> <pt>0.15 0.15</pt> <pt>-0.15 0.15</pt> </shape>
+  </block>
+
+  <!-- El launch pasa la geometría con variables de entorno (ROBOT_MECANUM_*). -->
+  <include file="robot_mecanum.vehicle.xml"
+    lx="$env{ROBOT_MECANUM_LX|0.15}" ly="$env{ROBOT_MECANUM_LY|0.15}"
+    laser_x="$env{ROBOT_MECANUM_LASER_X|0.0}" laser_y="$env{ROBOT_MECANUM_LASER_Y|0.0}"
+    laser_z="$env{ROBOT_MECANUM_LASER_Z|0.12}" laser_yaw="$env{ROBOT_MECANUM_LASER_YAW|0.0}"
+    controller="ros2_control"
+    controllers_yaml="$env{ROBOT_MECANUM_CONTROLLERS_YAML|../config/mvsim_due.yaml}"
+  />
+
+  <vehicle name="robot_mecanum" class="robot_mecanum">
+    <init_pose>0 0 0</init_pose>
+  </vehicle>
+</mvsim_world>
+

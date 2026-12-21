@@ -1,0 +1,6 @@
+<library path="robot_mecanum_sim">
+  <class name="robot_mecanum_sim/DueController" type="robot_mecanum_sim::DueController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>Arduino Due simulado: mismo lazo y mismos topics que firmware/due_ros2serial; manda par a las ruedas.</description>
+  </class>
+</library>

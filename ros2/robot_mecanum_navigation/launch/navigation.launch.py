@@ -27,6 +27,7 @@ SLAM_MAP = {'slam_toolbox': '/map', 'slamkit': '/slamware_map'}
 
 
 def easynav(context):
+    pkg = FindPackageShare('robot_mecanum_navigation')
     use_sim_time = LaunchConfiguration('use_sim_time').perform(context).lower() == 'true'
     map_name = LaunchConfiguration('map').perform(context)
     slam = LaunchConfiguration('slam').perform(context)
@@ -34,19 +35,29 @@ def easynav(context):
     text = '/**:\n  ros__parameters:\n    use_sim_time: {}\n'.format('true' if use_sim_time else 'false')
     remappings = [('cmd_vel_stamped', REFERENCE_TOPIC)]
     params = [LaunchConfiguration('params_file')]
+    nodes, rviz_remappings = [], []
     if slam == 'no':
         text += ('maps_manager_node:\n  ros__parameters:\n    costmap:\n      map_path_file: maps/{}.yaml\n'
                  .format(map_name))
     else:
         params.append(PathJoinSubstitution(
-            [FindPackageShare('robot_mecanum_navigation'), 'config', 'easynav_slam.yaml']))
-        remappings.append(('/maps_manager_node/costmap/incoming_map', SLAM_MAP[slam]))
+            [pkg, 'config', 'easynav_slam.yaml']))
+        nodes.append(Node(
+            package='robot_mecanum_navigation', executable='mapa_slam', output='screen',
+            parameters=[{'use_sim_time': use_sim_time}],
+            remappings=[('mapa', SLAM_MAP[slam]), ('mapa_easynav', '/maps_manager_node/costmap/incoming_map')]))
+        rviz_remappings.append(('/maps_manager_node/costmap/map', SLAM_MAP[slam]))  # ver el mapa del SLAM
     overrides = tempfile.NamedTemporaryFile('w', prefix='easynav_', suffix='.yaml', delete=False)
     overrides.write(text)
     overrides.close()
-    return [Node(
-        package='easynav_system', executable='system_main', output='screen',
-        parameters=params + [overrides.name], remappings=remappings)]
+    return nodes + [
+        Node(package='easynav_system', executable='system_main', output='screen',
+             parameters=params + [overrides.name], remappings=remappings),
+        Node(package='rviz2', executable='rviz2', output='log',
+             arguments=['-d', PathJoinSubstitution([pkg, 'rviz', 'navigation.rviz'])],
+             parameters=[{'use_sim_time': use_sim_time}], remappings=rviz_remappings,
+             condition=IfCondition(LaunchConfiguration('rviz'))),
+    ]
 
 
 def generate_launch_description():
@@ -60,9 +71,4 @@ def generate_launch_description():
         DeclareLaunchArgument('use_sim_time', default_value='false'),
         DeclareLaunchArgument('rviz', default_value='true'),
         OpaqueFunction(function=easynav),
-        Node(package='rviz2', executable='rviz2', output='log',
-             arguments=['-d', PathJoinSubstitution([pkg, 'rviz', 'navigation.rviz'])],
-             parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}],
-             condition=IfCondition(LaunchConfiguration('rviz'))),
     ])
-

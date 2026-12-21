@@ -51,10 +51,39 @@ Robot real: `robot.launch.py` (modo `ros2_control`, el que publica odometría), 
 
 | Argumento | Por defecto | |
 | --- | --- | --- |
+| `slam` | `no` | `slam_toolbox` o `slamkit`: mapear y navegar a la vez (ver abajo) |
 | `map` | `sala` | `maps/<map>.yaml` de este paquete |
 | `params_file` | `config/easynav_mppi_omni.yaml` | Parámetros de EasyNav |
 | `use_sim_time` | `false` | `true` con Gazebo |
 | `rviz` | `true` | RViz con mapa, costmap, partículas, camino y trayectoria del MPPI |
+
+## Mapear y navegar a la vez
+
+Con `slam:=slam_toolbox` o `slam:=slamkit`, EasyNav no usa un mapa guardado ni AMCL: el mapa y la pose son los del
+SLAM. `robot_mecanum_easynav/TfLocalizer` lee su TF `map → odom`, y `mapa_slam` pasa su mapa al mapa de costes
+haciendo transitables, con un coste, las celdas aún desconocidas para que el robot pueda explorar.
+
+En simulación, todo en un solo launch (MVSim en la sala, slam_toolbox, EasyNav y RViz):
+
+```bash
+ros2 launch robot_mecanum_navigation mapeo_mvsim.launch.py
+```
+
+"2D Goal Pose" en RViz manda el objetivo; puede estar en zona sin ver, mientras caiga dentro del rectángulo del mapa.
+SLAMKit no se puede simular (lee el lidar por el puerto serie), así que en simulación lo sustituye slam_toolbox.
+
+En el robot real, con `robot.launch.py` en marcha:
+
+```bash
+ros2 launch robot_mecanum_bringup slam.launch.py slam:=slamkit
+ros2 launch robot_mecanum_navigation navigation.launch.py slam:=slamkit
+```
+
+Resultado en MVSim (dic. 2026, sin mapa previo, los seis objetivos de `prueba_navegacion`): seis de seis alcanzados en
+dos pasadas, con error < 0,10 m (la tolerancia del sistema) según la pose del SLAM. En ~22 m de recorrido esa pose se
+separó como mucho 2 cm de la real del simulador.
+
+![El mapa crece mientras el robot navega](../../docs/img/easynav_mapeo_mvsim.png)
 
 ## Mapas
 
@@ -87,5 +116,4 @@ difería unos 5 cm de la real de Gazebo.
 
 - Probar en el robot real: velocidades (0,3 m/s y 1 rad/s ahora), altura real del lidar (`min_height` de los
   filtros) y la pose del lidar en el URDF.
-- Si se sustituye AMCL por la pose de SLAMKit o de slam_toolbox en modo localización, habría que quitar el
-  localizer de EasyNav o usar uno que lea esa pose (dos fuentes de `map → odom` a la vez no funcionan).
+- `slam:=slamkit` con SLAMKit de verdad: solo está probado con slam_toolbox en simulación.
