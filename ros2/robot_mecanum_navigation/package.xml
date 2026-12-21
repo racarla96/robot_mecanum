@@ -9,6 +9,7 @@
 
   <buildtool_depend>ament_cmake</buildtool_depend>
   <exec_depend>robot_mecanum_bringup</exec_depend>
+  <exec_depend>robot_mecanum_easynav</exec_depend>
   <exec_depend>easynav_system</exec_depend>
   <exec_depend>easynav_costmap_maps_manager</exec_depend>
   <exec_depend>easynav_costmap_localizer</exec_depend>

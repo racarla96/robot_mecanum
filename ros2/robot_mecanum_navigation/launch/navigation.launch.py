@@ -1,13 +1,16 @@
 """Navegación autónoma con EasyNav. Se lanza junto a robot.launch.py (modo ros2_control) o gazebo.launch.py.
 
 Argumentos:
-  map:=sala             mapa de maps/<map>.yaml (paquete robot_mecanum_navigation)
+  slam:=no              (por defecto) mapa ya hecho: map:=<nombre> y AMCL para localizarse en él
+  slam:=slam_toolbox | slamkit   mapear y navegar a la vez: el mapa y la pose (map -> odom) son los del SLAM, que se
+                        lanza aparte con slam.launch.py slam:=<el mismo>
+  map:=sala             mapa de maps/<map>.yaml (paquete robot_mecanum_navigation); solo con slam:=no
   params_file:=...      parámetros de EasyNav (por defecto config/easynav_mppi_omni.yaml: MPPI holonómico)
   use_sim_time:=false   true con Gazebo
   rviz:=true            abrir RViz (mapa, costmap, camino, objetivo con "2D Goal Pose")
 
 Necesita el TF odom -> base_footprint del mecanum_drive_controller y el LaserScan del RPLIDAR en /scan.
-EasyNav publica map -> odom (AMCL), recibe objetivos en /goal_pose (geometry_msgs/PoseStamped, frame map) y manda
+Con slam:=no, EasyNav publica map -> odom (AMCL). Recibe objetivos en /goal_pose (geometry_msgs/PoseStamped, frame map) y manda
 TwistStamped (con linear.y) directamente a /mecanum_drive_controller/reference.
 """
 import tempfile
@@ -20,27 +23,37 @@ from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
 REFERENCE_TOPIC = '/mecanum_drive_controller/reference'
+SLAM_MAP = {'slam_toolbox': '/map', 'slamkit': '/slamware_map'}
 
 
 def easynav(context):
     use_sim_time = LaunchConfiguration('use_sim_time').perform(context).lower() == 'true'
     map_name = LaunchConfiguration('map').perform(context)
+    slam = LaunchConfiguration('slam').perform(context)
     # Lo que cambia con los argumentos va en un YAML aparte, que se carga después de params_file.
+    text = '/**:\n  ros__parameters:\n    use_sim_time: {}\n'.format('true' if use_sim_time else 'false')
+    remappings = [('cmd_vel_stamped', REFERENCE_TOPIC)]
+    params = [LaunchConfiguration('params_file')]
+    if slam == 'no':
+        text += ('maps_manager_node:\n  ros__parameters:\n    costmap:\n      map_path_file: maps/{}.yaml\n'
+                 .format(map_name))
+    else:
+        params.append(PathJoinSubstitution(
+            [FindPackageShare('robot_mecanum_navigation'), 'config', 'easynav_slam.yaml']))
+        remappings.append(('/maps_manager_node/costmap/incoming_map', SLAM_MAP[slam]))
     overrides = tempfile.NamedTemporaryFile('w', prefix='easynav_', suffix='.yaml', delete=False)
-    overrides.write(
-        '/**:\n  ros__parameters:\n    use_sim_time: {}\n'
-        'maps_manager_node:\n  ros__parameters:\n    costmap:\n      map_path_file: maps/{}.yaml\n'
-        .format('true' if use_sim_time else 'false', map_name))
+    overrides.write(text)
     overrides.close()
     return [Node(
         package='easynav_system', executable='system_main', output='screen',
-        parameters=[LaunchConfiguration('params_file'), overrides.name],
-        remappings=[('cmd_vel_stamped', REFERENCE_TOPIC)])]
+        parameters=params + [overrides.name], remappings=remappings)]
 
 
 def generate_launch_description():
     pkg = FindPackageShare('robot_mecanum_navigation')
     return LaunchDescription([
+        DeclareLaunchArgument('slam', default_value='no', choices=['no', *SLAM_MAP],
+                              description='SLAM que da el mapa y la pose; no: mapa ya hecho y AMCL'),
         DeclareLaunchArgument('map', default_value='sala', description='Mapa: maps/<map>.yaml'),
         DeclareLaunchArgument('params_file',
                               default_value=PathJoinSubstitution([pkg, 'config', 'easynav_mppi_omni.yaml'])),
