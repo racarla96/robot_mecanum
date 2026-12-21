@@ -9,7 +9,7 @@ constexpr float HALF_WIDTH_Y = 0.15f;  // Ly [m]
 // --- Motores y encoders ---
 constexpr float ENCODER_CPR = 64.0f;   // cuentas por vuelta del motor (cuadratura)
 constexpr float GEAR_RATIO = 70.0f;
-constexpr float MOTOR_NOMINAL_V = 12.0f;  // tensión máxima aplicada a los motores [V]
+constexpr float MOTOR_NOMINAL_V = 10.5f;  // tensión máxima aplicada a los motores [V] (salida del regulador LTC)
 // Signo de cada encoder y de cada motor (FL, FR, RL, RR) para que + sea avance.
 constexpr int ENCODER_SIGN[4] = {-1, -1, -1, -1};
 constexpr int MOTOR_SIGN[4] = {-1, 1, 1, 1};
@@ -26,14 +26,16 @@ constexpr float MAX_WHEEL_SPEED = 16.0f;             // [rad/s], ~150 rpm de sal
 // --- Alimentación ---
 // 0: motores alimentados directamente de la batería (el PWM se escala con la tensión medida).
 // 1: motores alimentados por un buck-boost regulado a MOTOR_NOMINAL_V.
-#define MOTOR_SUPPLY_REGULATED 0
+#define MOTOR_SUPPLY_REGULATED 1
 // Pin que habilita el convertidor (HIGH = encendido). -1 si no está cableado.
 constexpr int POWER_ENABLE_PIN = -1;
 constexpr float CELL_WARN_V = 3.5f;     // aviso por celda
 constexpr float CELL_CUTOFF_V = 3.3f;   // corte por celda
 constexpr unsigned long CUTOFF_DELAY_MS = 2000;  // tiempo por debajo del corte antes de cortar
 constexpr float BATTERY_ABSENT_V = 5.0f;  // por debajo: solo USB, sin batería
-constexpr uint8_t INA219_ADDRESS = 0x45;
+// Vatímetro INA226 en el bus Wire (pines 20 SDA, 21 SCL), shunt R010.
+constexpr uint8_t INA226_ADDRESS = 0x40;
+constexpr float INA226_SHUNT_OHM = 0.010f;
 
 // --- Comunicación ---
 constexpr long SERIAL_BAUD = 115200;
