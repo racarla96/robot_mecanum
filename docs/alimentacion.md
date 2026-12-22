@@ -27,10 +27,12 @@ robot (ver [Por confirmar](#por-confirmar)).
 ## Recorrido de la corriente
 
 1. **Batería → INA226.** El vatímetro va el primero, así que mide el consumo de todo el robot.
-2. **INA226 → regulador LTC (10,5 V) → Motor Shield V2.** Solo para los motores.
+2. **INA226 → regulador LTC (10,5 V) → Motor Shield V2.** Alimenta los motores y, a través del shield, el Due.
 3. **INA226 → convertidor de 5 V → Raspberry Pi 4.** Va antes del LTC para que los picos de los motores no reinicien la
    Raspberry. Debe admitir al menos de 9 a 17 V de entrada y dar 3 A o más.
-4. **Todas las masas (GND) van unidas.**
+4. **Motor Shield → Vin del Due (10,5 V)**, con el jumper VIN del Motor Shield. Así el Due sigue encendido y puede parar los
+   motores aunque se suelte el USB.
+5. **Todas las masas (GND) van unidas.**
 
 Consumo de los motores, estimado para un regulador con un 90 % de rendimiento:
 
@@ -76,6 +78,5 @@ Dos límites que conviene conocer:
 | --- | --- |
 | Modelo exacto del regulador LTC, su corriente máxima y que sea buck-boost | Decide si mantiene los 10,5 V con una 3S por debajo de unos 11,5 V |
 | Modelo del convertidor de 5 V y que esté conectado antes del LTC | Tiene que admitir los 16,8 V de una 4S llena |
-| Si el Due recibe 10,5 V por Vin (jumper VIN del Motor Shield) o solo se alimenta por USB | Si solo va por USB, al soltar el cable el Due se apaga y no puede parar los motores |
-| Tensión de alimentación de los encoders | Si es de 5 V, las señales A/B necesitan un adaptador a 3,3 V |
+| Tensión de alimentación de los encoders | Van directos al Due, que no tolera más de 3,3 V en sus pines |
 | Condensador (unos 1000 µF) y TVS en la línea de 10,5 V | Recomendados: al frenar, los motores devuelven energía que el regulador no absorbe |

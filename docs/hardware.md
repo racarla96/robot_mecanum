@@ -35,8 +35,9 @@ Lo que está a trazos en el esquema está por confirmar en el robot. Los detalle
   | RL, trasera izquierda | M3 | 9 | 8 |
   | RR, trasera derecha | M4 | 7 | 6 |
 
-- Encoders: Vcc 3,5–20 V y salidas de 0 a Vcc. Si se alimentan a 5 V hay que bajar A/B a 3,3 V
-  (divisor o conversor de nivel) antes de entrar al Due.
+- Las señales A/B de los encoders van directas al Due, sin adaptador de nivel. Sus salidas van de 0 a Vcc y el Due no
+  tolera 5 V, así que los encoders no se deben alimentar a más de 3,3 V. El fabricante especifica Vcc de 3,5 a 20 V;
+  a 3,3 V queda algo por debajo.
 - Puerto de programación del Due (`Serial`) conectado por USB a la Raspberry Pi (`/dev/ttyACM0`) para ros2serial.
 
 ## Limitaciones conocidas

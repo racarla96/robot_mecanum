@@ -25,13 +25,13 @@
   <path class="g bat" d="M270 225H400M620 225H740M680 225V455H740"/>
   <circle cx="680" cy="225" r="8" fill="#dc2626"/>
   <path class="g reg" d="M970 225H1080"/>
-  <path class="w reg conf" d="M1250 456V600"/>
+  <path class="w reg" d="M1250 456V600"/>
   <path class="g cinco" d="M855 510V600"/>
   <path class="g mot" d="M1310 148H1400M1310 238H1400M1310 328H1400M1310 418H1400"/>
   <!-- Señal -->
   <path class="w i2c" d="M1150 456V600M510 300V1030H1195V830"/>
   <path class="w usb" d="M970 690H1080M760 790V870M900 790V870"/>
-  <path class="w enc" d="M1560 148H1580V705H1540M1560 238H1580M1560 328H1580M1560 418H1580M1390 705H1310"/>
+  <path class="w enc" d="M1560 148H1580V705H1310M1560 238H1580M1560 328H1580M1560 418H1580"/>
 
   <!-- Batería -->
   <rect class="caja" x="40" y="150" width="230" height="150" rx="12"/>
@@ -58,7 +58,7 @@
   <text x="855" y="184" class="n c">Regulador LTC</text>
   <text x="855" y="222" class="c treg" font-size="28" font-weight="700">10,5 V</text>
   <text x="855" y="254" class="s c">salida constante</text>
-  <text x="855" y="278" class="s c">solo para motores</text>
+  <text x="855" y="278" class="s c">motores y Due</text>
   <use href="#gnd" x="855" y="300"/>
   <text x="1025" y="208" class="v c treg">10,5 V</text>
 
@@ -92,14 +92,6 @@
   </g>
   <text x="1568" y="560" class="v r tenc">Encoders A/B</text>
   <text x="1568" y="582" class="s r">8 señales</text>
-
-  <!-- Nivel -->
-  <rect class="caja conf" x="1390" y="650" width="150" height="110" rx="12"/>
-  <text x="1465" y="682" class="v c">Adaptador</text>
-  <text x="1465" y="704" class="v c">a 3,3 V</text>
-  <text x="1465" y="728" class="s c">si encoders</text>
-  <text x="1465" y="748" class="s c">van a 5 V</text>
-  <text x="1350" y="694" class="v c tenc">3,3 V</text>
 
   <!-- Due -->
   <rect class="caja" x="1080" y="600" width="230" height="230" rx="12"/>
