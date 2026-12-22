@@ -33,12 +33,15 @@ class Prueba(Node):
         super().__init__('prueba_mvsim')
         self.count = dict.fromkeys(('wheel_state', 'odom_twist', 'battery_state', 'scan'), 0)
         self.truth, self.odom, self.wheels = None, None, None
+        self.controller_active = False
         self.odom_log = []
         self.cmd = self.create_publisher(Twist, '/cmd_vel', 10)
         self.create_subscription(Odometry, '/base_pose_ground_truth', self.on_truth, 10)
         self.create_subscription(Twist, '/odom_twist', self.on_odom, 10)
         self.create_subscription(Float32MultiArray, '/wheel_state', self.on_wheels, 10)
         self.create_subscription(BatteryState, '/battery_state', lambda m: self.tick('battery_state'), 10)
+        # El mecanum_drive_controller solo publica su odometría cuando está activo:
+        self.create_subscription(Odometry, '/mecanum_drive_controller/odometry', self.on_controller, 10)
         self.create_subscription(LaserScan, '/scan', lambda m: self.tick('scan'), 10)
 
     def tick(self, name):
@@ -55,6 +58,19 @@ class Prueba(Node):
     def on_wheels(self, msg):
         self.tick('wheel_state')
         self.wheels = msg.data[4:]
+
+    def on_controller(self, _):
+        self.controller_active = True
+
+    def wait_ready(self):
+        """Espera los datos del Due y, con mode:=ros2_control, a que el controlador de las ruedas esté activo."""
+        while rclpy.ok() and None in (self.truth, self.odom, self.wheels):
+            rclpy.spin_once(self, timeout_sec=0.5)
+        self.run(1.0)  # para descubrir todos los nodos
+        # twist_to_stamped solo se lanza con mode:=ros2_control.
+        if 'twist_to_stamped' in self.get_node_names():
+            while rclpy.ok() and not self.controller_active:
+                rclpy.spin_once(self, timeout_sec=0.5)
 
     def now(self):
         return self.get_clock().now().nanoseconds * 1e-9
@@ -95,8 +111,7 @@ class Prueba(Node):
 def main():
     rclpy.init()
     node = Prueba()
-    while rclpy.ok() and None in (node.truth, node.odom, node.wheels):
-        rclpy.spin_once(node, timeout_sec=0.5)
+    node.wait_ready()
     node.count = dict.fromkeys(node.count, 0)
     start = node.now()
     ok = all([node.case(name, cmd) for name, cmd in CASES.items()])
