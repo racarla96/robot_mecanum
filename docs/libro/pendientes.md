@@ -10,7 +10,7 @@ robot con seguridad, después lo que afecta a la calidad del control y al final 
 | **Medir masa, Iz y rozamiento** | Solo afectan a la simulación. Lx = Ly = 0,15 m ya está confirmado | URDF, `params_robot.m` |
 | **Probar el robot en el suelo** | El 21 de diciembre se probaron motores, encoders, signos, mando y watchdog con las ruedas en el aire, también desde la Raspberry con una 4S. Faltan el suelo, ros2_control, el corte por batería y una batería 3S | `docs/prueba_robot_real.md` |
 | **Driver de motores** | El TB6612 da 1,2 A continuos y 3 A de pico. La simulación (p03, p08) muestra picos de 2 a 3,7 A al arrancar y de unos 2,2 A siguiendo un ocho. Hace falta limitar la aceleración en el firmware o cambiar a un driver de 5 A o más por canal | `docs/hardware.md`, p02 y p03 de MATLAB |
-| **Confirmar la alimentación** | El esquema ya está hecho, pero falta confirmar el modelo del regulador LTC y que sea buck-boost (necesario con 3S), el convertidor de 5 V y la tensión de los encoders | `docs/alimentacion.md` |
+| **Confirmar la alimentación** | El esquema ya está hecho, pero falta confirmar el modelo del regulador LTC y que sea buck-boost (necesario con 3S), el convertidor de 5 V, la entrada Vin del Due y la tensión de los encoders | `docs/alimentacion.md` |
 | **Detección de celdas** | Una 4S a 13,05 V o menos se detecta como 3S al arrancar y no cortaría hasta 2,5 V por celda. Se arregla fijando el número de celdas en `config.h` o rechazando las tensiones dudosas | `battery_monitor.h` |
 
 ## 2. Control y firmware

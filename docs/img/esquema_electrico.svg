@@ -25,7 +25,7 @@
   <path class="g bat" d="M270 225H400M620 225H740M680 225V455H740"/>
   <circle cx="680" cy="225" r="8" fill="#dc2626"/>
   <path class="g reg" d="M970 225H1080"/>
-  <path class="w reg" d="M1250 456V600"/>
+  <path class="w reg conf" d="M1250 456V600"/>
   <path class="g cinco" d="M855 510V600"/>
   <path class="g mot" d="M1310 148H1400M1310 238H1400M1310 328H1400M1310 418H1400"/>
   <!-- Señal -->
@@ -58,7 +58,7 @@
   <text x="855" y="184" class="n c">Regulador LTC</text>
   <text x="855" y="222" class="c treg" font-size="28" font-weight="700">10,5 V</text>
   <text x="855" y="254" class="s c">salida constante</text>
-  <text x="855" y="278" class="s c">motores y Due</text>
+  <text x="855" y="278" class="s c">para los motores</text>
   <use href="#gnd" x="855" y="300"/>
   <text x="1025" y="208" class="v c treg">10,5 V</text>
 
