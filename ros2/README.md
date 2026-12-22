@@ -71,6 +71,7 @@ recibiendo `/mecanum_drive_controller/odometry`.
   `config/slamware_customized.json` de tamiya_slamkit tiene que coincidir con `laser_x/y/yaw`.
 
 Plan de la primera prueba en el robot real, por fases: [docs/prueba_robot_real.md](../docs/prueba_robot_real.md).
+Comparar SLAMKit y slam_toolbox en el robot real: [docs/comparar_slam.md](../docs/comparar_slam.md).
 
 Los parámetros `lx` y `ly` (semidistancias entre ruedas) deben coincidir en el launch, en
 `config/controllers.yaml` (`sum_of_robot_center_projection_on_X_Y_axis = lx + ly`) y en el `config.h` del firmware.

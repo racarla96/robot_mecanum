@@ -7,4 +7,5 @@ install(PROGRAMS scripts/fake_due.py DESTINATION lib/${PROJECT_NAME} RENAME fake
 install(PROGRAMS scripts/slamkit_map_to_odom.py DESTINATION lib/${PROJECT_NAME} RENAME slamkit_map_to_odom)
 install(PROGRAMS scripts/prueba_mvsim.py DESTINATION lib/${PROJECT_NAME} RENAME prueba_mvsim)
 install(PROGRAMS scripts/prueba_imu.py DESTINATION lib/${PROJECT_NAME} RENAME prueba_imu)
+install(PROGRAMS scripts/comparar_slam.py DESTINATION lib/${PROJECT_NAME} RENAME comparar_slam)
 ament_package()
