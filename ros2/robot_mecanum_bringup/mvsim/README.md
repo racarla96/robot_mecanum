@@ -44,7 +44,7 @@ ros2 run robot_mecanum_bringup prueba_imu --ros-args -p use_sim_time:=true
 | Error final tras ~39 s | Ruedas | Ruedas + IMU |
 | --- | --- | --- |
 | Suelo normal (`mu` 0,8), 2 pasadas | 0,7-1,5°, 3-8 mm | 0,03-0,06°, 6-12 mm |
-| Suelo resbaladizo (`mu` 0,15), 2 pasadas | 2,5-4,7°, 47-48 mm | 0,02-0,03°, 30 mm |
+| Suelo resbaladizo (`mu` 0,15), 1 pasada | 4,7°, 47 mm | 0,03°, 30 mm |
 
 La IMU simulada no tiene sesgo (bias), así que la real derivará más.
 
