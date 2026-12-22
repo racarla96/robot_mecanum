@@ -55,6 +55,12 @@ del lidar, así que solo hay que medir una: con la torre montada, `laser_z` = al
 superficie donde apoya la IMU + 0,0698 m. En MVSim y Gazebo la IMU simulada publica `/imu/data_raw` a 100 Hz (giro y
 aceleración, sin orientación); en el robot real todavía no hay driver. `torre:=false` quita la torre y la IMU.
 
+**Odometría con la IMU:** `mvsim.launch.py` fusiona por defecto las ruedas (`vx`, `vy`, giro) y el giro de la IMU con el EKF
+de `robot_localization` (`config/ekf_imu.yaml`). El EKF publica `/odometry/filtered` y el TF `odom → base_footprint`, que
+usan slam_toolbox y EasyNav. `imu:=false` vuelve a la odometría de las ruedas. En `robot.launch.py` está apagado por
+defecto hasta que haya un driver que publique `/imu/data_raw`; en Gazebo todavía no está conectado. SLAMKit sigue
+recibiendo `/mecanum_drive_controller/odometry`.
+
 `slam.launch.py` tiene dos modos:
 
 - `slam:=slam_toolbox`: driver `rplidar_ros` (C1 a 460800 baudios, `lidar_port:=/dev/ttyUSB0` o `/dev/rplidar`) y

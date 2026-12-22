@@ -35,6 +35,19 @@ Comprobación automática en el mundo vacío (avance, lateral, giro y diagonal: 
 ros2 run robot_mecanum_bringup prueba_mvsim --ros-args -p use_sim_time:=true
 ```
 
+Odometría con y sin IMU frente a la pose real, en un recorrido con giros bruscos:
+
+```bash
+ros2 run robot_mecanum_bringup prueba_imu --ros-args -p use_sim_time:=true
+```
+
+| Error final tras ~39 s | Ruedas | Ruedas + IMU |
+| --- | --- | --- |
+| Suelo normal (`mu` 0,8), 2 pasadas | 0,7-1,5°, 3-8 mm | 0,03-0,06°, 6-12 mm |
+| Suelo resbaladizo (`mu` 0,15), 2 pasadas | 2,5-4,7°, 47-48 mm | 0,02-0,03°, 30 mm |
+
+La IMU simulada no tiene sesgo (bias), así que la real derivará más.
+
 ## MVSim con ruedas mecanum
 
 MVSim 2.3.2 (dic. 2026) no tiene ruedas mecanum. La clase de vehículo `mecanum` y el contacto de rodillos están en

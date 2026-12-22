@@ -3,6 +3,7 @@
   world:=empty (por defecto) | sala   (sala: habitación con paredes y obstáculos, para probar SLAM)
   mode:=ros2_control | autonomo       los mismos modos que robot.launch.py
   headless:=true                      sin ventana
+  imu:=true (por defecto) | false     odometría con ruedas + IMU, o solo con las ruedas
 
 Necesita MVSim con la clase de vehículo "mecanum" (ruedas con rodillos), ver mvsim/README.md.
 
@@ -20,7 +21,7 @@ from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import LASER_ARGS, control_nodes, geometry_args, mode_arg  # noqa: E402
+from common import LASER_ARGS, control_nodes, geometry_args, imu_arg, mode_arg  # noqa: E402
 
 
 def generate_launch_description():
@@ -53,6 +54,7 @@ def generate_launch_description():
         DeclareLaunchArgument('world', default_value='empty', choices=['empty', 'sala']),
         DeclareLaunchArgument('headless', default_value='false'),
         mode_arg(),
+        imu_arg('true'),
         *geometry_args(),
         *env,
         mvsim,

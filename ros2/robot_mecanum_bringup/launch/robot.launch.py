@@ -5,6 +5,7 @@
 
 En los dos modos el robot se manda publicando geometry_msgs/Twist en /cmd_vel.
 Con fake_due:=true se sustituye el Due por un simulador (scripts/fake_due.py) para probar sin hardware.
+Con imu:=true la odometría fusiona la IMU, que tiene que publicar en /imu/data_raw.
 """
 import os
 import sys
@@ -16,12 +17,13 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import control_nodes, geometry_args, mode_arg  # noqa: E402
+from common import control_nodes, geometry_args, imu_arg, mode_arg  # noqa: E402
 
 
 def generate_launch_description():
     return LaunchDescription([
         mode_arg(),
+        imu_arg('false'),  # el robot real aún no tiene driver de la IMU
         DeclareLaunchArgument('port', default_value='/dev/ttyACM0'),
         DeclareLaunchArgument('baud', default_value='115200'),
         *geometry_args(),

@@ -6,4 +6,5 @@ install(PROGRAMS scripts/twist_to_stamped.py DESTINATION lib/${PROJECT_NAME} REN
 install(PROGRAMS scripts/fake_due.py DESTINATION lib/${PROJECT_NAME} RENAME fake_due)
 install(PROGRAMS scripts/slamkit_map_to_odom.py DESTINATION lib/${PROJECT_NAME} RENAME slamkit_map_to_odom)
 install(PROGRAMS scripts/prueba_mvsim.py DESTINATION lib/${PROJECT_NAME} RENAME prueba_mvsim)
+install(PROGRAMS scripts/prueba_imu.py DESTINATION lib/${PROJECT_NAME} RENAME prueba_imu)
 ament_package()
