@@ -40,3 +40,6 @@ nav#TOC > ul { padding-left: 0; }
   img, table, pre, math[display="block"] { page-break-inside: avoid; }
   a { text-decoration: none; }
 }
+
+/* Esquema eléctrico a todo el ancho de la página. */
+img[alt^="Esquema eléctrico"], svg[aria-label^="Esquema eléctrico"], img[src*="esquema_electrico"] { width: 100%; max-width: 100%; max-height: none; }

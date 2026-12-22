@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1070" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Esquema eléctrico del robot mecanum</title>
+  <desc id="d">Batería LiPo 3S o 4S sin fusible, INA226, regulador LTC a 10,5 V, Motor Shield V2, cuatro motores con encoder, Arduino Due y Raspberry Pi 4.</desc>
+  <style>
+    .caja{fill:#fff;stroke:#334155;stroke-width:2}
+    .conf{stroke-dasharray:8 6}
+    .n{font-size:21px;font-weight:700;fill:#0f172a}
+    .s{font-size:16px;fill:#475569}
+    .v{font-size:17px;font-weight:700}
+    .c{text-anchor:middle}
+    .r{text-anchor:end}
+    .w{fill:none;stroke-width:4;stroke-linejoin:round}
+    .g{fill:none;stroke-width:6;stroke-linejoin:round}
+    .bat{stroke:#dc2626}.reg{stroke:#ea580c}.cinco{stroke:#be185d}.i2c{stroke:#2563eb}.enc{stroke:#15803d}.usb{stroke:#7c3aed}.mot{stroke:#334155}
+    .tbat{fill:#b91c1c}.treg{fill:#c2410c}.tcinco{fill:#be185d}.ti2c{fill:#1d4ed8}.tenc{fill:#15803d}.tusb{fill:#6d28d9}
+  </style>
+  <defs>
+    <g id="gnd"><path fill="none" stroke="#0f172a" stroke-width="2.5" d="M0 0V12M-12 12H12M-8 17H8M-4 22H4"/></g>
+  </defs>
+  <rect width="1600" height="1070" fill="#f8fafc"/>
+  <text x="40" y="52" font-size="30" font-weight="700" fill="#0f172a">Robot Mecanum · Esquema eléctrico</text>
+  <text x="40" y="80" class="s">Batería 3S o 4S, sin fusible · diciembre de 2026</text>
+
+  <!-- Potencia -->
+  <path class="g bat" d="M270 225H400M620 225H740M680 225V455H740"/>
+  <circle cx="680" cy="225" r="8" fill="#dc2626"/>
+  <path class="g reg" d="M970 225H1080"/>
+  <path class="w reg conf" d="M1250 456V600"/>
+  <path class="g cinco" d="M855 510V600"/>
+  <path class="g mot" d="M1310 148H1400M1310 238H1400M1310 328H1400M1310 418H1400"/>
+  <!-- Señal -->
+  <path class="w i2c" d="M1150 456V600M510 300V1030H1195V830"/>
+  <path class="w usb" d="M970 690H1080M760 790V870M900 790V870"/>
+  <path class="w enc" d="M1560 148H1580V705H1540M1560 238H1580M1560 328H1580M1560 418H1580M1390 705H1310"/>
+
+  <!-- Batería -->
+  <rect class="caja" x="40" y="150" width="230" height="150" rx="12"/>
+  <text x="155" y="184" class="n c">Batería LiPo</text>
+  <text x="155" y="222" class="c tbat" font-size="28" font-weight="700">3S o 4S</text>
+  <text x="155" y="254" class="s c">3S: 9,9 a 12,6 V</text>
+  <text x="155" y="278" class="s c">4S: 13,2 a 16,8 V</text>
+  <use href="#gnd" x="155" y="300"/>
+  <text x="335" y="208" class="v c tbat">V batería</text>
+  <text x="335" y="256" class="s c">sin fusible</text>
+
+  <!-- INA226 -->
+  <rect class="caja" x="400" y="150" width="220" height="150" rx="12"/>
+  <text x="510" y="184" class="n c">INA226</text>
+  <text x="510" y="212" class="s c">vatímetro</text>
+  <text x="510" y="240" class="s c">shunt R010 (10 mΩ)</text>
+  <text x="510" y="268" class="s c">lógica a 3,3 V</text>
+  <use href="#gnd" x="440" y="300"/>
+  <text x="498" y="352" class="v r ti2c">I2C Wire · 0x40</text>
+  <text x="498" y="374" class="s r">SDA 20 · SCL 21</text>
+
+  <!-- LTC -->
+  <rect class="caja" x="740" y="150" width="230" height="150" rx="12"/>
+  <text x="855" y="184" class="n c">Regulador LTC</text>
+  <text x="855" y="222" class="c treg" font-size="28" font-weight="700">10,5 V</text>
+  <text x="855" y="254" class="s c">salida constante</text>
+  <text x="855" y="278" class="s c">solo para motores</text>
+  <use href="#gnd" x="855" y="300"/>
+  <text x="1025" y="208" class="v c treg">10,5 V</text>
+
+  <!-- Buck -->
+  <rect class="caja conf" x="740" y="400" width="230" height="110" rx="12"/>
+  <text x="855" y="434" class="n c">Convertidor 5 V</text>
+  <text x="855" y="462" class="s c">entrada de 9 a 17 V</text>
+  <text x="855" y="486" class="s c">3 A o más</text>
+  <use href="#gnd" x="940" y="510"/>
+  <text x="843" y="562" class="v r tcinco">5 V</text>
+
+  <!-- Shield -->
+  <rect class="caja" x="1080" y="110" width="230" height="346" rx="12"/>
+  <text x="1185" y="250" class="n c">Motor Shield</text>
+  <text x="1185" y="276" class="n c">V2</text>
+  <text x="1185" y="308" class="s c">TB6612 + PCA9685</text>
+  <text x="1185" y="332" class="s c">máx. 13,5 V</text>
+  <text x="1300" y="154" class="v r">M1</text><text x="1300" y="244" class="v r">M2</text>
+  <text x="1300" y="334" class="v r">M3</text><text x="1300" y="424" class="v r">M4</text>
+  <use href="#gnd" x="1110" y="456"/>
+
+  <!-- Motores -->
+  <g>
+    <rect class="caja" x="1400" y="110" width="160" height="76" rx="12"/><rect class="caja" x="1400" y="200" width="160" height="76" rx="12"/>
+    <rect class="caja" x="1400" y="290" width="160" height="76" rx="12"/><rect class="caja" x="1400" y="380" width="160" height="76" rx="12"/>
+    <text x="1480" y="142" class="n c">FL</text><text x="1480" y="168" class="s c">delantera izq.</text>
+    <text x="1480" y="232" class="n c">FR</text><text x="1480" y="258" class="s c">delantera dcha.</text>
+    <text x="1480" y="322" class="n c">RL</text><text x="1480" y="348" class="s c">trasera izq.</text>
+    <text x="1480" y="412" class="n c">RR</text><text x="1480" y="438" class="s c">trasera dcha.</text>
+    <text x="1480" y="484" class="s c">4 × Pololu 37D 70:1</text>
+  </g>
+  <text x="1568" y="560" class="v r tenc">Encoders A/B</text>
+  <text x="1568" y="582" class="s r">8 señales</text>
+
+  <!-- Nivel -->
+  <rect class="caja conf" x="1390" y="650" width="150" height="110" rx="12"/>
+  <text x="1465" y="682" class="v c">Adaptador</text>
+  <text x="1465" y="704" class="v c">a 3,3 V</text>
+  <text x="1465" y="728" class="s c">si encoders</text>
+  <text x="1465" y="748" class="s c">van a 5 V</text>
+  <text x="1350" y="694" class="v c tenc">3,3 V</text>
+
+  <!-- Due -->
+  <rect class="caja" x="1080" y="600" width="230" height="230" rx="12"/>
+  <text x="1195" y="636" class="n c">Arduino Due</text>
+  <text x="1195" y="660" class="s c">3,3 V, no tolera 5 V</text>
+  <text x="1195" y="700" class="s c">Pines de encoder (A / B)</text>
+  <text x="1195" y="726" class="s c">M1: 5 / 4</text><text x="1195" y="750" class="s c">M2: 3 / 2</text>
+  <text x="1195" y="774" class="s c">M3: 9 / 8</text><text x="1195" y="798" class="s c">M4: 7 / 6</text>
+  <use href="#gnd" x="1280" y="830"/>
+  <text x="1138" y="526" class="v r ti2c">I2C Wire1 · 0x60</text>
+  <text x="1138" y="548" class="s r">SDA1 · SCL1</text>
+  <text x="1264" y="526" class="v treg">Vin 10,5 V</text>
+  <text x="1264" y="548" class="s">jumper VIN</text>
+
+  <!-- RPi -->
+  <rect class="caja" x="740" y="600" width="230" height="190" rx="12"/>
+  <text x="855" y="650" class="n c">Raspberry Pi 4</text>
+  <text x="855" y="680" class="s c">Ubuntu 24.04</text>
+  <text x="855" y="704" class="s c">ROS 2 Jazzy</text>
+  <use href="#gnd" x="950" y="790"/>
+  <text x="1025" y="674" class="v c tusb">USB</text>
+  <text x="1025" y="716" class="s c">ros2serial</text>
+  <text x="748" y="838" class="v r tusb">USB</text>
+  <text x="912" y="838" class="v tusb">USB</text>
+  <rect class="caja" x="590" y="870" width="195" height="90" rx="12"/>
+  <text x="687" y="908" class="n c">RPLIDAR C1</text><text x="687" y="934" class="s c">460800 baudios</text>
+  <rect class="caja" x="805" y="870" width="195" height="90" rx="12"/>
+  <text x="902" y="908" class="n c">SLAMKit</text><text x="902" y="934" class="s c">tarjeta de licencia</text>
+
+  <!-- Leyenda -->
+  <g transform="translate(40 440)">
+    <text x="0" y="0" class="n">Leyenda</text>
+    <path class="g bat" d="M0 34H50"/><text x="66" y="40" class="s">Batería (3S o 4S)</text>
+    <path class="g reg" d="M0 66H50"/><text x="66" y="72" class="s">10,5 V regulados</text>
+    <path class="g cinco" d="M0 98H50"/><text x="66" y="104" class="s">5 V</text>
+    <path class="g mot" d="M0 130H50"/><text x="66" y="136" class="s">Salidas a motores (PWM)</text>
+    <path class="w i2c" d="M0 162H50"/><text x="66" y="168" class="s">I2C</text>
+    <path class="w enc" d="M0 194H50"/><text x="66" y="200" class="s">Encoders</text>
+    <path class="w usb" d="M0 226H50"/><text x="66" y="232" class="s">USB</text>
+    <use href="#gnd" x="25" y="250"/><text x="66" y="268" class="s">GND, común a todas las placas</text>
+    <rect class="caja conf" x="2" y="290" width="46" height="26" rx="6"/><text x="66" y="309" class="s">A trazos: por confirmar en el robot</text>
+  </g>
+  <g transform="translate(40 810)">
+    <text x="0" y="0" class="n">Umbrales del firmware</text>
+    <text x="150" y="34" class="v">3S</text><text x="250" y="34" class="v">4S</text>
+    <path d="M0 44H330M0 76H330M0 108H330" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="0" y="66" class="s">Llena</text><text x="150" y="66" class="s">12,6 V</text><text x="250" y="66" class="s">16,8 V</text>
+    <text x="0" y="98" class="s">Aviso</text><text x="150" y="98" class="s">10,5 V</text><text x="250" y="98" class="s">14,0 V</text>
+    <text x="0" y="130" class="s">Corte motores</text><text x="150" y="130" class="s">9,9 V</text><text x="250" y="130" class="s">13,2 V</text>
+  </g>
+</svg>

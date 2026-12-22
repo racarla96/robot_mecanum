@@ -1,6 +1,8 @@
 # Raspberry Pi 4 del robot
 
 Ordenador de a bordo. Ejecuta ROS 2 Jazzy y habla con el Arduino Due por USB (ros2serial, `/dev/ttyACM0`).
+Se alimenta con un convertidor de 5 V propio, conectado antes del regulador de los motores: ver
+[alimentacion.md](alimentacion.md).
 
 ## Imagen
 

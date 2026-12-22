@@ -1,15 +1,15 @@
 # Robot Mecanum
 
 Robot holonómico de 4 ruedas mecanum (chasis Nexus 4WD) con motores Pololu 37D 70:1, Arduino Due,
-Adafruit Motor Shield V2 y vatímetro INA226. Este repositorio reúne en uno solo los 9 repositorios en los que
+Adafruit Motor Shield V2, vatímetro INA226 y Raspberry Pi 4 con ROS 2 Jazzy. Funciona con baterías LiPo 3S o 4S. Este repositorio reúne en uno solo los 9 repositorios en los que
 se desarrolló el robot, con su historial de git completo.
 
 ## Documentación
 
 | Documento | Contenido |
 | --- | --- |
-| [docs/hardware.md](docs/hardware.md) | Componentes, conexiones y pines |
-| [docs/alimentacion.md](docs/alimentacion.md) | Baterías 2S/3S/4S, convertidor buck-boost a 12 V y corte por descarga |
+| [docs/hardware.md](docs/hardware.md) | Componentes, esquema eléctrico, conexiones y pines |
+| [docs/alimentacion.md](docs/alimentacion.md) | Baterías 3S y 4S, regulador de 10,5 V, montaje sin fusible y corte por descarga |
 | [docs/raspberry_pi.md](docs/raspberry_pi.md) | Imagen, usuario, red y cloud-init de la Raspberry Pi 4 |
 | [docs/arquitectura.md](docs/arquitectura.md) | Capas de control, firmware y paquetes ROS 2 |
 | [docs/cinematica.md](docs/cinematica.md) | Cinemática directa e inversa mecanum (resumen) |

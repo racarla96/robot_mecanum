@@ -120,7 +120,7 @@ Límite de velocidades alcanzables (octaedro), con un 90 % de la velocidad máxi
 | Sensor | Mide | Frecuencia | Ruido aproximado |
 | --- | --- | --- | --- |
 | Encoders (x4) | ω_i | 40 Hz | Cuantización 2π/(4480·0,025) = 0,056 rad/s → σ ≈ 0,016 rad/s |
-| INA219 | Tensión y corriente total de batería | 1–10 Hz | ~1 mA, ~4 mV |
+| INA226 (shunt 10 mΩ) | Tensión y corriente total de batería | 1–10 Hz | Resolución de 0,25 mA y 1,25 mV |
 | Mando | u_i (tensión aplicada) | 40 Hz | Conocido |
 
 No hay sensor de orientación ni de posición absoluta. Con solo encoders, θ deriva en cuanto las ruedas

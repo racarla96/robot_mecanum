@@ -88,8 +88,8 @@ Los parámetros `lx` y `ly` (semidistancias entre ruedas) deben coincidir en el 
 - `gazebo.launch.py world:=sala headless:=true` completo (gz sim 8.16, `gz_ros2_control` y `gpu_lidar` con render
   EGL por software): controladores activos y `/scan` a 10 Hz. Encima, EasyNav con MPPI holonómico alcanza 6/6
   objetivos ([robot_mecanum_navigation](robot_mecanum_navigation/README.md)).
-- **Pendiente de probar:** el RPLIDAR y SLAMKit reales, y `rosserial_server` con el Due
-  real. `rosserial_server` no compila con Boost ≥ 1.87 (usa `io_service` y `deadline_timer`); con la Boost 1.83 de
+- **Pendiente de probar:** el RPLIDAR y SLAMKit reales. `rosserial_server` con el Due
+  real ya funciona (21 dic. 2026, también desde la Raspberry Pi 4). `rosserial_server` no compila con Boost ≥ 1.87 (usa `io_service` y `deadline_timer`); con la Boost 1.83 de
   Ubuntu 24.04 compila normalmente.
 
 ## Simulación con MVSim

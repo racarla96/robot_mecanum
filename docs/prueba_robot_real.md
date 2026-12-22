@@ -1,7 +1,11 @@
 # Primera prueba del robot real con ROS 2 y el RPLIDAR C1
 
 Plan por fases, de menos a más riesgo. No pases a la siguiente fase hasta que la anterior cumpla todos sus
-criterios. Todo se ha comprobado en simulación (Due simulado, `fake_due`), **nada aún en el robot**.
+criterios. Todo se ha comprobado en simulación (Due simulado, `fake_due`).
+
+**Hecho en el robot (21 dic. 2026, ruedas en el aire):** motores, encoders y signos correctos, `wheel_cmd`, `cmd_vel` y
+watchdog, desde el PC con fuente de 12 V. Desde la Raspberry Pi con una batería 4S, `cmd_vel` y el watchdog. **Falta:** desenchufar el USB con
+una rueda girando (2b), ros2_control (2d), el corte por batería (2e), probar con una 3S y las fases 3 y 4.
 
 Convenciones: `x` adelante, `y` a la izquierda, `z` arriba; ruedas en orden FL, FR, RL, RR.
 
@@ -23,12 +27,13 @@ ruedas a la superficie donde apoya la IMU + 0,0698 m; sin ella, lanza con `torre
 
 **Seguridad:**
 
-- Batería cargada y con fusible. Ten a mano cómo desconectarla en un segundo (conector accesible o interruptor).
+- Batería 3S o 4S cargada. El robot va sin fusible, así que nada corta un cortocircuito: revisa la polaridad y ten a
+  mano cómo desconectarla en un segundo (conector accesible). Ver [alimentacion.md](alimentacion.md#sin-fusible).
 - El firmware suelta los motores si no recibe consignas en 500 ms, y corta por debajo de 3,3 V/celda.
   Las dos cosas se comprueban en la fase 2 antes de poner el robot en el suelo.
 - `MAX_WHEEL_SPEED = 16 rad/s` (0,8 m/s). Para las primeras pruebas en el suelo usa velocidades de 0,1-0,2 m/s.
 
-**Software** en el ordenador que irá en el robot (Raspberry Pi 5 o portátil, Ubuntu 24.04 + ROS 2 Jazzy):
+**Software** en el ordenador que irá en el robot (Raspberry Pi 4 o portátil, Ubuntu 24.04 + ROS 2 Jazzy):
 
 ```bash
 mkdir -p ~/ws/src && cd ~/ws/src
@@ -55,7 +60,7 @@ Para no cargar con el portátil, ROS 2 corre en él y se camina junto al robot, 
   desde la batería con un buck de 5 V), y del hub al Due y al C1 con cables cortos. Así solo hay un cable que
   tensar. USB 2.0 admite hasta 5 m por tramo; con más, usa un alargador activo.
 - Asegura el cable al chasis con una brida, con algo de holgura, para que un tirón no arranque los conectores.
-- El Due debe estar alimentado por la batería (VIN), no solo por el USB: si se desconecta el cable, el Due
+- El Due debe estar alimentado también por Vin (10,5 V del regulador, nunca una 4S directa), no solo por el USB: si se desconecta el cable, el Due
   sigue vivo y el watchdog de 500 ms suelta los motores. Esto se comprueba en la fase 2 (2b).
 - Velocidad máxima 0,2 m/s, que es un paseo lento, y siempre detrás o al lado del robot, nunca delante.
 - Con slam_toolbox no hay problema de cómputo; SLAMKit en el portátil ya funciona en x86_64 (README de
@@ -129,7 +134,7 @@ Repite 2c. Además: `ros2 topic hz /mecanum_drive_controller/odometry` ≈ 40 Hz
 en el frame `odom` en el sentido de la orden. Al dejar de mandar, se para (timeout de 0,5 s del controlador y del Due).
 
 **2e. Corte por batería** (opcional, con fuente de laboratorio en vez de batería): baja la tensión por debajo de
-3,3 V × celdas durante más de 2 s. Criterio: los motores se sueltan y no vuelven hasta reiniciar el Due.
+3,3 V × celdas (9,9 V con 3S, 13,2 V con 4S) durante más de 2 s. Criterio: los motores se sueltan y no vuelven hasta reiniciar el Due.
 
 ## Fase 3. Lidar en el robot, robot quieto
 

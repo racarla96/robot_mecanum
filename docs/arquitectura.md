@@ -2,6 +2,8 @@
 
 ## Capas
 
+"PC" es el ordenador con ROS 2: la Raspberry Pi 4 de a bordo o un portátil.
+
 | Capa | Dónde | Frecuencia | Qué hace |
 | --- | --- | --- | --- |
 | Navegación, teleoperación, trayectorias | PC (ROS 2 Jazzy) | 10–20 Hz | Publica la velocidad deseada del robot |
@@ -9,8 +11,8 @@
 | Puente ros2serial | PC: `rosserial_server` | — | Lleva los topics al Due por el puerto serie |
 | Cinemática inversa (modo autónomo) | Due | Al recibir `cmd_vel` | Twist → 4 velocidades de rueda |
 | Control de velocidad de rueda | Due | 40 Hz (T = 25 ms) | Controlador discreto identificado; salida en voltios |
-| Escalado a PWM | Due | 40 Hz | PWM = u / V_alim · 4095 |
-| Supervisión de batería | Due | 10 Hz | Detección de celdas, aviso, corte por descarga |
+| Escalado a PWM | Due | 40 Hz | PWM = u / V_alim · 4095, con V_alim = 10,5 V fijos (salida del regulador) |
+| Supervisión de batería | Due | 10 Hz | Detección de celdas (3S o 4S), aviso, corte por descarga |
 | Watchdog | Due | 40 Hz | Para los motores si no llegan consignas en 500 ms |
 
 El Due siempre cierra los lazos de velocidad de rueda. La cinemática puede estar en el Due (modo autónomo,
@@ -53,5 +55,6 @@ Orden de ruedas en todos los arrays: delantera izquierda, delantera derecha, tra
 
 - **Gazebo (gz sim Harmonic)**: robot completo con `gz_ros2_control`; mismos controladores que el robot real.
   Las ruedas mecanum se simulan con fricción anisótropa (μ1 = 1 en la dirección del rodillo, μ2 = 0).
-- **MVSim**: a fecha de diciembre de 2026 solo tiene dinámicas diferencial y Ackermann, sin mecanum ni
-  holonómica. Para usarlo habría que añadir una clase `VehicleMecanum` a MVSim.
+- **MVSim**: robot completo con el Due simulado (`robot_mecanum_sim`). Necesita el fork
+  [racarla96/mvsim](https://github.com/racarla96/mvsim), que añade las ruedas mecanum. Ver
+  [ros2/README.md](../ros2/README.md).
