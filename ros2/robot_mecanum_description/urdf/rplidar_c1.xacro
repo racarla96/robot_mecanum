@@ -5,15 +5,15 @@
      En Gazebo añade un sensor gpu_lidar que publica en /scan (puenteado en gazebo.launch.py). -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:macro name="rplidar_c1" params="prefix parent x y z yaw">
-    <!-- Altura del centro óptico sobre la base del lidar (aprox., por medir con el lidar en la mano). -->
+    <!-- Altura del centro óptico sobre la base del lidar (plano acotado de SLAMTEC). -->
     <xacro:property name="c1_radius" value="0.0278"/>
     <xacro:property name="c1_height" value="0.0413"/>
-    <xacro:property name="c1_optical_z" value="0.030"/>
+    <xacro:property name="c1_optical_z" value="0.0298"/>
 
     <link name="${prefix}laser">
       <visual>
-        <origin xyz="0 0 ${c1_height/2 - c1_optical_z}"/>
-        <geometry><cylinder radius="${c1_radius}" length="${c1_height}"/></geometry>
+        <origin xyz="0 0 ${-c1_optical_z}"/>
+        <geometry><mesh filename="package://robot_mecanum_description/meshes/rplidar_c1.stl" scale="0.001 0.001 0.001"/></geometry>
         <material name="lidar"><color rgba="0.1 0.1 0.1 1"/></material>
       </visual>
       <collision>

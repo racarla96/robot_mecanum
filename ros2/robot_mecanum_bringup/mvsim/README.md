@@ -25,7 +25,7 @@ MVSim ocupa el lugar del Arduino Due, los motores y el lidar; lo demás es lo mi
   (`wheel_cmd`, `cmd_vel`, `wheel_state`, `odom_twist`, `battery_state`) y el mismo watchdog de 500 ms.
 - `mode:=autonomo` funciona igual que en `robot.launch.py`: sin ros2_control, el Due obedece a `/cmd_vel`.
 - Interfaces del robot: `/cmd_vel`, `/mecanum_drive_controller/odometry`, TF `odom → base_footprint`,
-  `/joint_states` y `/scan` (frame `laser`). MVSim publica además `/clock` y la pose real en
+  `/joint_states`, `/scan` (frame `laser`) y `/imu/data_raw` (frame `imu_link`). MVSim publica además `/clock` y la pose real en
   `/base_pose_ground_truth`.
 - Para probar el corte por batería: `ros2 param set /robot_mecanum/due battery_voltage 12.8`.
 
@@ -61,11 +61,13 @@ el CI de MVSim).
   `RELEASE`: el motor queda suelto. Inercia reflejada 0,008 kg·m² y rozamiento de Coulomb de la reductora
   (~0,10 N·m, el mismo en las cuatro ruedas) como resistencia a la rodadura.
 - **Lazo de velocidad de cada rueda:** el del firmware, a 40 Hz y con la resolución de los encoders.
-- **Masa:** 3,11 kg de chasis + lidar y 4 x 0,35 kg de ruedas (4,5 kg, por pesar).
+- **Masa:** 3,25 kg de chasis, lidar, IMU y torre y 4 x 0,35 kg de ruedas (4,65 kg, por pesar).
 - **Lidar:** 360°, 500 rayos, 10 Hz, 12 m, ruido 1 cm, en `laser_x/y/z/yaw` (los mismos argumentos que el URDF).
+- **IMU:** 100 Hz, giro y aceleración con ruido supuesto, 57,5 mm bajo el plano del láser. El simulador es plano: no hay
+  cabeceo ni balanceo.
 
 Los launch pasan `lx`, `ly` y la pose del lidar al mundo con variables de entorno `ROBOT_MECANUM_*`; sin ellas
-valen 0,15 m y el lidar centrado 12 cm sobre el eje de las ruedas. El contorno del chasis está fijo para
+valen 0,15 m y el lidar centrado 13,98 cm sobre el eje de las ruedas. El contorno del chasis está fijo para
 `lx = ly = 0,15`.
 
 ## Parecido con el robot real
@@ -86,6 +88,6 @@ robot para al dejar de mandar. `wheel_state` sale a 40 Hz, `odom_twist` a 20, `b
 En régimen permanente la rueda sigue lo pedido casi sin error porque el lazo tiene integrador; donde se nota el robot
 real es en los transitorios (unos 2 s hasta la velocidad pedida) y al parar.
 
-**Sin comparar todavía:** el robot en el suelo. La fricción de los rodillos (`mu`), la masa (4,5 kg, por pesar) y qué
+**Sin comparar todavía:** el robot en el suelo. La fricción de los rodillos (`mu`), la masa (4,65 kg, por pesar) y qué
 motor va en cada rueda son supuestos; con un registro de `cmd_vel`, `odom_twist` y la distancia real recorrida se
 pueden ajustar. Tampoco se simula el retardo del puerto serie.

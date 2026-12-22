@@ -66,7 +66,9 @@
   <include file="robot_mecanum.vehicle.xml"
     lx="$env{ROBOT_MECANUM_LX|0.15}" ly="$env{ROBOT_MECANUM_LY|0.15}"
     laser_x="$env{ROBOT_MECANUM_LASER_X|0.0}" laser_y="$env{ROBOT_MECANUM_LASER_Y|0.0}"
-    laser_z="$env{ROBOT_MECANUM_LASER_Z|0.12}" laser_yaw="$env{ROBOT_MECANUM_LASER_YAW|0.0}"
+    laser_z="$env{ROBOT_MECANUM_LASER_Z|0.1398}" laser_yaw="$env{ROBOT_MECANUM_LASER_YAW|0.0}"
+    torre="$env{ROBOT_MECANUM_TORRE|true}"
+    meshes="$env{ROBOT_MECANUM_MESHES|../../robot_mecanum_description/meshes}"
     controller="ros2_control"
     controllers_yaml="$env{ROBOT_MECANUM_CONTROLLERS_YAML|../config/mvsim_due.yaml}"
   />

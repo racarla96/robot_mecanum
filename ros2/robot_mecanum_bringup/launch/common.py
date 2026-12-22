@@ -12,7 +12,8 @@ from launch_ros.substitutions import FindPackageShare
 # diff_drive_controller). Remapeo para ros2_control_node; en Gazebo va en el plugin del URDF.
 TF_ODOM_REMAP = ('/mecanum_drive_controller/tf_odometry', '/tf')
 
-LASER_ARGS = ('laser_x', 'laser_y', 'laser_z', 'laser_yaw')
+# Pose del RPLIDAR y si lleva debajo la torre con la IMU, que sigue esa pose:
+LASER_ARGS = ('laser_x', 'laser_y', 'laser_z', 'laser_yaw', 'torre')
 
 
 def geometry_args():
@@ -22,8 +23,10 @@ def geometry_args():
         DeclareLaunchArgument('ly', default_value='0.15', description='Semidistancia lateral entre ruedas [m]'),
         DeclareLaunchArgument('laser_x', default_value='0.0', description='RPLIDAR: x respecto a base_link [m]'),
         DeclareLaunchArgument('laser_y', default_value='0.0', description='RPLIDAR: y respecto a base_link [m]'),
-        DeclareLaunchArgument('laser_z', default_value='0.12', description='RPLIDAR: z respecto a base_link [m]'),
+        DeclareLaunchArgument('laser_z', default_value='0.1398', description='RPLIDAR: z respecto a base_link [m]'),
         DeclareLaunchArgument('laser_yaw', default_value='0.0', description='RPLIDAR: giro respecto a base_link [rad]'),
+        DeclareLaunchArgument('torre', default_value='true', choices=['true', 'false'],
+                              description='Torre con la IMU debajo del RPLIDAR'),
     ]
 
 

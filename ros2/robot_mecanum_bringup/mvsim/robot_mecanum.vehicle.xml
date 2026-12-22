@@ -5,6 +5,8 @@
   Variables (atributos del <include> en el mundo):
     lx, ly                   semidistancias entre ruedas [m] (por defecto 0,15)
     laser_x/y/z/yaw          pose del centro óptico del RPLIDAR respecto a base_link [m, rad]
+    torre                    true: torre con la IMU debajo del lidar (siguen la pose del láser)
+    meshes                   carpeta de las mallas de robot_mecanum_description
     controllers_yaml         YAML de ros2_control (relativo al fichero del mundo)
 
   El mando de las ruedas es el par: lo calcula el Due simulado (robot_mecanum_sim/DueController), que ejecuta el lazo
@@ -23,8 +25,8 @@
     <rl_wheel pos="$f{-${lx|0.15}}  $f{ ${ly|0.15}}" mass="0.35" width="0.05" diameter="0.10" inertia="0.008" joint_name="rl_wheel_joint" />
     <rr_wheel pos="$f{-${lx|0.15}}  $f{-${ly|0.15}}" mass="0.35" width="0.05" diameter="0.10" inertia="0.008" joint_name="rr_wheel_joint" />
 
-    <!-- Chasis (3,0 kg) + RPLIDAR (0,11 kg): caja de 0,36 x 0,23 m (con lx = ly = 0,15), de 4 a 12 cm del suelo. -->
-    <chassis mass="3.11" zmin="0.04" zmax="0.12">
+    <!-- Chasis (3,0 kg) + RPLIDAR (0,11 kg) + IMU y torre (0,14 kg, estimado): caja de 0,36 x 0,23 m (con lx = ly = 0,15), de 4 a 12 cm del suelo. -->
+    <chassis mass="3.25" zmin="0.04" zmax="0.12">
       <shape>
         <pt>-0.18 -0.115</pt>
         <pt> 0.18 -0.115</pt>
@@ -48,7 +50,7 @@
   <!-- RPLIDAR C1: 10 Hz, 0,05-12 m, ~500 puntos por vuelta. Su pose es respecto al suelo (base_footprint):
        base_link está a r = 0,05 m sobre él. Publica /laser (los launch lo remapean a /scan), frame "laser". -->
   <sensor class="laser" name="laser">
-    <pose_3d>$f{${laser_x|0.0}} $f{${laser_y|0.0}} $f{${laser_z|0.12}+0.05} $f{${laser_yaw|0.0}*180/3.14159265358979} 0 0</pose_3d>
+    <pose_3d>$f{${laser_x|0.0}} $f{${laser_y|0.0}} $f{${laser_z|0.1398}+0.05} $f{${laser_yaw|0.0}*180/3.14159265358979} 0 0</pose_3d>
     <fov_degrees>360</fov_degrees>
     <sensor_period>0.1</sensor_period>
     <nrays>500</nrays>
@@ -57,5 +59,37 @@
     <max_range>12.0</max_range>
     <ignore_parent_body>true</ignore_parent_body>
     <viz_pointSize>3.0</viz_pointSize>
+    <visual>
+      <model_uri>${meshes|../../robot_mecanum_description/meshes}/rplidar_c1.stl</model_uri>
+      <model_scale>0.001</model_scale>
+      <model_offset_z>-0.0298</model_offset_z>
+      <model_color>#303338</model_color>
+    </visual>
+    <!-- La torre impresa: su base está 68,3 mm por debajo del plano del láser. -->
+    <visual enabled="${torre|true}">
+      <model_uri>${meshes|../../robot_mecanum_description/meshes}/torre.stl</model_uri>
+      <model_scale>0.001</model_scale>
+      <model_offset_z>-0.0683</model_offset_z>
+      <model_color>#d9772f</model_color>
+    </visual>
   </sensor>
+
+  <!-- IMU SLAMTEC bajo el lidar. Publica /imu_link (el launch lo remapea a /imu/data_raw), frame "imu_link", en el
+       centro de la caja: 57,5 mm por debajo del plano del láser. Ruido supuesto. Mide giro y aceleración con la
+       gravedad; el simulador es plano, así que no hay cabeceo ni balanceo. -->
+  <if condition="${torre|true}">
+    <sensor class="imu" name="imu_link">
+      <pose_3d>$f{${laser_x|0.0}} $f{${laser_y|0.0}} $f{${laser_z|0.1398}+0.05-0.0575} $f{${laser_yaw|0.0}*180/3.14159265358979} 0 0</pose_3d>
+      <sensor_period>0.01</sensor_period>
+      <angular_velocity_white_noise_std_noise>2e-4</angular_velocity_white_noise_std_noise>
+      <linear_acceleration_white_noise_std_noise>0.017</linear_acceleration_white_noise_std_noise>
+      <measure_orientation>false</measure_orientation>
+      <visual>
+        <model_uri>${meshes|../../robot_mecanum_description/meshes}/imu_slamtec.stl</model_uri>
+        <model_scale>0.001</model_scale>
+        <model_offset_z>-0.0123</model_offset_z>
+        <model_color>#6b707a</model_color>
+      </visual>
+    </sensor>
+  </if>
 </vehicle:class>

@@ -4,6 +4,7 @@
   headless:=false                     true: sin interfaz gráfica de Gazebo (servidor con render sin pantalla)
 
 El RPLIDAR simulado publica sensor_msgs/LaserScan en /scan, con frame_id laser, igual que el real.
+La IMU de la torre (torre:=true) publica sensor_msgs/Imu en /imu/data_raw, con frame_id imu_link.
 """
 import os
 import sys
@@ -42,7 +43,8 @@ def generate_launch_description():
              arguments=['-topic', 'robot_description', '-name', 'robot_mecanum', '-z', '0.02']),
         Node(package='ros_gz_bridge', executable='parameter_bridge',
              arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
-                        '/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan']),
+                        '/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan',
+                        '/imu/data_raw@sensor_msgs/msg/Imu[gz.msgs.IMU']),
         cmd_vel_adapter(use_sim_time=True),
         *spawners(use_sim_time=True),
     ])

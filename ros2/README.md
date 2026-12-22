@@ -46,8 +46,14 @@ necesita el modo `ros2_control`.
 ## RPLIDAR C1 y SLAM
 
 El URDF incluye el lidar (`urdf/rplidar_c1.xacro`, frame `laser`). Su pose se pasa a todos los launch con
-`laser_x`, `laser_y`, `laser_z` y `laser_yaw` (por defecto centrado, 12 cm sobre el eje de las ruedas). En Gazebo
-es un `gpu_lidar` que publica `/scan` como el real.
+`laser_x`, `laser_y`, `laser_z` y `laser_yaw` (por defecto centrado, 13,98 cm sobre el eje de las ruedas: provisional, la
+torre apoyada en el chasis). En Gazebo es un `gpu_lidar` que publica `/scan` como el real.
+
+Debajo del lidar va la torre impresa con la IMU SLAMTEC (`urdf/torre_lidar_imu.xacro`, pieza en
+[hardware/cad/torre_lidar_imu](../hardware/cad/torre_lidar_imu)). La torre y la IMU (frame `imu_link`) siguen la pose
+del lidar, así que solo hay que medir una: con la torre montada, `laser_z` = altura desde el eje de las ruedas a la
+superficie donde apoya la IMU + 0,0698 m. En MVSim y Gazebo la IMU simulada publica `/imu/data_raw` a 100 Hz (giro y
+aceleración, sin orientación); en el robot real todavía no hay driver. `torre:=false` quita la torre y la IMU.
 
 `slam.launch.py` tiene dos modos:
 

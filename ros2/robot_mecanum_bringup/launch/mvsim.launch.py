@@ -8,7 +8,7 @@ Necesita MVSim con la clase de vehículo "mecanum" (ruedas con rodillos), ver mv
 
 MVSim ejecuta el Due simulado (robot_mecanum_sim), que tiene los topics del Due: wheel_cmd, cmd_vel -> wheel_state,
 odom_twist y battery_state. Lo demás es lo mismo que lanza robot.launch.py: el plugin RobotMecanumSystem, los mismos
-controladores y las mismas interfaces. MVSim publica además /scan, /clock y la pose real en /base_pose_ground_truth.
+controladores y las mismas interfaces. MVSim publica además /scan, /imu/data_raw, /clock y la pose real en /base_pose_ground_truth.
 """
 import os
 import sys
@@ -29,6 +29,8 @@ def generate_launch_description():
     # El mundo lee la geometría de estas variables (mvsim/*.world.xml):
     env = [SetEnvironmentVariable('ROBOT_MECANUM_' + name.upper(), LaunchConfiguration(name))
            for name in ('lx', 'ly') + LASER_ARGS]
+    env.append(SetEnvironmentVariable(
+        'ROBOT_MECANUM_MESHES', PathJoinSubstitution([FindPackageShare('robot_mecanum_description'), 'meshes'])))
 
     mvsim = Node(
         # Sin "name": así el controlador del Due simulado, que vive en este proceso, conserva su nombre.
@@ -43,6 +45,7 @@ def generate_launch_description():
         }],
         remappings=[
             ('/robot_mecanum/laser', '/scan'),
+            ('/robot_mecanum/imu_link', '/imu/data_raw'),
             ('/robot_mecanum/base_pose_ground_truth', '/base_pose_ground_truth'),
         ])
 

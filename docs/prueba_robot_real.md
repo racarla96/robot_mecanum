@@ -18,7 +18,8 @@ del URDF, de los launch y de `config/controllers.yaml`; no hace falta pasarlos.
 
 El lidar debe ir lo más alto posible y sin que nada del chasis corte el plano del láser (si algo lo corta,
 ajusta `lidar.aperture` en SLAMKit o `min_laser_range` en `config/slam_toolbox.yaml`). El cable del C1 sale por
-detrás: con el cable hacia atrás, `laser_yaw = 0`.
+detrás: con el cable hacia atrás, `laser_yaw = 0`. Con la torre impresa montada, `laser_z` es la altura desde el eje de las
+ruedas a la superficie donde apoya la IMU + 0,0698 m; sin ella, lanza con `torre:=false`.
 
 **Seguridad:**
 
