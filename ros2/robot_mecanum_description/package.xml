@@ -15,5 +15,7 @@
 
   <export>
     <build_type>ament_cmake</build_type>
+    <!-- Para que Gazebo encuentre package://robot_mecanum_description/meshes. -->
+    <gazebo_ros gazebo_model_path="${prefix}/.."/>
   </export>
 </package>

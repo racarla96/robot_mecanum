@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<!-- Torre impresa con la IMU SLAMTEC debajo y el RPLIDAR C1 encima (hardware/cad/torre_lidar_imu).
+     x, y, z, yaw: pose del centro óptico del LIDAR respecto a parent, la misma que recibe rplidar_c1. La torre y la IMU
+     cuelgan de ella, porque los tres van atornillados con los ejes alineados: +x es el lado opuesto a los cables.
+     El frame "imu_link" está en el centro de la caja de la IMU (el punto exacto de medida no se conoce).
+     En Gazebo añade un sensor imu que publica en /imu/data_raw (puenteado en gazebo.launch.py). -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="torre_lidar_imu" params="prefix parent x y z yaw">
+    <!-- Alturas sobre la base de la IMU. -->
+    <xacro:property name="optical_z" value="0.0698"/>  <!-- plano del láser: aleta 1,5 + torre 38,5 + C1 29,8 mm -->
+    <xacro:property name="flange_z" value="0.0015"/>   <!-- apoyo de la torre -->
+    <xacro:property name="imu_z" value="0.0123"/>      <!-- centro de la caja -->
+    <xacro:property name="imu_mass" value="0.10"/>     <!-- supuesta, por pesar -->
+    <xacro:property name="tower_mass" value="0.037"/>  <!-- filamento estimado -->
+
+    <link name="${prefix}imu_link">
+      <visual>
+        <origin xyz="0 0 ${-imu_z}"/>
+        <geometry><mesh filename="package://robot_mecanum_description/meshes/imu_slamtec.stl" scale="0.001 0.001 0.001"/></geometry>
+        <material name="imu"><color rgba="0.42 0.44 0.48 1"/></material>
+      </visual>
+      <collision>
+        <geometry><box size="0.0538 0.0488 0.0246"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="${imu_mass}"/>
+        <inertia ixx="${imu_mass*(0.0488*0.0488 + 0.0246*0.0246)/12}" ixy="0" ixz="0"
+                 iyy="${imu_mass*(0.0538*0.0538 + 0.0246*0.0246)/12}" iyz="0"
+                 izz="${imu_mass*(0.0538*0.0538 + 0.0488*0.0488)/12}"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}imu_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}imu_link"/>
+      <origin xyz="${x} ${y} ${z - optical_z + imu_z}" rpy="0 0 ${yaw}"/>
+    </joint>
+
+    <!-- Origen en el centro de la cara que apoya en las aletas. -->
+    <link name="${prefix}torre_link">
+      <visual>
+        <geometry><mesh filename="package://robot_mecanum_description/meshes/torre.stl" scale="0.001 0.001 0.001"/></geometry>
+        <material name="torre"><color rgba="0.85 0.47 0.18 1"/></material>
+      </visual>
+      <collision>
+        <!-- Solo la plataforma: debajo está la caja de la IMU. -->
+        <origin xyz="0 0 0.0355"/>
+        <geometry><box size="0.056 0.0708 0.006"/></geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 0.024"/>
+        <mass value="${tower_mass}"/>
+        <inertia ixx="${tower_mass*(0.0708*0.0708 + 0.0385*0.0385)/12}" ixy="0" ixz="0"
+                 iyy="${tower_mass*(0.056*0.056 + 0.0385*0.0385)/12}" iyz="0"
+                 izz="${tower_mass*(0.056*0.056 + 0.0708*0.0708)/12}"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}torre_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}torre_link"/>
+      <origin xyz="${x} ${y} ${z - optical_z + flange_z}" rpy="0 0 ${yaw}"/>
+    </joint>
+
+    <gazebo reference="${prefix}imu_link">
+      <sensor name="imu" type="imu">
+        <topic>imu/data_raw</topic>
+        <gz_frame_id>${prefix}imu_link</gz_frame_id>
+        <update_rate>100</update_rate>
+        <always_on>true</always_on>
+        <imu>
+          <!-- Ruido supuesto, el mismo que en MVSim. -->
+          <angular_velocity>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.0002</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.0002</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.0002</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.017</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.017</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.017</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+</robot>

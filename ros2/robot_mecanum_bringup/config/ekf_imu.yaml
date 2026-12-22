@@ -1,0 +1,30 @@
+# Odometría con ruedas + IMU (robot_localization, EKF plano). Con imu:=true publica el TF odom -> base_footprint en lugar
+# del mecanum_drive_controller, y /odometry/filtered.
+# De las ruedas salen vx, vy y el giro; de la IMU, el giro. La varianza del giro de las ruedas (0,05, en controllers.yaml)
+# es mucho mayor que la de la IMU, así que manda la IMU; si deja de publicar, el giro sigue saliendo de las ruedas.
+# No se usa la aceleración: integrada dos veces deriva mucho más que los encoders.
+ekf_imu:
+  ros__parameters:
+    frequency: 50.0
+    sensor_timeout: 0.1
+    two_d_mode: true
+    publish_tf: true
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+
+    # Orden de cada tabla: x y z | roll pitch yaw | vx vy vz | vroll vpitch vyaw | ax ay az
+    odom0: /mecanum_drive_controller/odometry
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, true,
+                   false, false, false]
+
+    imu0: /imu/data_raw
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]
+    imu0_queue_size: 20

@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(robot_mecanum_navigation)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY config launch maps rviz DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/sdf_a_mapa.py DESTINATION lib/${PROJECT_NAME} RENAME sdf_a_mapa)
+install(PROGRAMS scripts/prueba_navegacion.py DESTINATION lib/${PROJECT_NAME} RENAME prueba_navegacion)
+install(PROGRAMS scripts/mapa_slam.py DESTINATION lib/${PROJECT_NAME} RENAME mapa_slam)
+ament_package()

@@ -1,0 +1,6 @@
+<library path="robot_mecanum_easynav">
+  <class name="robot_mecanum_easynav/TfLocalizer" type="robot_mecanum_easynav::TfLocalizer"
+         base_class_type="easynav::LocalizerMethodBase">
+    <description>Toma la pose del robot del TF map -> odom -> base_footprint que publica un SLAM externo.</description>
+  </class>
+</library>

@@ -1,0 +1,19 @@
+# Mapear y navegar a la vez: se carga después de easynav_mppi_omni.yaml con navigation.launch.py slam:=<slam>.
+#
+# El mapa llega del SLAM por incoming_map (a través de mapa_slam, que hace transitable lo desconocido) y la pose, de su TF
+# map -> odom. EasyNav no publica map -> odom en este modo.
+
+localizer_node:
+  ros__parameters:
+    localizer_types: [slam]
+    slam:
+      rt_freq: 50.0
+      freq: 5.0
+      plugin: robot_mecanum_easynav/TfLocalizer
+      slam_timeout: 2.0  # [s] sin map -> odom antes de avisar
+
+maps_manager_node:
+  ros__parameters:
+    costmap:
+      package: ""  # sin mapa inicial
+      map_path_file: ""
