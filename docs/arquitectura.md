@@ -12,6 +12,7 @@
 | Escalado a PWM | Due | 40 Hz | PWM = u / V_alim · 4095 |
 | Supervisión de batería | Due | 10 Hz | Detección de celdas, aviso, corte por descarga |
 | Watchdog | Due | 40 Hz | Para los motores si no llegan consignas en 500 ms |
+| Reposo | Due | 40 Hz | Suelta los motores tras 1 s con referencia cero; se reactivan con la siguiente distinta de cero |
 
 El Due siempre cierra los lazos de velocidad de rueda. La cinemática puede estar en el Due (modo autónomo,
 el que prefieres para usarlo sin ros2_control) o en el PC con `mecanum_drive_controller` (modo ros2_control,

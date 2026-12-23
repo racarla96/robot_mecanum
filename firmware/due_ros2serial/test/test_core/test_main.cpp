@@ -4,6 +4,7 @@
 #include <kinematics.h>
 #include <wheel_controller.h>
 #include <battery_monitor.h>
+#include <idle_release.h>
 
 void setUp() {}
 void tearDown() {}
@@ -102,6 +103,27 @@ void test_no_battery_then_plugged() {
   TEST_ASSERT_TRUE(b.motorsAllowed());
 }
 
+void test_idle_release_after_delay_and_reactivates() {
+  IdleRelease idle(1000, 0.01f);
+  const float zero[4] = {0, -0.0f, 0.005f, 0}, one_wheel[4] = {0, 0, 0, -0.5f};
+  TEST_ASSERT_FALSE(idle.update(one_wheel, 5000));
+  TEST_ASSERT_FALSE(idle.update(zero, 5025));
+  TEST_ASSERT_FALSE(idle.update(zero, 6000));
+  TEST_ASSERT_TRUE(idle.update(zero, 6025));
+  TEST_ASSERT_FALSE(idle.update(one_wheel, 6050));  // reactivación inmediata
+  TEST_ASSERT_FALSE(idle.update(zero, 6075));       // y la cuenta empieza de nuevo
+  TEST_ASSERT_TRUE(idle.update(zero, 7075));
+}
+
+void test_idle_release_survives_millis_overflow() {
+  IdleRelease idle(1000, 0.01f);
+  const float zero[4] = {0, 0, 0, 0};
+  TEST_ASSERT_FALSE(idle.update(zero, 0xFFFFFF00u));
+  TEST_ASSERT_FALSE(idle.update(zero, 0x00000010u));
+  TEST_ASSERT_TRUE(idle.update(zero, 0x00000400u));
+  TEST_ASSERT_TRUE(idle.update(zero, 0xFFFFFF10u));  // una vuelta después sigue suelto
+}
+
 int main() {
   UNITY_BEGIN();
   RUN_TEST(test_forward_inverts_inverse);
@@ -113,5 +135,7 @@ int main() {
   RUN_TEST(test_cell_detection);
   RUN_TEST(test_cutoff_needs_sustained_low_voltage_and_latches);
   RUN_TEST(test_no_battery_then_plugged);
+  RUN_TEST(test_idle_release_after_delay_and_reactivates);
+  RUN_TEST(test_idle_release_survives_millis_overflow);
   return UNITY_END();
 }

@@ -12,6 +12,10 @@ obedece a la última consigna recibida:
 Publica `wheel_state` (posición y velocidad de las 4 ruedas, 40 Hz), `odom_twist` (cinemática directa, 20 Hz) y
 `battery_state` (`sensor_msgs/BatteryState`, 1 Hz).
 
+Reposo: si la referencia de las 4 ruedas es cero durante `IDLE_RELEASE_MS` (1 s) suelta los motores para que no
+suenen, aunque sigan llegando ceros. Se reactivan en el siguiente ciclo (25 ms) al llegar una referencia distinta de
+cero. Sueltos no frenan: en una rampa solo retiene el rozamiento de la reductora.
+
 Seguridad: si no llegan consignas en 500 ms suelta los motores; con la batería por debajo de 3,3 V por celda
 durante 2 s corta los motores hasta reiniciar (y apaga el convertidor si `POWER_ENABLE_PIN` está cableado).
 
@@ -50,7 +54,7 @@ El firmware fuerza `Serial` (puerto de programación) con `nh.getHardware()->set
 
 ## Qué está comprobado
 
-- Los tests de `test/` pasan (9/9) en el PC.
+- Los tests de `test/` pasan (11/11) en el PC.
 - El firmware compila y enlaza para el Due con arm-none-eabi-gcc 14.2 y ArduinoCore-sam: 37 KB de flash
   (de 512 KB) y 6 KB de RAM (de 96 KB).
 - Probado en el robot el 2026-12-21, con las ruedas en el aire y una fuente de 12 V antes del INA226 y del regulador

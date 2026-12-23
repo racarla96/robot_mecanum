@@ -1,6 +1,6 @@
 // Arduino Due simulado, sin ROS: el lazo de firmware/due_ros2serial/src/main.cpp más los cuatro motores.
 //
-// Usa el código del firmware (config.h, kinematics.h, wheel_controller.h, battery_monitor.h). Lo que en main.cpp
+// Usa el código del firmware (config.h, kinematics.h, wheel_controller.h, battery_monitor.h, idle_release.h). Lo que en main.cpp
 // depende de Arduino (encoders, driver, INA226) se sustituye aquí por su modelo. Si cambia controlStep() en el
 // firmware, hay que cambiarlo también aquí.
 #pragma once
@@ -11,6 +11,7 @@
 
 #include "battery_monitor.h"
 #include "config.h"
+#include "idle_release.h"
 #include "kinematics.h"
 #include "wheel_controller.h"
 
@@ -47,6 +48,7 @@ public:
     active_ = false;
     battery_ = BatteryMonitor(CELL_WARN_V, CELL_CUTOFF_V, CUTOFF_DELAY_MS, BATTERY_ABSENT_V);
     battery_.begin(static_cast<float>(battery_v));
+    idle_release_ = IdleRelease(IDLE_RELEASE_MS, IDLE_REF_EPSILON);
   }
 
   void onWheelCmd(const std::array<float, kWheels> & w, double now_s)
@@ -87,8 +89,9 @@ public:
     supply_v_ = battery_.voltage() > BATTERY_ABSENT_V ? battery_.voltage() : MOTOR_NOMINAL_V;
 #endif
 
+    const bool idle = idle_release_.update(ref_, static_cast<uint32_t>(now_s * 1e3));
     for (size_t i = 0; i < kWheels; ++i) {
-      if (!battery_.motorsAllowed() || !active_) {
+      if (!battery_.motorsAllowed() || !active_ || idle) {
         controllers_[i].reset();
         pwm_[i] = 0;
       } else {
@@ -140,6 +143,7 @@ private:
     WheelSpeedController(MOTOR_NOMINAL_V), WheelSpeedController(MOTOR_NOMINAL_V),
     WheelSpeedController(MOTOR_NOMINAL_V), WheelSpeedController(MOTOR_NOMINAL_V)};
   BatteryMonitor battery_{CELL_WARN_V, CELL_CUTOFF_V, CUTOFF_DELAY_MS, BATTERY_ABSENT_V};
+  IdleRelease idle_release_{IDLE_RELEASE_MS, IDLE_REF_EPSILON};
 
   Wheels offset_{};
   std::array<int32_t, kWheels> last_counts_{};

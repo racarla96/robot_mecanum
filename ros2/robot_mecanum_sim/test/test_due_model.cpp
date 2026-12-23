@@ -99,6 +99,33 @@ TEST(DueModel, WatchdogReleasesMotors)
   for (double torque : robot.due.motorTorque(robot.vel)) {EXPECT_EQ(torque, 0.0);}
 }
 
+// ros2_control sigue mandando ceros con el robot parado: el watchdog no salta y el motor sonaría.
+TEST(DueModel, ZeroReferenceReleasesMotorsAndNewReferenceReactivates)
+{
+  RaisedRobot robot;
+  while (robot.t < 2.0) {
+    robot.due.onWheelCmd({3.0F, 3.0F, 3.0F, 3.0F}, robot.t);
+    robot.step();
+  }
+  const double release = 2.0 + IDLE_RELEASE_MS * 1e-3;
+  bool driven_at_zero = false;
+  while (robot.t < release + 2.0) {
+    robot.due.onWheelCmd({0.0F, 0.0F, 0.0F, 0.0F}, robot.t);
+    robot.step();
+    if (robot.t > release - 0.1 && robot.t < release - 0.03) {driven_at_zero |= robot.due.pwm()[0] != 0;}
+    if (robot.t > release + 0.05) {
+      for (int pwm : robot.due.pwm()) {ASSERT_EQ(pwm, 0) << "t = " << robot.t;}
+    }
+  }
+  EXPECT_TRUE(driven_at_zero);  // sin el reposo quedaba PWM con la rueda parada
+  const double restart = robot.t;
+  while (robot.t < restart + 0.03) {
+    robot.due.onWheelCmd({3.0F, 3.0F, 3.0F, 3.0F}, robot.t);
+    robot.step();
+  }
+  for (int pwm : robot.due.pwm()) {EXPECT_GT(pwm, 0);}
+}
+
 TEST(DueModel, BatteryCutoffStopsMotors)
 {
   RaisedRobot robot;

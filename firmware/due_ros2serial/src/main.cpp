@@ -20,6 +20,7 @@
 #include <kinematics.h>
 #include <wheel_controller.h>
 #include <battery_monitor.h>
+#include <idle_release.h>
 
 // ---------------------------------------------------------------- Hardware
 Adafruit_MotorShield shield;
@@ -39,6 +40,7 @@ MecanumKinematics kinematics(WHEEL_RADIUS, HALF_LENGTH_X, HALF_WIDTH_Y);
 WheelSpeedController controllers[4] = {WheelSpeedController(MOTOR_NOMINAL_V), WheelSpeedController(MOTOR_NOMINAL_V),
                                        WheelSpeedController(MOTOR_NOMINAL_V), WheelSpeedController(MOTOR_NOMINAL_V)};
 BatteryMonitor battery(CELL_WARN_V, CELL_CUTOFF_V, CUTOFF_DELAY_MS, BATTERY_ABSENT_V);
+IdleRelease idle_release(IDLE_RELEASE_MS, IDLE_REF_EPSILON);
 
 int32_t last_counts[4] = {0, 0, 0, 0};
 float wheel_pos[4] = {0, 0, 0, 0};  // [rad]
@@ -135,8 +137,9 @@ void controlStep() {
   const float supply_v = battery.voltage() > BATTERY_ABSENT_V ? battery.voltage() : MOTOR_NOMINAL_V;
 #endif
 
-  // 4. Lazos de velocidad.
-  if (!battery.motorsAllowed() || !command_active) {
+  // 4. Lazos de velocidad. En reposo se sueltan los motores para que no suenen.
+  const bool idle = idle_release.update(wheel_ref, millis());
+  if (!battery.motorsAllowed() || !command_active || idle) {
     for (int i = 0; i < 4; i++) controllers[i].reset();
     releaseMotors();
     return;

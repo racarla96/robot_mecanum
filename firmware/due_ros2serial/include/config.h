@@ -21,6 +21,8 @@ constexpr int MOTOR_CHANNEL[4] = {1, 2, 3, 4};
 // --- Control ---
 constexpr unsigned long CONTROL_PERIOD_US = 25000;  // 40 Hz
 constexpr unsigned long COMMAND_TIMEOUT_MS = 500;   // watchdog de consignas
+constexpr unsigned long IDLE_RELEASE_MS = 1000;     // referencia a cero durante este tiempo: soltar los motores
+constexpr float IDLE_REF_EPSILON = 0.01f;           // [rad/s] por debajo, la referencia cuenta como cero
 constexpr float MAX_WHEEL_SPEED = 16.0f;             // [rad/s], ~150 rpm de salida
 
 // --- Alimentación ---
