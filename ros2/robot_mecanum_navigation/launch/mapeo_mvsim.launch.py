@@ -5,7 +5,7 @@
 En RViz, "2D Goal Pose" manda un objetivo, también en zona aún sin ver mientras esté dentro del rectángulo del mapa. El
 mapa crece mientras el robot se mueve y EasyNav replanifica con lo que va descubriendo.
 
-Argumentos: world:=sala | empty, headless:=false (ventana de MVSim), rviz:=true.
+Argumentos: world:=sala | empty | departamento_disa, headless:=false (ventana de MVSim), rviz:=true.
 """
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
@@ -22,7 +22,7 @@ def include(package, name, arguments):
 
 def generate_launch_description():
     return LaunchDescription([
-        DeclareLaunchArgument('world', default_value='sala', choices=['empty', 'sala']),
+        DeclareLaunchArgument('world', default_value='sala', choices=['empty', 'sala', 'departamento_disa']),
         DeclareLaunchArgument('headless', default_value='false'),
         DeclareLaunchArgument('rviz', default_value='true'),
         include('robot_mecanum_navigation', 'navigation.launch.py', {

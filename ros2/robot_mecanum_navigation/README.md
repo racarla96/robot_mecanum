@@ -121,6 +121,15 @@ difería unos 5 cm de la real de Gazebo.
 - Localizarse con AMCL en `departamento_disa` (`map:=departamento_disa`) con el robot real; necesita `/scan`.
 - Aviso en RViz cuando el objetivo cae fuera del mapa: EasyNav solo lo dice en la consola (`outside the map`).
 
+## Navegar en simulación con el mapa del departamento
+
+```bash
+ros2 launch robot_mecanum_navigation navegacion_mvsim.launch.py
+```
+
+El mapa hecho con el robot real hace de mapa de EasyNav y también de mundo de MVSim (`mvsim/departamento_disa.world.xml`).
+Cinco objetivos con `prueba_navegacion` en el pasillo (dic. 2026), a 0,3 m/s: cinco de cinco, error < 0,10 m.
+
 ## Resultado en el robot real (23 dic. 2026)
 
 Con `slam:=slamkit`, SLAMKit en la Raspberry Pi y EasyNav en el PC: objetivos a 4-6 cm del punto marcado, según la pose de

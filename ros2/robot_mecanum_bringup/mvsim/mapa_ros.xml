@@ -1,0 +1,5 @@
+<!-- Paredes a partir de un mapa de ROS 2 (.yaml + .pgm). MVSim no expande $env{} dentro de <file>, pero sí en <variable>, y las
+     variables se sustituyen al incluir un archivo: definir <variable name="mapa" value="..."/> antes de incluir este. -->
+<element class="occupancy_grid">
+  <file>${mapa}</file>
+</element>

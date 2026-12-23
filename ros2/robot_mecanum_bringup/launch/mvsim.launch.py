@@ -1,6 +1,8 @@
 """El robot real con MVSim en el lugar del Arduino Due, los motores y el lidar.
 
-  world:=empty (por defecto) | sala   (sala: habitación con paredes y obstáculos, para probar SLAM)
+  world:=empty (por defecto) | sala | departamento_disa
+                                      sala: habitación con paredes y obstáculos, para probar SLAM
+                                      departamento_disa: el mapa del departamento hecho con el robot real
   mode:=ros2_control | autonomo       los mismos modos que robot.launch.py
   headless:=true                      sin ventana
   imu:=true (por defecto) | false     odometría con ruedas + IMU, o solo con las ruedas
@@ -32,6 +34,9 @@ def generate_launch_description():
            for name in ('lx', 'ly') + LASER_ARGS]
     env.append(SetEnvironmentVariable(
         'ROBOT_MECANUM_MESHES', PathJoinSubstitution([FindPackageShare('robot_mecanum_description'), 'meshes'])))
+    # departamento_disa usa como paredes un mapa de robot_mecanum_navigation:
+    env.append(SetEnvironmentVariable(
+        'ROBOT_MECANUM_MAPS', PathJoinSubstitution([FindPackageShare('robot_mecanum_navigation'), 'maps'])))
 
     mvsim = Node(
         # Sin "name": así el controlador del Due simulado, que vive en este proceso, conserva su nombre.
@@ -51,7 +56,7 @@ def generate_launch_description():
         ])
 
     return LaunchDescription([
-        DeclareLaunchArgument('world', default_value='empty', choices=['empty', 'sala']),
+        DeclareLaunchArgument('world', default_value='empty', choices=['empty', 'sala', 'departamento_disa']),
         DeclareLaunchArgument('headless', default_value='false'),
         mode_arg(),
         imu_arg('true'),

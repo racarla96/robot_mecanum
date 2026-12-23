@@ -34,6 +34,7 @@ colcon build --symlink-install && source install/setup.bash
 | `ros2 launch robot_mecanum_navigation navigation.launch.py` | Navegación con EasyNav (junto a `robot.launch.py` o `gazebo.launch.py ... use_sim_time:=true`) |
 | `ros2 launch robot_mecanum_bringup mvsim.launch.py` | Simulación física en MVSim (`world:=sala` para SLAM) |
 | `ros2 launch robot_mecanum_navigation mapeo_mvsim.launch.py` | Todo en uno: MVSim en la sala, slam_toolbox mapeando y EasyNav navegando, con RViz |
+| `ros2 launch robot_mecanum_navigation navegacion_mvsim.launch.py` | Todo en uno: MVSim en el departamento DISA (`world:=sala` para la sala) y EasyNav con el mapa ya hecho, con RViz |
 | `ros2 launch robot_mecanum_bringup slam.launch.py` | SLAM con el RPLIDAR C1 y slam_toolbox (junto a `robot.launch.py`) |
 | `ros2 launch robot_mecanum_bringup slam.launch.py slam:=slamkit` | SLAM con SLAMKit de SLAMTEC ([tamiya_slamkit](https://github.com/racarla96/tamiya_slamkit)) |
 | `ros2 launch robot_mecanum_description view.launch.py` | Ver el modelo en RViz |
