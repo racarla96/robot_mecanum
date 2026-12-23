@@ -2,8 +2,8 @@
 
   slam:=slam_toolbox (por defecto)  driver rplidar_ros + slam_toolbox (online async). Libre, sin licencia.
   slam:=slamkit                     SLAMKit de SLAMTEC (repo tamiya_slamkit): el lidar lo lee slamwared en el
-                                    contenedor slamkit_core; aquí se levanta el bridge de odometría, el SDK y el
-                                    nodo que publica map -> odom.
+                                    contenedor slamkit_core; aquí se levanta el bridge de odometría, el SDK, el
+                                    nodo que publica map -> odom y el que pasa su scan a /scan.
 
 Argumentos:
   lidar:=true          arrancar el driver del RPLIDAR (solo slam_toolbox; false en Gazebo, que ya publica /scan)
@@ -93,14 +93,20 @@ def slamkit_actions(use_sim_time):
             'vel_control_topic': '/slamware/vel_control',
             'ladar_data_clockwise': True,
             'pub_accumulate_odometry': False,
-        }],
-        remappings=[('map', '/slamware_map')])
+            # El SDK toma los nombres de topic de parámetros (absolutos): un remapping de 'map' no tiene efecto.
+            'map_topic': '/slamware_map',
+        }])
+    # El scan de SLAMKit, en /scan y en el frame del URDF, para EasyNav y RViz.
+    scan = Node(
+        package='robot_mecanum_bringup', executable='slamkit_scan', output='screen',
+        parameters=[{'use_sim_time': use_sim_time}],
+        remappings=[('scan_slamkit', '/slamware_ros_sdk_server_node/scan'), ('scan', '/scan')])
     map_to_odom = Node(
         package='robot_mecanum_bringup', executable='slamkit_map_to_odom', output='screen',
         parameters=[{'use_sim_time': use_sim_time}],
         remappings=[('robot_pose', '/robot_pose')])
     # slamwared tarda unos segundos en abrir el 1445 tras ver el bridge; el SDK reintenta solo.
-    return [bridge, map_to_odom, TimerAction(period=3.0, actions=[sdk])]
+    return [bridge, map_to_odom, scan, TimerAction(period=3.0, actions=[sdk])]
 
 
 def generate_launch_description():

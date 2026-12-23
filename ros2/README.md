@@ -67,7 +67,8 @@ recibiendo `/mecanum_drive_controller/odometry`.
   `slam_toolbox` online async (`config/slam_toolbox.yaml`). Con Gazebo: `lidar:=false use_sim_time:=true`.
 - `slam:=slamkit`: necesita el workspace de tamiya_slamkit como underlay y su contenedor `slamkit_core` en marcha
   (el lidar lo lee `slamwared`). Entrega la odometría del controlador a SLAMKit, lanza el SDK con frames
-  `slamkit_*` y `slamkit_map_to_odom` publica `map → odom` desde `/robot_pose`. La pose del lidar en
+  `slamkit_*`, `slamkit_map_to_odom` publica `map → odom` desde `/robot_pose` y `slamkit_scan` pasa su scan a `/scan`
+  (frame `laser`). La pose del lidar en
   `config/slamware_customized.json` de tamiya_slamkit tiene que coincidir con `laser_x/y/yaw`.
 
 Plan de la primera prueba en el robot real, por fases: [docs/prueba_robot_real.md](../docs/prueba_robot_real.md).
@@ -88,8 +89,11 @@ Los parámetros `lx` y `ly` (semidistancias entre ruedas) deben coincidir en el 
 - `gazebo.launch.py world:=sala headless:=true` completo (gz sim 8.16, `gz_ros2_control` y `gpu_lidar` con render
   EGL por software): controladores activos y `/scan` a 10 Hz. Encima, EasyNav con MPPI holonómico alcanza 6/6
   objetivos ([robot_mecanum_navigation](robot_mecanum_navigation/README.md)).
-- **Pendiente de probar:** el RPLIDAR y SLAMKit reales, y `rosserial_server` con el Due
-  real. `rosserial_server` no compila con Boost ≥ 1.87 (usa `io_service` y `deadline_timer`); con la Boost 1.83 de
+- **Robot real (23 dic. 2026):** `robot.launch.py` con el Due y SLAMKit en la Raspberry Pi 4, y EasyNav en el PC, por
+  Ethernet y por wifi. Odometría a 40 Hz, scan a 10 Hz y mapa a 5 Hz. En 8,3 m, la odometría y SLAMKit difieren
+  1 cm en distancia.
+- **Pendiente de probar:** `slam:=slam_toolbox` con el RPLIDAR real.
+- `rosserial_server` no compila con Boost ≥ 1.87 (usa `io_service` y `deadline_timer`); con la Boost 1.83 de
   Ubuntu 24.04 compila normalmente.
 
 ## Simulación con MVSim

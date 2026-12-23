@@ -89,9 +89,11 @@ separó como mucho 2 cm de la real del simulador.
 
 - `maps/sala.yaml`: generado del mundo de Gazebo con `ros2 run robot_mecanum_navigation sdf_a_mapa <mundo.sdf> maps/sala`
   (rasteriza las cajas estáticas a la altura del lidar).
+- `maps/departamento_disa.yaml`: departamento DISA, hecho con el robot real y SLAMKit (23 dic. 2026).
 - Para el robot real: hacer el mapa con `slam.launch.py`, guardarlo con
   `ros2 run nav2_map_server map_saver_cli -f ros2/robot_mecanum_navigation/maps/casa` y lanzar con `map:=casa`
-  (con `--symlink-install` no hace falta recompilar). EasyNav carga los mapas por ruta relativa al paquete.
+  (con `--symlink-install` no hace falta recompilar). Con SLAMKit hay que añadir
+  `-t /slamware_map --ros-args -p map_subscribe_transient_local:=false -p save_map_timeout:=10.0`. EasyNav carga los mapas por ruta relativa al paquete.
 
 ## Orientación mientras se mueve
 
@@ -114,6 +116,12 @@ difería unos 5 cm de la real de Gazebo.
 
 ## Pendiente
 
-- Probar en el robot real: velocidades (0,3 m/s y 1 rad/s ahora), altura real del lidar (`min_height` de los
+- Probar en el robot real: la velocidad configurada (0,3 m/s y 1 rad/s; hasta ahora se ha probado a 0,1 y 0,2 m/s), altura real del lidar (`min_height` de los
   filtros) y la pose del lidar en el URDF.
-- `slam:=slamkit` con SLAMKit de verdad: solo está probado con slam_toolbox en simulación.
+- Localizarse con AMCL en `departamento_disa` (`map:=departamento_disa`) con el robot real; necesita `/scan`.
+- Aviso en RViz cuando el objetivo cae fuera del mapa: EasyNav solo lo dice en la consola (`outside the map`).
+
+## Resultado en el robot real (23 dic. 2026)
+
+Con `slam:=slamkit`, SLAMKit en la Raspberry Pi y EasyNav en el PC: objetivos a 4-6 cm del punto marcado, según la pose de
+SLAMKit, a 0,1 m/s por cable y a 0,2 m/s por wifi (tramo de 7 m).
