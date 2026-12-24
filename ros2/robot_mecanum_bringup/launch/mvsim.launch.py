@@ -18,7 +18,8 @@ import sys
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, SetEnvironmentVariable
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.conditions import IfCondition
+from launch.substitutions import EqualsSubstitution, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
@@ -34,9 +35,10 @@ def generate_launch_description():
            for name in ('lx', 'ly') + LASER_ARGS]
     env.append(SetEnvironmentVariable(
         'ROBOT_MECANUM_MESHES', PathJoinSubstitution([FindPackageShare('robot_mecanum_description'), 'meshes'])))
-    # departamento_disa usa como paredes un mapa de robot_mecanum_navigation:
+    # departamento_disa usa como paredes un mapa de robot_mecanum_navigation. Los demás mundos funcionan sin ese paquete:
     env.append(SetEnvironmentVariable(
-        'ROBOT_MECANUM_MAPS', PathJoinSubstitution([FindPackageShare('robot_mecanum_navigation'), 'maps'])))
+        'ROBOT_MECANUM_MAPS', PathJoinSubstitution([FindPackageShare('robot_mecanum_navigation'), 'maps']),
+        condition=IfCondition(EqualsSubstitution(LaunchConfiguration('world'), 'departamento_disa'))))
 
     mvsim = Node(
         # Sin "name": así el controlador del Due simulado, que vive en este proceso, conserva su nombre.
