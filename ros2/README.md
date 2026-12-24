@@ -100,5 +100,5 @@ Los parámetros `lx` y `ly` (semidistancias entre ruedas) deben coincidir en el 
 ## Simulación con MVSim
 
 `mvsim.launch.py` es `robot.launch.py` con MVSim en el lugar del Due, los motores y el lidar: ejecuta el lazo del
-firmware y tiene los mismos topics, controladores y modos que el robot real. Necesita MVSim con la clase de vehículo `mecanum`, que de momento está en un fork: ver
+firmware y tiene los mismos topics, controladores y modos que el robot real. Necesita MVSim con la clase de vehículo `mecanum` (`develop` de MRPT/mvsim): ver
 [robot_mecanum_bringup/mvsim/README.md](robot_mecanum_bringup/mvsim/README.md).

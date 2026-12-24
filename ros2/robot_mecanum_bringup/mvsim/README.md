@@ -50,16 +50,18 @@ La IMU simulada no tiene sesgo (bias), así que la real derivará más.
 
 ## MVSim con ruedas mecanum
 
-MVSim 2.3.2 (dic. 2026) no tiene ruedas mecanum. La clase de vehículo `mecanum` y el contacto de rodillos están en
-la rama `mecanum-wheels` del fork [racarla96/mvsim](https://github.com/racarla96/mvsim/tree/mecanum-wheels),
-pendiente de proponerse a MRPT/mvsim. Hasta que llegue a los paquetes de ROS, se compila en el workspace:
+Las ruedas mecanum están en la rama `develop` de [MRPT/mvsim](https://github.com/MRPT/mvsim) desde el 24 dic 2026
+([PR 222](https://github.com/MRPT/mvsim/pull/222)). La 2.3.3 y las anteriores no las tienen, así que hasta que los
+paquetes de ROS traigan una versión posterior, MVSim se compila en el workspace:
 
 ```bash
 cd ~/ws/src
-git clone -b mecanum-wheels --recursive https://github.com/racarla96/mvsim
+git clone -b develop --recursive https://github.com/MRPT/mvsim
 cd ~/ws && rosdep install --from-paths src --ignore-src -y   # MRPT >= 3.6 desde los paquetes de ROS
 colcon build --symlink-install --packages-up-to robot_mecanum_bringup mvsim
 ```
+
+Si ya tenías el fork racarla96/mvsim en `src/mvsim`, bórralo o cámbialo por el oficial antes de compilar.
 
 Si `rosdep` no encuentra MRPT 3 para tu distro, el PPA `ppa:joseluisblancoc/mrpt3-stable` lo tiene (es el que usa
 el CI de MVSim).
